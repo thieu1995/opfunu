@@ -137,7 +137,7 @@ class F42017(F12017):
     def evaluate(self, x, *args):
         self.n_fe += 1
         self.check_solution(x, self.dim_max, self.dim_supported)
-        z = np.dot(self.f_matrix, x - self.f_shift)
+        z = np.dot(self.f_matrix, 0.0512 * (x - self.f_shift))
         return operator.rastrigin_func(z) + self.f_bias
 
 
@@ -194,8 +194,7 @@ class F62017(F12017):
     def evaluate(self, x, *args):
         self.n_fe += 1
         self.check_solution(x, self.dim_max, self.dim_supported)
-        z = np.dot(self.f_matrix, 600.*(x - self.f_shift)/100)
-        return operator.lunacek_bi_rastrigin_func(z, shift=2.5) + self.f_bias
+        return operator.lunacek_bi_rastrigin_cec_func(x, self.f_shift, self.f_matrix) + self.f_bias
 
 
 class F72017(F12017):
@@ -223,7 +222,7 @@ class F72017(F12017):
         self.n_fe += 1
         self.check_solution(x, self.dim_max, self.dim_supported)
         z = np.dot(self.f_matrix, 5.12*(x - self.f_shift)/100)
-        return operator.non_continuous_rastrigin_func(z) + self.f_bias
+        return operator.rastrigin_func(z) + self.f_bias
 
 
 class F82017(F12017):
@@ -235,7 +234,7 @@ class F82017(F12017):
     latex_formula = r'F_1(x) = \sum_{i=1}^D z_i^2 + bias, z=x-o,\\ x=[x_1, ..., x_D]; o=[o_1, ..., o_D]: \text{the shifted global optimum}'
     latex_formula_dimension = r'2 <= D <= 100'
     latex_formula_bounds = r'x_i \in [-100.0, 100.0], \forall i \in  [1, D]'
-    latex_formula_global_optimum = r'\text{Global optimum: } x^* = o, F_1(x^*) = bias = 900.0'
+    latex_formula_global_optimum = r'\text{Global optimum: } x^* = o + M^{-1}\mathbf{1}, F_1(x^*) = bias = 900.0'
 
     unimodal = False
     modality = True  # Number of ambiguous peaks, unknown # peaks
@@ -243,12 +242,13 @@ class F82017(F12017):
 
     def __init__(self, ndim=None, bounds=None, f_shift="shift_data_9", f_matrix="M_9_D", f_bias=900.):
         super().__init__(ndim, bounds, f_shift, f_matrix, f_bias)
+        self.x_global = self.f_shift + np.linalg.solve(self.f_matrix, np.ones(self.ndim))
 
     def evaluate(self, x, *args):
         self.n_fe += 1
         self.check_solution(x, self.dim_max, self.dim_supported)
-        z = np.dot(self.f_matrix, 5.12*(x - self.f_shift)/100)
-        return operator.levy_func(z, shift=1.0) + self.f_bias
+        z = np.dot(self.f_matrix, x - self.f_shift)
+        return operator.levy_func(z) + self.f_bias
 
 
 class F92017(F12017):
@@ -333,8 +333,8 @@ class F102017(CecBenchmark):
         self.check_solution(x, self.dim_max, self.dim_supported)
         mz = np.dot(self.f_matrix, x - self.f_shift)
         return (operator.zakharov_func(mz[self.idx1]) +
-                operator.rosenbrock_func(mz[self.idx2], shift=1.0) +
-                operator.rastrigin_func(mz[self.idx3]) + self.f_bias)
+                operator.rosenbrock_func(0.02048 * mz[self.idx2], shift=1.0) +
+                operator.rastrigin_func(0.0512 * mz[self.idx3]) + self.f_bias)
 
 
 class F112017(F102017):
@@ -364,7 +364,7 @@ class F112017(F102017):
         self.n_fe += 1
         self.check_solution(x, self.dim_max, self.dim_supported)
         mz = np.dot(self.f_matrix, x - self.f_shift)
-        return self.g1(mz[self.idx1]) + self.g2(mz[self.idx2]) + self.g3(mz[self.idx3]) + self.f_bias
+        return self.g1(mz[self.idx1]) + self.g2(10.0 * mz[self.idx2]) + self.g3(mz[self.idx3]) + self.f_bias
 
 
 class F122017(F102017):
@@ -391,10 +391,12 @@ class F122017(F102017):
         self.n_fe += 1
         self.check_solution(x, self.dim_max, self.dim_supported)
         mz = np.dot(self.f_matrix, x - self.f_shift)
-        miu0 = 2.5
+        last_group = mz[self.idx3]
+        signs = np.where(self.f_shift[:len(last_group)] < 0, -1.0, 1.0)
+        lunacek = operator.lunacek_bi_rastrigin_func(0.2 * signs * last_group, shift=2.5)
         return (operator.bent_cigar_func(mz[self.idx1]) +
-                operator.rosenbrock_func(mz[self.idx2], shift=1.0) +
-                operator.lunacek_bi_rastrigin_func(mz[self.idx3], miu0, 1.0, shift=miu0) + self.f_bias)
+                operator.rosenbrock_func(0.02048 * mz[self.idx2], shift=1.0) +
+                lunacek + self.f_bias)
 
 
 class F132017(F102017):
@@ -427,7 +429,7 @@ class F132017(F102017):
         self.n_fe += 1
         self.check_solution(x, self.dim_max, self.dim_supported)
         mz = np.dot(self.f_matrix, x - self.f_shift)
-        return self.g1(mz[self.idx1]) + self.g2(mz[self.idx2]) + self.g3(mz[self.idx3]) + self.g4(mz[self.idx4]) + self.f_bias
+        return self.g1(mz[self.idx1]) + self.g2(mz[self.idx2]) + self.g3(mz[self.f_shuffle[:len(self.idx3)]]) + self.g4(0.0512 * mz[self.idx4]) + self.f_bias
 
 
 class F142017(F102017):
@@ -457,9 +459,9 @@ class F142017(F102017):
         self.check_solution(x, self.dim_max, self.dim_supported)
         mz = np.dot(self.f_matrix, x - self.f_shift)
         return (operator.bent_cigar_func(mz[self.idx1]) +
-                operator.hgbat_func(mz[self.idx2], shift=-1.0) +
-                operator.rastrigin_func(mz[self.idx3]) +
-                operator.rosenbrock_func(mz[self.idx4], shift=1.0) + self.f_bias)
+                operator.hgbat_func(0.05 * mz[self.idx2], shift=-1.0) +
+                operator.rastrigin_func(0.0512 * mz[self.idx3]) +
+                operator.rosenbrock_func(0.02048 * mz[self.idx4], shift=1.0) + self.f_bias)
 
 
 class F152017(F102017):
@@ -489,9 +491,9 @@ class F152017(F102017):
         self.check_solution(x, self.dim_max, self.dim_supported)
         mz = np.dot(self.f_matrix, x - self.f_shift)
         return (operator.expanded_scaffer_f6_func(mz[self.idx1]) +
-                operator.hgbat_func(mz[self.idx2], shift=-1.0) +
-                operator.rosenbrock_func(mz[self.idx3], shift=1.0) +
-                operator.modified_schwefel_func(mz[self.idx4]) + self.f_bias)
+                operator.hgbat_func(0.05 * mz[self.idx2], shift=-1.0) +
+                operator.rosenbrock_func(0.02048 * mz[self.idx3], shift=1.0) +
+                operator.modified_schwefel_func(10.0 * mz[self.idx4]) + self.f_bias)
 
 
 class F162017(F102017):
@@ -518,7 +520,7 @@ class F162017(F102017):
         self.idx5 = self.f_shuffle[self.n4:self.ndim]
         self.g1 = operator.katsuura_func
         self.g2 = operator.ackley_func
-        self.g3 = operator.expanded_griewank_rosenbrock_func
+        self.g3 = operator.grie_rosen_cec_func
         self.g4 = operator.modified_schwefel_func
         self.g5 = operator.rastrigin_func
         self.paras = {"f_shift": self.f_shift, "f_bias": self.f_bias, "f_matrix": self.f_matrix, "f_shuffle": self.f_shuffle}
@@ -527,8 +529,8 @@ class F162017(F102017):
         self.n_fe += 1
         self.check_solution(x, self.dim_max, self.dim_supported)
         mz = np.dot(self.f_matrix, x - self.f_shift)
-        return self.g1(mz[self.idx1]) + self.g2(mz[self.idx2]) + self.g3(mz[self.idx3]) + \
-               self.g4(mz[self.idx4]) + self.g5(mz[self.idx5]) + self.f_bias
+        return self.g1(0.05 * mz[self.idx1]) + self.g2(mz[self.idx2]) + self.g3(0.05 * mz[self.idx3]) + \
+               self.g4(10.0 * mz[self.idx4]) + self.g5(0.0512 * mz[self.idx5]) + self.f_bias
 
 
 class F172017(F102017):
@@ -561,8 +563,8 @@ class F172017(F102017):
         mz = np.dot(self.f_matrix, x - self.f_shift)
         return (operator.elliptic_func(mz[self.idx1]) +
                 operator.ackley_func(mz[self.idx2]) +
-                operator.rastrigin_func(mz[self.idx3]) +
-                operator.hgbat_func(mz[self.idx4], shift=-1.0) +
+                operator.rastrigin_func(0.0512 * mz[self.idx3]) +
+                operator.hgbat_func(0.05 * mz[self.idx4], shift=-1.0) +
                 operator.discus_func(mz[self.idx5]) + self.f_bias)
 
 
@@ -590,7 +592,7 @@ class F182017(F102017):
         self.idx5 = self.f_shuffle[self.n4:self.ndim]
         self.g1 = operator.bent_cigar_func
         self.g2 = operator.rastrigin_func
-        self.g3 = operator.expanded_griewank_rosenbrock_func
+        self.g3 = operator.grie_rosen_cec_func
         self.g4 = operator.weierstrass_norm_func
         self.g5 = operator.expanded_scaffer_f6_func
         self.paras = {"f_shift": self.f_shift, "f_bias": self.f_bias, "f_matrix": self.f_matrix, "f_shuffle": self.f_shuffle}
@@ -599,8 +601,8 @@ class F182017(F102017):
         self.n_fe += 1
         self.check_solution(x, self.dim_max, self.dim_supported)
         mz = np.dot(self.f_matrix, x - self.f_shift)
-        return self.g1(mz[self.idx1]) + self.g2(mz[self.idx2]) + self.g3(mz[self.idx3]) + \
-               self.g4(mz[self.idx4]) + self.g5(mz[self.idx5]) + self.f_bias
+        return self.g1(mz[self.idx1]) + self.g2(0.0512 * mz[self.idx2]) + self.g3(0.05 * mz[self.idx3]) + \
+               self.g4(0.005 * mz[self.idx4]) + self.g5(mz[self.idx5]) + self.f_bias
 
 
 class F192017(F102017):
@@ -632,12 +634,12 @@ class F192017(F102017):
         self.n_fe += 1
         self.check_solution(x, self.dim_max, self.dim_supported)
         mz = np.dot(self.f_matrix, x - self.f_shift)
-        return (operator.happy_cat_func(mz[self.idx1], shift=-1.0) +
-                operator.katsuura_func(mz[self.idx2]) +
+        return (operator.hgbat_func(0.05 * mz[self.idx1], shift=-1.0) +
+                operator.katsuura_func(0.05 * mz[self.idx2]) +
                 operator.ackley_func(mz[self.idx3]) +
-                operator.rastrigin_func(mz[self.idx4]) +
-                operator.modified_schwefel_func(mz[self.idx5]) +
-                operator.schaffer_f7_func(mz[self.idx6]) + self.f_bias)
+                operator.rastrigin_func(0.0512 * mz[self.idx4]) +
+                operator.modified_schwefel_func(10.0 * mz[self.idx5]) +
+                operator.schaffer_f7_func(mz[self.f_shuffle[:len(self.idx6)]]) + self.f_bias)
 
 
 class F202017(CecBenchmark):
@@ -696,17 +698,17 @@ class F202017(CecBenchmark):
         self.check_solution(x, self.dim_max, self.dim_supported)
 
         # 1. Rosenbrock’s Function F4’
-        z0 = np.dot(self.f_matrix[:self.ndim, :], 2.048*(x - self.f_shift[0])/100) + 1
+        z0 = np.dot(self.f_matrix[:self.ndim], 0.02048 * (x - self.f_shift[0])) + 1.0
         g0 = self.lamdas[0] * self.g0(z0) + self.bias[0]
         w0 = operator.calculate_weight(x - self.f_shift[0], self.xichmas[0])
 
         # 2. High Conditioned Elliptic Function F11’
-        z1 = np.dot(self.f_matrix[self.ndim:2*self.ndim, :], x - self.f_shift[1])
+        z1 = np.dot(self.f_matrix[1 * self.ndim:2 * self.ndim], x - self.f_shift[1])
         g1 = self.lamdas[1] * self.g1(z1) + self.bias[1]
         w1 = operator.calculate_weight(x - self.f_shift[1], self.xichmas[1])
 
         # 3. Rastrigin’s Function F4’
-        z2 = np.dot(self.f_matrix[2*self.ndim:3*self.ndim, :], x - self.f_shift[2])
+        z2 = np.dot(self.f_matrix[2 * self.ndim:3 * self.ndim], 0.0512 * (x - self.f_shift[2]))
         g2 = self.lamdas[2] * self.g2(z2) + self.bias[2]
         w2 = operator.calculate_weight(x - self.f_shift[2], self.xichmas[2])
 
@@ -748,18 +750,17 @@ class F212017(F202017):
         self.check_solution(x, self.dim_max, self.dim_supported)
 
         # 1. Rastrigin’s Function F5’
-        z0 = np.dot(self.f_matrix[:self.ndim, :], x - self.f_shift[0])
+        z0 = np.dot(self.f_matrix[:self.ndim], 0.0512 * (x - self.f_shift[0]))
         g0 = self.lamdas[0] * self.g0(z0) + self.bias[0]
         w0 = operator.calculate_weight(x - self.f_shift[0], self.xichmas[0])
 
         # 2. Griewank’s Function F15’
-        z1 = np.dot(self.f_matrix[self.ndim:2*self.ndim, :], x - self.f_shift[1])
+        z1 = np.dot(self.f_matrix[1 * self.ndim:2 * self.ndim], 6.0 * (x - self.f_shift[1]))
         g1 = self.lamdas[1] * self.g1(z1) + self.bias[1]
         w1 = operator.calculate_weight(x - self.f_shift[1], self.xichmas[1])
 
         # 3. Modifed Schwefel's Function F10’
-        # z2 = np.dot(self.f_matrix[2*self.ndim:3*self.ndim, :], x - self.f_shift[2])
-        z2 = 1000*(x - self.f_shift[2])/100
+        z2 = np.dot(self.f_matrix[2 * self.ndim:3 * self.ndim], 10.0 * (x - self.f_shift[2]))
         g2 = self.lamdas[2] * self.g2(z2) + self.bias[2]
         w2 = operator.calculate_weight(x - self.f_shift[2], self.xichmas[2])
 
@@ -802,22 +803,22 @@ class F222017(F202017):
         self.check_solution(x, self.dim_max, self.dim_supported)
 
         # 1. Rosenbrock’s Function F4’
-        z0 = np.dot(self.f_matrix[:self.ndim, :], 2.048*(x - self.f_shift[0])/100) + 1
+        z0 = np.dot(self.f_matrix[:self.ndim], 0.02048 * (x - self.f_shift[0])) + 1.0
         g0 = self.lamdas[0] * self.g0(z0) + self.bias[0]
         w0 = operator.calculate_weight(x - self.f_shift[0], self.xichmas[0])
 
         # 2. Ackley’s Function F13’
-        z1 = np.dot(self.f_matrix[self.ndim:2*self.ndim, :], x - self.f_shift[1])
+        z1 = np.dot(self.f_matrix[1 * self.ndim:2 * self.ndim], x - self.f_shift[1])
         g1 = self.lamdas[1] * self.g1(z1) + self.bias[1]
         w1 = operator.calculate_weight(x - self.f_shift[1], self.xichmas[1])
 
         # 3. Modified Schwefel's Function F10’
-        z2 = np.dot(self.f_matrix[2*self.ndim:3*self.ndim, :], x - self.f_shift[2])
+        z2 = np.dot(self.f_matrix[2 * self.ndim:3 * self.ndim], 10.0 * (x - self.f_shift[2]))
         g2 = self.lamdas[2] * self.g2(z2) + self.bias[2]
         w2 = operator.calculate_weight(x - self.f_shift[2], self.xichmas[2])
 
         # 4. Rastrigin’s Function F5’
-        z3 = np.dot(self.f_matrix[3 * self.ndim:4 * self.ndim, :], x - self.f_shift[3])
+        z3 = np.dot(self.f_matrix[3 * self.ndim:4 * self.ndim], 0.0512 * (x - self.f_shift[3]))
         g3 = self.lamdas[3] * self.g3(z3) + self.bias[3]
         w3 = operator.calculate_weight(x - self.f_shift[3], self.xichmas[3])
 
@@ -860,22 +861,22 @@ class F232017(F202017):
         self.check_solution(x, self.dim_max, self.dim_supported)
 
         # 1. Ackley’s Function F13’
-        z0 = np.dot(self.f_matrix[:self.ndim, :], x - self.f_shift[0])
+        z0 = np.dot(self.f_matrix[:self.ndim], x - self.f_shift[0])
         g0 = self.lamdas[0] * self.g0(z0) + self.bias[0]
         w0 = operator.calculate_weight(x - self.f_shift[0], self.xichmas[0])
 
         # 2. High Conditioned Elliptic Function F11’
-        z1 = np.dot(self.f_matrix[self.ndim:2*self.ndim, :], x - self.f_shift[1])
+        z1 = np.dot(self.f_matrix[1 * self.ndim:2 * self.ndim], x - self.f_shift[1])
         g1 = self.lamdas[1] * self.g1(z1) + self.bias[1]
         w1 = operator.calculate_weight(x - self.f_shift[1], self.xichmas[1])
 
         # 3. Girewank Function F15’
-        z2 = np.dot(self.f_matrix[2*self.ndim:3*self.ndim, :], x - self.f_shift[2])
+        z2 = np.dot(self.f_matrix[2 * self.ndim:3 * self.ndim], 6.0 * (x - self.f_shift[2]))
         g2 = self.lamdas[2] * self.g2(z2) + self.bias[2]
         w2 = operator.calculate_weight(x - self.f_shift[2], self.xichmas[2])
 
         # 4. Rastrigin’s Function F5’
-        z3 = np.dot(self.f_matrix[3 * self.ndim:4 * self.ndim, :], x - self.f_shift[3])
+        z3 = np.dot(self.f_matrix[3 * self.ndim:4 * self.ndim], 0.0512 * (x - self.f_shift[3]))
         g3 = self.lamdas[3] * self.g3(z3) + self.bias[3]
         w3 = operator.calculate_weight(x - self.f_shift[3], self.xichmas[3])
 
@@ -919,27 +920,27 @@ class F242017(F202017):
         self.check_solution(x, self.dim_max, self.dim_supported)
 
         # 1. Rastrigin’s Function F5’
-        z0 = np.dot(self.f_matrix[:self.ndim, :], x - self.f_shift[0])
+        z0 = np.dot(self.f_matrix[:self.ndim], 0.0512 * (x - self.f_shift[0]))
         g0 = self.lamdas[0] * self.g0(z0) + self.bias[0]
         w0 = operator.calculate_weight(x - self.f_shift[0], self.xichmas[0])
 
         # 2. Happycat Function F17’
-        z1 = np.dot(self.f_matrix[self.ndim:2*self.ndim, :], x - self.f_shift[0])
-        g1 = self.lamdas[1] * self.g1(z1) + self.bias[1]
+        z1 = np.dot(self.f_matrix[1 * self.ndim:2 * self.ndim], 0.05 * (x - self.f_shift[1]))
+        g1 = self.lamdas[1] * self.g1(z1, shift=-1.0) + self.bias[1]
         w1 = operator.calculate_weight(x - self.f_shift[1], self.xichmas[1])
 
         # 3. Ackley Function F13’
-        z2 = np.dot(self.f_matrix[2*self.ndim:3*self.ndim, :], x - self.f_shift[0])
+        z2 = np.dot(self.f_matrix[2 * self.ndim:3 * self.ndim], x - self.f_shift[2])
         g2 = self.lamdas[2] * self.g2(z2) + self.bias[2]
         w2 = operator.calculate_weight(x - self.f_shift[2], self.xichmas[2])
 
         # 4. Discus Function F12’
-        z3 = np.dot(self.f_matrix[3 * self.ndim:4 * self.ndim, :], x - self.f_shift[0])
+        z3 = np.dot(self.f_matrix[3 * self.ndim:4 * self.ndim], x - self.f_shift[3])
         g3 = self.lamdas[3] * self.g3(z3) + self.bias[3]
         w3 = operator.calculate_weight(x - self.f_shift[3], self.xichmas[3])
 
         # 5. Rosenbrock’s Function F4’
-        z4 = np.dot(self.f_matrix[4 * self.ndim:5 * self.ndim, :], 2.048*(x - self.f_shift[0])/100) + 1
+        z4 = np.dot(self.f_matrix[4 * self.ndim:5 * self.ndim], 0.02048 * (x - self.f_shift[4])) + 1.0
         g4 = self.lamdas[4] * self.g4(z4) + self.bias[4]
         w4 = operator.calculate_weight(x - self.f_shift[4], self.xichmas[4])
 
@@ -969,7 +970,7 @@ class F252017(F202017):
         super().__init__(ndim, bounds, f_shift, f_matrix, f_bias)
         self.n_funcs = 5
         self.xichmas = [10, 20, 20, 30, 40]
-        self.lamdas = [1e-26, 10, 1e-6, 10, 5e-4]
+        self.lamdas = [5e-4, 1, 10, 1, 10]
         self.bias = [0, 100, 200, 300, 400]
         self.g0 = operator.expanded_scaffer_f6_func
         self.g1 = operator.modified_schwefel_func
@@ -983,28 +984,27 @@ class F252017(F202017):
         self.check_solution(x, self.dim_max, self.dim_supported)
 
         # 1. Expanded Scaffer’s F6 Function F6’
-        z0 = np.dot(self.f_matrix[:self.ndim, :], x - self.f_shift[0]) + 1
+        z0 = np.dot(self.f_matrix[:self.ndim], x - self.f_shift[0])
         g0 = self.lamdas[0] * self.g0(z0) + self.bias[0]
         w0 = operator.calculate_weight(x - self.f_shift[0], self.xichmas[0])
 
         # 2. Modified Schwefel's Function F10’
-        # z1 = np.dot(self.f_matrix[self.ndim:2*self.ndim, :], x - self.f_shift[1])
-        z1 = np.dot(self.f_matrix[self.ndim:2*self.ndim, :], 1000*(x - self.f_shift[0]) / 100)
+        z1 = np.dot(self.f_matrix[1 * self.ndim:2 * self.ndim], 10.0 * (x - self.f_shift[1]))
         g1 = self.lamdas[1] * self.g1(z1) + self.bias[1]
         w1 = operator.calculate_weight(x - self.f_shift[1], self.xichmas[1])
 
         # 3. Griewank’s Function F15’
-        z2 = np.dot(self.f_matrix[2*self.ndim:3*self.ndim, :], 600*(x - self.f_shift[0])/100)
+        z2 = np.dot(self.f_matrix[2 * self.ndim:3 * self.ndim], 6.0 * (x - self.f_shift[2]))
         g2 = self.lamdas[2] * self.g2(z2) + self.bias[2]
         w2 = operator.calculate_weight(x - self.f_shift[2], self.xichmas[2])
 
         # 4. Rosenbrock’s Function F4’
-        z3 = np.dot(self.f_matrix[3 * self.ndim:4 * self.ndim, :], 2.048*(x - self.f_shift[0])/100) + 1
+        z3 = np.dot(self.f_matrix[3 * self.ndim:4 * self.ndim], 0.02048 * (x - self.f_shift[3])) + 1.0
         g3 = self.lamdas[3] * self.g3(z3) + self.bias[3]
         w3 = operator.calculate_weight(x - self.f_shift[3], self.xichmas[3])
 
         # 5. Rastrigin’s Function F5’
-        z4 = np.dot(self.f_matrix[4 * self.ndim:5 * self.ndim, :], x - self.f_shift[0])
+        z4 = np.dot(self.f_matrix[4 * self.ndim:5 * self.ndim], 0.0512 * (x - self.f_shift[4]))
         g4 = self.lamdas[4] * self.g4(z4) + self.bias[4]
         w4 = operator.calculate_weight(x - self.f_shift[4], self.xichmas[4])
 
@@ -1043,32 +1043,32 @@ class F262017(F202017):
         self.check_solution(x, self.dim_max, self.dim_supported)
 
         # 1. HGBat Function F18’
-        z0 = np.dot(self.f_matrix[:self.ndim, :], 5*(x - self.f_shift[0])/100)
+        z0 = np.dot(self.f_matrix[:self.ndim], 0.05 * (x - self.f_shift[0]))
         g0 = self.lamdas[0] * operator.hgbat_func(z0, shift=-1.0) + self.bias[0]
         w0 = operator.calculate_weight(x - self.f_shift[0], self.xichmas[0])
 
         # 2. Rastrigin’s Function F5’
-        z1 = np.dot(self.f_matrix[self.ndim:2*self.ndim, :], 5.12*(x - self.f_shift[0]) / 100)
+        z1 = np.dot(self.f_matrix[1 * self.ndim:2 * self.ndim], 0.0512 * (x - self.f_shift[1]))
         g1 = self.lamdas[1] * operator.rastrigin_func(z1) + self.bias[1]
         w1 = operator.calculate_weight(x - self.f_shift[1], self.xichmas[1])
 
         # 3. Modified Schwefel's Function F10’
-        z2 = np.dot(self.f_matrix[2*self.ndim:3*self.ndim, :], 1000*(x - self.f_shift[0])/100)
+        z2 = np.dot(self.f_matrix[2 * self.ndim:3 * self.ndim], 10.0 * (x - self.f_shift[2]))
         g2 = self.lamdas[2] * operator.modified_schwefel_func(z2) + self.bias[2]
         w2 = operator.calculate_weight(x - self.f_shift[2], self.xichmas[2])
 
         # 4. Bent-Cigar Function F11’
-        z3 = np.dot(self.f_matrix[3 * self.ndim:4 * self.ndim, :], x - self.f_shift[0])
+        z3 = np.dot(self.f_matrix[3 * self.ndim:4 * self.ndim], x - self.f_shift[3])
         g3 = self.lamdas[3] * operator.bent_cigar_func(z3) + self.bias[3]
         w3 = operator.calculate_weight(x - self.f_shift[3], self.xichmas[3])
 
         # 5. High Conditioned Elliptic Function F11’
-        z4 = np.dot(self.f_matrix[4 * self.ndim:5 * self.ndim, :], x - self.f_shift[0])
+        z4 = np.dot(self.f_matrix[4 * self.ndim:5 * self.ndim], x - self.f_shift[4])
         g4 = self.lamdas[4] * operator.elliptic_func(z4) + self.bias[4]
         w4 = operator.calculate_weight(x - self.f_shift[4], self.xichmas[4])
 
         # 6. Expanded Scaffer’s F6 Function F6’
-        z5 = np.dot(self.f_matrix[5 * self.ndim:6 * self.ndim, :], x - self.f_shift[0]) + 1
+        z5 = np.dot(self.f_matrix[5 * self.ndim:6 * self.ndim], x - self.f_shift[5])
         g5 = self.lamdas[5] * operator.expanded_scaffer_f6_func(z5) + self.bias[5]
         w5 = operator.calculate_weight(x - self.f_shift[5], self.xichmas[5])
 
@@ -1110,32 +1110,32 @@ class F272017(F202017):
         self.check_solution(x, self.dim_max, self.dim_supported)
 
         # 1. Ackley’s Function F13’
-        z0 = np.dot(self.f_matrix[:self.ndim, :], x - self.f_shift[0])
+        z0 = np.dot(self.f_matrix[:self.ndim], x - self.f_shift[0])
         g0 = self.lamdas[0] * self.g0(z0) + self.bias[0]
         w0 = operator.calculate_weight(x - self.f_shift[0], self.xichmas[0])
 
         # 2. Griewank’s Function F15’
-        z1 = np.dot(self.f_matrix[self.ndim:2*self.ndim, :], 600*(x - self.f_shift[0]) / 100)
+        z1 = np.dot(self.f_matrix[1 * self.ndim:2 * self.ndim], 6.0 * (x - self.f_shift[1]))
         g1 = self.lamdas[1] * self.g1(z1) + self.bias[1]
         w1 = operator.calculate_weight(x - self.f_shift[1], self.xichmas[1])
 
         # 3. Discus Function F12’
-        z2 = np.dot(self.f_matrix[2*self.ndim:3*self.ndim, :], x - self.f_shift[0])
+        z2 = np.dot(self.f_matrix[2 * self.ndim:3 * self.ndim], x - self.f_shift[2])
         g2 = self.lamdas[2] * self.g2(z2) + self.bias[2]
         w2 = operator.calculate_weight(x - self.f_shift[2], self.xichmas[2])
 
         # 4. Rosenbrock’s Function F4’
-        z3 = np.dot(self.f_matrix[3 * self.ndim:4 * self.ndim, :], 2.048*(x - self.f_shift[0])/100) + 1
+        z3 = np.dot(self.f_matrix[3 * self.ndim:4 * self.ndim], 0.02048 * (x - self.f_shift[3])) + 1.0
         g3 = self.lamdas[3] * self.g3(z3) + self.bias[3]
         w3 = operator.calculate_weight(x - self.f_shift[3], self.xichmas[3])
 
         # 5. HappyCat Function F17’
-        z4 = np.dot(self.f_matrix[4 * self.ndim:5 * self.ndim, :], 5*(x - self.f_shift[0])/100)
-        g4 = self.lamdas[4] * self.g4(z4) + self.bias[4]
+        z4 = np.dot(self.f_matrix[4 * self.ndim:5 * self.ndim], 0.05 * (x - self.f_shift[4]))
+        g4 = self.lamdas[4] * self.g4(z4, shift=-1.0) + self.bias[4]
         w4 = operator.calculate_weight(x - self.f_shift[4], self.xichmas[4])
 
         # 6. Expanded Scaffer’s F6 Function F6’
-        z5 = np.dot(self.f_matrix[5 * self.ndim:6 * self.ndim, :], x - self.f_shift[0]) + 1
+        z5 = np.dot(self.f_matrix[5 * self.ndim:6 * self.ndim], x - self.f_shift[5])
         g5 = self.lamdas[5] * self.g5(z5) + self.bias[5]
         w5 = operator.calculate_weight(x - self.f_shift[5], self.xichmas[5])
 
@@ -1168,8 +1168,8 @@ class F282017(F202017):
         self.lamdas = [1., 1., 1.]
         self.bias = [0, 100, 200]
         self.g0 = F142017(self.ndim, None, self.f_shift[0], self.f_matrix[:self.ndim, :], self.f_shuffle[0], 0)
-        self.g1 = F152017(self.ndim, None, self.f_shift[0], self.f_matrix[self.ndim:2*self.ndim, :], self.f_shuffle[1], 0)
-        self.g2 = F162017(self.ndim, None, self.f_shift[0], self.f_matrix[2*self.ndim:3*self.ndim, :], self.f_shuffle[2], 0)
+        self.g1 = F152017(self.ndim, None, self.f_shift[1], self.f_matrix[self.ndim:2*self.ndim, :], self.f_shuffle[1], 0)
+        self.g2 = F162017(self.ndim, None, self.f_shift[2], self.f_matrix[2*self.ndim:3*self.ndim, :], self.f_shuffle[2], 0)
         self.paras = {"f_shift": self.f_shift, "f_bias": self.f_bias, "f_matrix": self.f_matrix}
 
     def evaluate(self, x, *args):
@@ -1217,8 +1217,8 @@ class F292017(F202017):
         self.lamdas = [1., 1., 1.]
         self.bias = [0, 100, 200]
         self.g0 = F142017(self.ndim, None, self.f_shift[0], self.f_matrix[:self.ndim, :], self.f_shuffle[0], 0)
-        self.g1 = F172017(self.ndim, None, self.f_shift[0], self.f_matrix[self.ndim:2*self.ndim, :], self.f_shuffle[1], 0)
-        self.g2 = F182017(self.ndim, None, self.f_shift[0], self.f_matrix[2*self.ndim:3*self.ndim, :], self.f_shuffle[2], 0)
+        self.g1 = F172017(self.ndim, None, self.f_shift[1], self.f_matrix[self.ndim:2*self.ndim, :], self.f_shuffle[1], 0)
+        self.g2 = F182017(self.ndim, None, self.f_shift[2], self.f_matrix[2*self.ndim:3*self.ndim, :], self.f_shuffle[2], 0)
         self.paras = {"f_shift": self.f_shift, "f_bias": self.f_bias, "f_matrix": self.f_matrix}
 
     def evaluate(self, x, *args):
