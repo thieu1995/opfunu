@@ -26,3 +26,12 @@ def test_elliptic_func_single_element(x):
 @pytest.mark.parametrize("x", [[2.0, 3.0], (2.0, 3.0), np.array([[2.0], [3.0]])])
 def test_elliptic_func_flattens_input(x):
     assert operator.elliptic_func(x) == 9_000_004.0
+
+
+@pytest.mark.parametrize("x", [[1., -2., 3.], np.array([[1., -2., 3.]]), np.array([[1.], [-2.], [3.]])])
+def test_zakharov_func_matches_cec_with_array_like_input(x):
+    assert operator.zakharov_func(x) == 104.0
+
+
+def test_schaffer_f7_func_matches_cec():
+    assert operator.schaffer_f7_func([1., -2., 3.]) == pytest.approx(9.633399807616533, rel=2e-12)

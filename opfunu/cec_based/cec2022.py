@@ -89,6 +89,8 @@ class F32022(F12022):
     """
     .. [1] Problem Definitions and Evaluation Criteria for the CEC 2022
     Special Session and Competition on Single Objective Bound Constrained Numerical Optimization
+
+    The competition code evaluates the shifted coordinates before rotation.
     """
     name = "F3: Shifted and full Rotated Expanded Schaffer’s F7"
     latex_formula = r'F_1(x) = \sum_{i=1}^D z_i^2 + bias, z=x-o,\\ x=[x_1, ..., x_D]; o=[o_1, ..., o_D]: \text{the shifted global optimum}'
@@ -107,8 +109,7 @@ class F32022(F12022):
     def evaluate(self, x, *args):
         self.n_fe += 1
         self.check_solution(x, self.dim_max, self.dim_supported)
-        z = np.dot(self.f_matrix, 0.5*(x - self.f_shift)/100)
-        return operator.rotated_expanded_schaffer_func(z) + self.f_bias
+        return operator.schaffer_f7_func(x - self.f_shift) + self.f_bias
 
 
 class F42022(F12022):
@@ -285,15 +286,15 @@ class F72022(CecBenchmark):
     def evaluate(self, x, *args):
         self.n_fe += 1
         self.check_solution(x, self.dim_max, self.dim_supported)
-        z = x - self.f_shift
-        z1 = np.concatenate((z[self.idx1], z[self.idx2], z[self.idx3], z[self.idx4], z[self.idx5], z[self.idx6]))
-        mz = np.dot(self.f_matrix, z1)
-        return (operator.hgbat_func(mz[:self.n1], shift=-1.0) +
-                operator.katsuura_func(mz[self.n1:self.n2]) +
-                operator.ackley_func(mz[self.n2:self.n3]) +
-                operator.rastrigin_func(mz[self.n3:self.n4]) +
-                operator.modified_schwefel_func(mz[self.n4:self.n5]) +
-                operator.schaffer_f7_func(mz[self.n5:self.ndim]) + self.f_bias)
+        z = np.dot(self.f_matrix, x - self.f_shift)[self.f_shuffle]
+        # The reference's Schaffer kernel reads from the start of the shuffled buffer.
+        schaffer_size = self.ndim - self.n5
+        return (operator.hgbat_func(0.05 * z[:self.n1], shift=-1.0) +
+                operator.katsuura_func(0.05 * z[self.n1:self.n2]) +
+                operator.ackley_func(z[self.n2:self.n3]) +
+                operator.rastrigin_func(0.0512 * z[self.n3:self.n4]) +
+                operator.modified_schwefel_func(10.0 * z[self.n4:self.n5]) +
+                operator.schaffer_f7_func(z[:schaffer_size]) + self.f_bias)
 
 
 class F82022(CecBenchmark):

@@ -145,6 +145,8 @@ class F52017(F12017):
     """
     .. [1] Problem Definitions and Evaluation Criteria for the CEC 2017
     Special Session and Competition on Single Objective Real-Parameter Numerical Optimization
+
+    The competition code evaluates the shifted coordinates before rotation.
     """
     name = "F5: Shifted and Rotated Schaffer’s F7 Function"
     latex_formula = r'F_1(x) = \sum_{i=1}^D z_i^2 + bias, z=x-o,\\ x=[x_1, ..., x_D]; o=[o_1, ..., o_D]: \text{the shifted global optimum}'
@@ -165,8 +167,7 @@ class F52017(F12017):
     def evaluate(self, x, *args):
         self.n_fe += 1
         self.check_solution(x, self.dim_max, self.dim_supported)
-        z = np.dot(self.f_matrix, 0.5*(x - self.f_shift)/100)
-        return operator.schaffer_f7_func(z) + self.f_bias
+        return operator.schaffer_f7_func(x - self.f_shift) + self.f_bias
 
 
 class F62017(F12017):

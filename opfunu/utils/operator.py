@@ -268,6 +268,22 @@ def lunacek_bi_rastrigin_func(x, miu0=2.5, d=1, shift=0.0):
     return result
 
 
+def lunacek_bi_rastrigin_cec_func(x, f_shift, f_matrix):
+    """Evaluate the shifted and rotated Lunacek function from the CEC 2021 reference."""
+    x = np.asarray(x).ravel()
+    f_shift = np.asarray(f_shift).ravel()
+    ndim = len(x)
+    mu0 = 2.5
+    s = 1.0 - 1.0 / (2.0 * np.sqrt(ndim + 20) - 8.2)
+    mu1 = -np.sqrt((mu0 ** 2 - 1.0) / s)
+
+    signed = 0.2 * (x - f_shift) * np.where(f_shift < 0, -1.0, 1.0)
+    first_basin = np.sum(signed ** 2)
+    second_basin = s * np.sum((signed + mu0 - mu1) ** 2) + ndim
+    rotated = np.dot(f_matrix, signed)
+    return min(first_basin, second_basin) + 10.0 * (ndim - np.sum(np.cos(2.0 * np.pi * rotated)))
+
+
 def calculate_weight(x, delta=1.):
     ndim = len(x)
     temp = np.sum(x ** 2)
@@ -316,8 +332,9 @@ def hgbat_func(x, shift=0.0):
 
 
 def zakharov_func(x):
-    x = np.array(x).ravel()
-    temp = np.sum(0.5 * x)
+    """Evaluate Zakharov with the coordinate weights used by CEC 2017 and 2022."""
+    x = np.asarray(x).ravel()
+    temp = np.sum(0.5 * np.arange(1, len(x) + 1) * x)
     return np.sum(x ** 2) + temp ** 2 + temp ** 4
 
 
@@ -349,13 +366,12 @@ def expanded_schaffer_f6_func(x):
 
 
 def schaffer_f7_func(x):
-    x = np.array(x).ravel()
-    ndim = len(x)
-    result = 0.0
-    for idx in range(0, ndim - 1):
-        t = x[idx] ** 2 + x[idx + 1] ** 2
-        result += np.sqrt(t) * (np.sin(50. * t ** 0.2) + 1)
-    return (result / (ndim - 1)) ** 2
+    """Evaluate the Schaffer F7 kernel from the CEC 2017 and 2022 reference code."""
+    x = np.asarray(x).ravel()
+    radii = np.sqrt(x[:-1] ** 2 + x[1:] ** 2)
+    terms = np.sqrt(radii) * (1.0 + np.sin(50.0 * radii ** 0.2) ** 2)
+    scale = 1.0 / (len(x) - 1)
+    return (np.sum(terms) * scale) ** 2
 
 
 def chebyshev_func(x):
