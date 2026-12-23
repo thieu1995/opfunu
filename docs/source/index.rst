@@ -65,7 +65,7 @@ traditional functions with different dimensions are implemented.
 * **Free software:** GNU General Public License (GPL) V3 license
 * **Total problems**: > 500 problems
 * **Documentation:** https://opfunu.readthedocs.io
-* **Python versions:** >= 3.7.x
+* **Python versions:** 3.8 and newer
 * **Dependencies:** numpy, matplotlib
 
 

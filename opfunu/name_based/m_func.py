@@ -4,6 +4,8 @@
 #       Github: https://github.com/thieu1995        %                         
 # --------------------------------------------------%
 
+from math import factorial
+
 import numpy as np
 from opfunu.benchmark import Benchmark
 
@@ -531,7 +533,7 @@ class Mishra07(Benchmark):
     def evaluate(self, x, *args):
         self.check_solution(x)
         self.n_fe += 1
-        return (np.prod(x) - np.math.factorial(self.ndim)) ** 2.0
+        return (np.prod(x) - factorial(self.ndim)) ** 2.0
 
 
 class Mishra08(Benchmark):
