@@ -101,8 +101,8 @@ class Meyer(Benchmark):
     name = "Meyer Function"
     latex_formula = r'f(x)'
     latex_formula_dimension = r'd = 3'
-    latex_formula_bounds = r'x_1 \in [0, 1], x_2 \in [100, 1000], x_3 \in [100, 500]'
-    latex_formula_global_optimum = r'f(5.6096364710e-3, 6.1813463463e2, 3.4522363462e2) = 8.7945855171e1'
+    latex_formula_bounds = r'x_1 \in [0, 1], x_2 \in [100, 10000], x_3 \in [100, 500]'
+    latex_formula_global_optimum = r'f(5.6096364710e-3, 6.1813463463e3, 3.4522363462e2) = 8.7945855171e1'
     continuous = True
     linear = False
     convex = True
@@ -120,9 +120,9 @@ class Meyer(Benchmark):
         super().__init__()
         self.dim_changeable = False
         self.dim_default = 3
-        self.check_ndim_and_bounds(ndim, bounds, np.array([[0., 1.], [100., 1000.], [100., 500.]]))
+        self.check_ndim_and_bounds(ndim, bounds, np.array([[0., 1.], [100., 10000.], [100., 500.]]))
         self.f_global = 8.7945855171e1
-        self.x_global = np.array([5.6096364710e-3, 6.1813463463e2, 3.4522363462e2])
+        self.x_global = np.array([5.6096364710e-3, 6.1813463463e3, 3.4522363462e2])
         self.a = np.asarray([3.478E+04, 2.861E+04, 2.365E+04, 1.963E+04, 1.637E+04,
                              1.372E+04, 1.154E+04, 9.744E+03, 8.261E+03, 7.030E+03,
                              6.005E+03, 5.147E+03, 4.427E+03, 3.820E+03, 3.307E+03, 2.872E+03])
