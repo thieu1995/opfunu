@@ -4,12 +4,14 @@
 
 + Require Python 3.8 or later and test Python 3.8 through 3.15 in CI.
 + Load bundled CEC data directly from the installed package without `pkg_resources`.
++ Reuse parsed CEC data across instances and filter benchmark classes by supported dimension without loading their data. Unsupported CEC dimensions and missing files now raise exceptions callers can handle.
 
 ## Benchmark corrections
 
 + Align the CEC 2013, 2017, 2019, and 2022 implementations with their competition references. CEC 2017 keeps its public class names and uses the original competition data indices and biases for those classes.
 + Correct the optimum metadata and transformations in CEC 2019. The reported optima of `F22019` and `F32019` now have feasible solutions that evaluate to 1 within numerical tolerance.
 + Treat the default bounds of CEC 2005 F7 and F25 as initialization ranges. Report the unpublished optimum of CEC 2008 F7 as `None` for both `x_global` and `f_global`.
++ Preserve the reproducible output of CEC 2008 F7 while isolating its random generator from the caller.
 + Correct the Meyer benchmark's optimum and bounds, handle single-element elliptic inputs, and match the CEC formulas for Zakharov, Schaffer F7, and Lunacek.
 
 ## Testing and CI

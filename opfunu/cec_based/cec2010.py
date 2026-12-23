@@ -9,6 +9,9 @@ from opfunu.cec_based.cec import CecBenchmark
 from opfunu.utils import operator
 
 
+_DEFAULT_GROUP_SIZE = 50
+
+
 class F12010(CecBenchmark):
     """
     .. [1] Benchmark Functions for the CEC’2010 Special Session and Competition on Large-Scale Global Optimization
@@ -36,11 +39,11 @@ class F12010(CecBenchmark):
     # n_basins = 1
     # n_valleys = 1
 
+    dim_default = 1000
+    dim_max = 1000
+
     def __init__(self, ndim=None, bounds=None, f_shift="f01_o"):
         super().__init__()
-        self.dim_changeable = True
-        self.dim_default = 1000
-        self.dim_max = 1000
         self.check_ndim_and_bounds(ndim, self.dim_max, bounds, np.array([[-100., 100.] for _ in range(self.dim_default)]))
         self.make_support_data_path("data_2010")
         self.f_shift = self.check_shift_data(f_shift)[:self.ndim]
@@ -125,12 +128,15 @@ class F42010(CecBenchmark):
     # n_basins = 1
     # n_valleys = 1
 
-    def __init__(self, ndim=None, bounds=None, f_shift="f04_op", f_matrix="f04_m", m_group=50):
+    dim_default = 1000
+    dim_max = 1000
+    dim_min = 2 * _DEFAULT_GROUP_SIZE
+
+    def __init__(self, ndim=None, bounds=None, f_shift="f04_op", f_matrix="f04_m", m_group=_DEFAULT_GROUP_SIZE):
         super().__init__()
-        self.dim_changeable = True
-        self.dim_default = 1000
-        self.dim_max = 1000
         self.check_ndim_and_bounds(ndim, self.dim_max, bounds, np.array([[-100., 100.] for _ in range(self.dim_default)]))
+        self.m_group = self.check_m_group(m_group)
+        self.dim_min = 2 * self.m_group
         self.make_support_data_path("data_2010")
         f_shift = self.load_matrix_data(f_shift)
         self.f_matrix = self.check_matrix_data(f_matrix, False)
@@ -140,7 +146,6 @@ class F42010(CecBenchmark):
         else:
             np.random.seed(0)
             self.P = np.random.permutation(self.ndim)
-        self.m_group = self.check_m_group(m_group)
         self.f_global = 0
         self.x_global = self.f_shift
         self.paras = {"f_shift": self.f_shift, "P": self.P, "f_matrix": self.f_matrix, "m_group": self.m_group}
@@ -168,7 +173,7 @@ class F52010(F42010):
 
     unimodal = False
 
-    def __init__(self, ndim=None, bounds=None, f_shift="f05_op", f_matrix="f05_m", m_group=50):
+    def __init__(self, ndim=None, bounds=None, f_shift="f05_op", f_matrix="f05_m", m_group=_DEFAULT_GROUP_SIZE):
         super().__init__(ndim, bounds, f_shift, f_matrix, m_group)
         self.check_ndim_and_bounds(ndim, self.dim_max, bounds, np.array([[-5., 5.] for _ in range(self.dim_default)]))
 
@@ -195,7 +200,7 @@ class F62010(F42010):
 
     unimodal = False
 
-    def __init__(self, ndim=None, bounds=None, f_shift="f06_op", f_matrix="f06_m", m_group=50):
+    def __init__(self, ndim=None, bounds=None, f_shift="f06_op", f_matrix="f06_m", m_group=_DEFAULT_GROUP_SIZE):
         super().__init__(ndim, bounds, f_shift, f_matrix, m_group)
         self.check_ndim_and_bounds(ndim, self.dim_max, bounds, np.array([[-32., 32.] for _ in range(self.dim_default)]))
 
@@ -237,12 +242,15 @@ class F72010(CecBenchmark):
     # n_basins = 1
     # n_valleys = 1
 
-    def __init__(self, ndim=None, bounds=None, f_shift="f07_op", m_group=50):
+    dim_default = 1000
+    dim_max = 1000
+    dim_min = 2 * _DEFAULT_GROUP_SIZE
+
+    def __init__(self, ndim=None, bounds=None, f_shift="f07_op", m_group=_DEFAULT_GROUP_SIZE):
         super().__init__()
-        self.dim_changeable = True
-        self.dim_default = 1000
-        self.dim_max = 1000
         self.check_ndim_and_bounds(ndim, self.dim_max, bounds, np.array([[-100., 100.] for _ in range(self.dim_default)]))
+        self.m_group = self.check_m_group(m_group)
+        self.dim_min = 2 * self.m_group
         self.make_support_data_path("data_2010")
         f_shift = self.load_matrix_data(f_shift)
         self.f_shift = f_shift[:1, :].ravel()[:self.ndim]
@@ -251,7 +259,6 @@ class F72010(CecBenchmark):
         else:
             np.random.seed(0)
             self.P = np.random.permutation(self.ndim)
-        self.m_group = self.check_m_group(m_group)
         self.f_global = 0
         self.x_global = self.f_shift
         self.paras = {"f_shift": self.f_shift, "P": self.P, "m_group": self.m_group}
@@ -277,7 +284,7 @@ class F82010(F72010):
 
     unimodal = False
 
-    def __init__(self, ndim=None, bounds=None, f_shift="f08_op", m_group=50):
+    def __init__(self, ndim=None, bounds=None, f_shift="f08_op", m_group=_DEFAULT_GROUP_SIZE):
         super().__init__(ndim, bounds, f_shift, m_group)
         self.x_global = self.f_shift.copy()
         self.x_global[self.P[:self.m_group]] = self.f_shift[self.P[:self.m_group]] + 1
@@ -319,12 +326,15 @@ class F92010(CecBenchmark):
     # n_basins = 1
     # n_valleys = 1
 
-    def __init__(self, ndim=None, bounds=None, f_shift="f09_op", f_matrix="f09_m", m_group=50):
+    dim_default = 1000
+    dim_max = 1000
+    dim_min = 2 * _DEFAULT_GROUP_SIZE
+
+    def __init__(self, ndim=None, bounds=None, f_shift="f09_op", f_matrix="f09_m", m_group=_DEFAULT_GROUP_SIZE):
         super().__init__()
-        self.dim_changeable = True
-        self.dim_default = 1000
-        self.dim_max = 1000
         self.check_ndim_and_bounds(ndim, self.dim_max, bounds, np.array([[-100., 100.] for _ in range(self.dim_default)]))
+        self.m_group = self.check_m_group(m_group)
+        self.dim_min = 2 * self.m_group
         self.make_support_data_path("data_2010")
         self.f_matrix = self.check_matrix_data(f_matrix, False)
         f_shift = self.load_matrix_data(f_shift)
@@ -334,7 +344,6 @@ class F92010(CecBenchmark):
         else:
             np.random.seed(0)
             self.P = np.random.permutation(self.ndim)
-        self.m_group = self.check_m_group(m_group)
         self.f_global = 0
         self.x_global = self.f_shift
         self.count_up = int(self.ndim / (2*self.m_group))
@@ -365,7 +374,7 @@ class F102010(F92010):
 
     unimodal = False
 
-    def __init__(self, ndim=None, bounds=None, f_shift="f10_op", f_matrix="f10_m", m_group=50):
+    def __init__(self, ndim=None, bounds=None, f_shift="f10_op", f_matrix="f10_m", m_group=_DEFAULT_GROUP_SIZE):
         super().__init__(ndim, bounds, f_shift, f_matrix, m_group)
         self.check_ndim_and_bounds(ndim, self.dim_max, bounds, np.array([[-5., 5.] for _ in range(self.dim_default)]))
 
@@ -394,7 +403,7 @@ class F112010(F92010):
 
     unimodal = False
 
-    def __init__(self, ndim=None, bounds=None, f_shift="f11_op", f_matrix="f11_m", m_group=50):
+    def __init__(self, ndim=None, bounds=None, f_shift="f11_op", f_matrix="f11_m", m_group=_DEFAULT_GROUP_SIZE):
         super().__init__(ndim, bounds, f_shift, f_matrix, m_group)
         self.check_ndim_and_bounds(ndim, self.dim_max, bounds, np.array([[-32., 32.] for _ in range(self.dim_default)]))
 
@@ -421,7 +430,7 @@ class F122010(F72010):
     latex_formula_bounds = r'x_i \in [-100.0, 100.0], \forall i \in  [1, D]'
     latex_formula_global_optimum = r'\text{Global optimum: } x^* = o, F_1(x^*) = 0'
 
-    def __init__(self, ndim=None, bounds=None, f_shift="f11_op", m_group=50):
+    def __init__(self, ndim=None, bounds=None, f_shift="f11_op", m_group=_DEFAULT_GROUP_SIZE):
         super().__init__(ndim, bounds, f_shift, m_group)
         self.count_up = int(self.ndim / (2 * self.m_group))
 
@@ -448,7 +457,7 @@ class F132010(F72010):
     latex_formula_global_optimum = r'\text{Global optimum: } x^* = o, F_1(x^*) = 0'
     unimodal = False
 
-    def __init__(self, ndim=None, bounds=None, f_shift="f13_op", m_group=50):
+    def __init__(self, ndim=None, bounds=None, f_shift="f13_op", m_group=_DEFAULT_GROUP_SIZE):
         super().__init__(ndim, bounds, f_shift, m_group)
         self.count_up = int(self.ndim / (2 * self.m_group))
         self.x_global = self.f_shift.copy()
@@ -477,7 +486,7 @@ class F142010(F92010):
     latex_formula_bounds = r'x_i \in [-100.0, 100.0], \forall i \in  [1, D]'
     latex_formula_global_optimum = r'\text{Global optimum: } x^* = o, F_1(x^*) = 0'
 
-    def __init__(self, ndim=None, bounds=None, f_shift="f14_op", f_matrix="f14_m", m_group=50):
+    def __init__(self, ndim=None, bounds=None, f_shift="f14_op", f_matrix="f14_m", m_group=_DEFAULT_GROUP_SIZE):
         super().__init__(ndim, bounds, f_shift, f_matrix, m_group)
         self.count_up = int(self.ndim / self.m_group)
 
@@ -505,7 +514,7 @@ class F152010(F92010):
 
     unimodal = False
 
-    def __init__(self, ndim=None, bounds=None, f_shift="f15_op", f_matrix="f15_m", m_group=50):
+    def __init__(self, ndim=None, bounds=None, f_shift="f15_op", f_matrix="f15_m", m_group=_DEFAULT_GROUP_SIZE):
         super().__init__(ndim, bounds, f_shift, f_matrix, m_group)
         self.check_ndim_and_bounds(ndim, self.dim_max, bounds, np.array([[-5., 5.] for _ in range(self.dim_default)]))
         self.count_up = int(self.ndim / self.m_group)
@@ -534,7 +543,7 @@ class F162010(F92010):
 
     unimodal = False
 
-    def __init__(self, ndim=None, bounds=None, f_shift="f16_op", f_matrix="f16_m", m_group=50):
+    def __init__(self, ndim=None, bounds=None, f_shift="f16_op", f_matrix="f16_m", m_group=_DEFAULT_GROUP_SIZE):
         super().__init__(ndim, bounds, f_shift, f_matrix, m_group)
         self.check_ndim_and_bounds(ndim, self.dim_max, bounds, np.array([[-32., 32.] for _ in range(self.dim_default)]))
         self.count_up = int(self.ndim / self.m_group)
@@ -563,7 +572,7 @@ class F172010(F72010):
 
     unimodal = True
 
-    def __init__(self, ndim=None, bounds=None, f_shift="f17_op", m_group=50):
+    def __init__(self, ndim=None, bounds=None, f_shift="f17_op", m_group=_DEFAULT_GROUP_SIZE):
         super().__init__(ndim, bounds, f_shift, m_group)
         self.count_up = int(self.ndim / self.m_group)
 
@@ -590,7 +599,7 @@ class F182010(F72010):
 
     unimodal = False
 
-    def __init__(self, ndim=None, bounds=None, f_shift="f18_op", m_group=50):
+    def __init__(self, ndim=None, bounds=None, f_shift="f18_op", m_group=_DEFAULT_GROUP_SIZE):
         super().__init__(ndim, bounds, f_shift, m_group)
         self.count_up = int(self.ndim / self.m_group)
         self.x_global = self.f_shift + 1

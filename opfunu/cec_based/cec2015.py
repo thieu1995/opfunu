@@ -40,12 +40,12 @@ class F12015(CecBenchmark):
 
     characteristics = ["Smooth but narrow ridge"]
 
+    dim_default = 10
+    dim_max = 30
+    dim_supported = (10, 30)
+
     def __init__(self, ndim=None, bounds=None, f_shift="shift_data_1_D", f_matrix="M_1_D", f_bias=100.):
         super().__init__()
-        self.dim_changeable = True
-        self.dim_default = 10
-        self.dim_max = 30
-        self.dim_supported = [10, 30]
         self.check_ndim_and_bounds(ndim, self.dim_max, bounds, np.array([[-100., 100.] for _ in range(self.dim_default)]))
         self.make_support_data_path("data_2015")
         self.f_shift = self.check_matrix_data(f_shift, needed_dim=True).ravel()
@@ -314,12 +314,12 @@ class F102015(CecBenchmark):
 
     characteristics = []
 
+    dim_default = 10
+    dim_max = 30
+    dim_supported = (10, 30)
+
     def __init__(self, ndim=None, bounds=None, f_shift="shift_data_10_D", f_matrix="M_10_D", f_shuffle="shuffle_data_10_D", f_bias=1000.):
         super().__init__()
-        self.dim_changeable = True
-        self.dim_default = 10
-        self.dim_max = 30
-        self.dim_supported = [10, 30]
         self.check_ndim_and_bounds(ndim, self.dim_max, bounds, np.array([[-100., 100.] for _ in range(self.dim_default)]))
         self.make_support_data_path("data_2015")
         self.f_shift = self.check_matrix_data(f_shift, needed_dim=True).ravel()
@@ -448,12 +448,12 @@ class F132015(CecBenchmark):
     # n_valleys = 1
     characteristics = ["Asymmetrical", "Different properties around different local optima"]
 
+    dim_default = 10
+    dim_max = 30
+    dim_supported = (10, 30)
+
     def __init__(self, ndim=None, bounds=None, f_shift="shift_data_13_D", f_matrix="M_13_D", f_bias=1300.):
         super().__init__()
-        self.dim_changeable = True
-        self.dim_default = 10
-        self.dim_max = 30
-        self.dim_supported = [10, 30]
         self.check_ndim_and_bounds(ndim, self.dim_max, bounds, np.array([[-100., 100.] for _ in range(self.dim_default)]))
         self.make_support_data_path("data_2015")
         self.f_shift = self.check_matrix_data(f_shift, needed_dim=True).ravel().reshape((5, -1))
@@ -569,12 +569,12 @@ class F152015(CecBenchmark):
 
     modality = False
 
+    dim_default = 10
+    dim_max = 30
+    dim_supported = (10, 30)
+
     def __init__(self, ndim=None, bounds=None, f_shift="shift_data_15_D", f_matrix="M_15_D", f_bias=1500.):
         super().__init__()
-        self.dim_changeable = True
-        self.dim_default = 10
-        self.dim_max = 30
-        self.dim_supported = [10, 30]
         self.check_ndim_and_bounds(ndim, self.dim_max, bounds, np.array([[-100., 100.] for _ in range(self.dim_default)]))
         self.make_support_data_path("data_2015")
         self.f_shift = self.check_matrix_data(f_shift, needed_dim=True).ravel().reshape((5, -1))

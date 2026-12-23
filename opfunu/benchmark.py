@@ -158,16 +158,14 @@ class Benchmark:
         Returns
         -------
         val: bool
-             Always true if dim_changeable = True, Else return ndim == self.ndim
+             Whether the benchmark supports the requested dimension.
         """
         assert (ndim is None) or (isinstance(ndim, int) and (not ndim < 0)), "The dimension ndim must be None or a positive integer"
         if ndim is None:
             return True
-        else:
-            if self.dim_changeable:
-                return ndim > 0
-            else:
-                return ndim == self.ndim
+        if not self.dim_changeable:
+            return ndim == self.ndim
+        return ndim > 1 and (not self.dim_supported or ndim in self.dim_supported)
 
     def is_succeed(self, x, tol=1.e-5):
         """

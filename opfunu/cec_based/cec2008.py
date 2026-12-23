@@ -37,11 +37,11 @@ class F12008(CecBenchmark):
     # n_basins = 1
     # n_valleys = 1
 
+    dim_default = 500
+    dim_max = 1000
+
     def __init__(self, ndim=None, bounds=None, f_shift="sphere_shift_func_data", f_bias=-450.):
         super().__init__()
-        self.dim_changeable = True
-        self.dim_default = 500
-        self.dim_max = 1000
         self.check_ndim_and_bounds(ndim, self.dim_max, bounds, np.array([[-100., 100.] for _ in range(self.dim_default)]))
         self.make_support_data_path("data_2008")
         self.f_shift = self.check_shift_data(f_shift)[:self.ndim]
@@ -84,11 +84,11 @@ class F22008(CecBenchmark):
     # n_basins = 1
     # n_valleys = 1
 
+    dim_default = 500
+    dim_max = 1000
+
     def __init__(self, ndim=None, bounds=None, f_shift="schwefel_shift_func_data", f_bias=-450.):
         super().__init__()
-        self.dim_changeable = True
-        self.dim_default = 500
-        self.dim_max = 1000
         self.check_ndim_and_bounds(ndim, self.dim_max, bounds, np.array([[-100., 100.] for _ in range(self.dim_default)]))
         self.make_support_data_path("data_2008")
         self.f_shift = self.check_shift_data(f_shift)[:self.ndim]
@@ -131,11 +131,11 @@ class F32008(CecBenchmark):
     # n_basins = 1
     # n_valleys = 1
 
+    dim_default = 500
+    dim_max = 1000
+
     def __init__(self, ndim=None, bounds=None, f_shift="rosenbrock_shift_func_data", f_bias=-390.):
         super().__init__()
-        self.dim_changeable = True
-        self.dim_default = 500
-        self.dim_max = 1000
         self.check_ndim_and_bounds(ndim, self.dim_max, bounds, np.array([[-100., 100.] for _ in range(self.dim_default)]))
         self.make_support_data_path("data_2008")
         self.f_shift = self.check_shift_data(f_shift)[:self.ndim]
@@ -178,11 +178,11 @@ class F42008(CecBenchmark):
     # n_basins = 1
     # n_valleys = 1
 
+    dim_default = 500
+    dim_max = 1000
+
     def __init__(self, ndim=None, bounds=None, f_shift="rastrigin_shift_func_data", f_bias=-330.):
         super().__init__()
-        self.dim_changeable = True
-        self.dim_default = 500
-        self.dim_max = 1000
         self.check_ndim_and_bounds(ndim, self.dim_max, bounds, np.array([[-5., 5.] for _ in range(self.dim_default)]))
         self.make_support_data_path("data_2008")
         self.f_shift = self.check_shift_data(f_shift)[:self.ndim]
@@ -226,11 +226,11 @@ class F52008(CecBenchmark):
     # n_basins = 1
     # n_valleys = 1
 
+    dim_default = 500
+    dim_max = 1000
+
     def __init__(self, ndim=None, bounds=None, f_shift="griewank_shift_func_data", f_bias=-180.):
         super().__init__()
-        self.dim_changeable = True
-        self.dim_default = 500
-        self.dim_max = 1000
         self.check_ndim_and_bounds(ndim, self.dim_max, bounds, np.array([[-600., 600.] for _ in range(self.dim_default)]))
         self.make_support_data_path("data_2008")
         self.f_shift = self.check_shift_data(f_shift)[:self.ndim]
@@ -274,11 +274,11 @@ class F62008(CecBenchmark):
     # n_basins = 1
     # n_valleys = 1
 
+    dim_default = 500
+    dim_max = 1000
+
     def __init__(self, ndim=None, bounds=None, f_shift="ackley_shift_func_data", f_bias=-140.):
         super().__init__()
-        self.dim_changeable = True
-        self.dim_default = 500
-        self.dim_max = 1000
         self.check_ndim_and_bounds(ndim, self.dim_max, bounds, np.array([[-32., 32.] for _ in range(self.dim_default)]))
         self.make_support_data_path("data_2008")
         self.f_shift = self.check_shift_data(f_shift)[:self.ndim]
@@ -321,11 +321,11 @@ class F72008(CecBenchmark):
     # n_basins = 1
     # n_valleys = 1
 
+    dim_default = 500
+    dim_max = 1000
+
     def __init__(self, ndim=None, bounds=None, f_shift="rastrigin_shift_func_data", f_bias=0.):
         super().__init__()
-        self.dim_changeable = True
-        self.dim_default = 500
-        self.dim_max = 1000
         self.check_ndim_and_bounds(ndim, self.dim_max, bounds, np.array([[-1., 1.] for _ in range(self.dim_default)]))
         self.make_support_data_path("data_2008")
         self.f_shift = self.check_shift_data(f_shift)[:self.ndim]

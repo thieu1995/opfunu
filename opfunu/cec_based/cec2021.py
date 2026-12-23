@@ -39,12 +39,12 @@ class F12021(CecBenchmark):
 
     characteristics = ["Smooth but narrow ridge"]
 
+    dim_default = 10
+    dim_max = 20
+    dim_supported = (2, 10, 20)
+
     def __init__(self, ndim=None, bounds=None, f_shift="shift_data_1", f_matrix="M_1_D", f_bias=100.):
         super().__init__()
-        self.dim_changeable = True
-        self.dim_default = 10
-        self.dim_max = 20
-        self.dim_supported = [2, 10, 20]
         self.check_ndim_and_bounds(ndim, self.dim_max, bounds, np.array([[-100., 100.] for _ in range(self.dim_default)]))
         self.make_support_data_path("data_2021")
         self.f_shift = self.check_shift_data(f_shift)[:self.ndim]
@@ -91,12 +91,12 @@ class F22021(CecBenchmark):
 
     characteristics = ["Local optima’s number is huge", "The penultimate local optimum is far from the global optimum."]
 
+    dim_default = 10
+    dim_max = 20
+    dim_supported = (2, 10, 20)
+
     def __init__(self, ndim=None, bounds=None, f_shift="shift_data_2", f_matrix="M_2_D", f_bias=1100.):
         super().__init__()
-        self.dim_changeable = True
-        self.dim_default = 10
-        self.dim_max = 20
-        self.dim_supported = [2, 10, 20]
         self.check_ndim_and_bounds(ndim, self.dim_max, bounds, np.array([[-100., 100.] for _ in range(self.dim_default)]))
         self.make_support_data_path("data_2021")
         self.f_shift = self.check_shift_data(f_shift)[:self.ndim]
@@ -143,12 +143,12 @@ class F32021(CecBenchmark):
 
     characteristics = ["Asymmetrical", "Continuous everywhere yet differentiable nowhere"]
 
+    dim_default = 10
+    dim_max = 20
+    dim_supported = (2, 10, 20)
+
     def __init__(self, ndim=None, bounds=None, f_shift="shift_data_3", f_matrix="M_3_D", f_bias=700.):
         super().__init__()
-        self.dim_changeable = True
-        self.dim_default = 10
-        self.dim_max = 20
-        self.dim_supported = [2, 10, 20]
         self.check_ndim_and_bounds(ndim, self.dim_max, bounds, np.array([[-100., 100.] for _ in range(self.dim_default)]))
         self.make_support_data_path("data_2021")
         self.f_shift = self.check_shift_data(f_shift)[:self.ndim]
@@ -194,12 +194,12 @@ class F42021(CecBenchmark):
 
     characteristics = ["Optimal point locates in flat area"]
 
+    dim_default = 10
+    dim_max = 20
+    dim_supported = (2, 10, 20)
+
     def __init__(self, ndim=None, bounds=None, f_shift="shift_data_4", f_matrix="M_4_D", f_bias=1900.):
         super().__init__()
-        self.dim_changeable = True
-        self.dim_default = 10
-        self.dim_max = 20
-        self.dim_supported = [2, 10, 20]
         self.check_ndim_and_bounds(ndim, self.dim_max, bounds, np.array([[-100., 100.] for _ in range(self.dim_default)]))
         self.make_support_data_path("data_2021")
         self.f_shift = self.check_shift_data(f_shift)[:self.ndim]
@@ -246,12 +246,12 @@ class F52021(CecBenchmark):
 
     characteristics = ["Different properties for different variables subcomponents"]
 
+    dim_default = 10
+    dim_max = 20
+    dim_supported = (10, 20)
+
     def __init__(self, ndim=None, bounds=None, f_shift="shift_data_5", f_matrix="M_5_D", f_shuffle="shuffle_data_5_D", f_bias=1700.):
         super().__init__()
-        self.dim_changeable = True
-        self.dim_default = 10
-        self.dim_max = 20
-        self.dim_supported = [10, 20]
         self.check_ndim_and_bounds(ndim, self.dim_max, bounds, np.array([[-100., 100.] for _ in range(self.dim_default)]))
         self.make_support_data_path("data_2021")
         self.f_shift = self.check_shift_data(f_shift)[:self.ndim]
@@ -310,12 +310,12 @@ class F62021(CecBenchmark):
 
     characteristics = []
 
+    dim_default = 10
+    dim_max = 20
+    dim_supported = (10, 20)
+
     def __init__(self, ndim=None, bounds=None, f_shift="shift_data_6", f_matrix="M_6_D", f_shuffle="shuffle_data_6_D", f_bias=1600.):
         super().__init__()
-        self.dim_changeable = True
-        self.dim_default = 10
-        self.dim_max = 20
-        self.dim_supported = [10, 20]
         self.check_ndim_and_bounds(ndim, self.dim_max, bounds, np.array([[-100., 100.] for _ in range(self.dim_default)]))
         self.make_support_data_path("data_2021")
         self.f_shift = self.check_shift_data(f_shift)[:self.ndim]
@@ -374,12 +374,12 @@ class F72021(CecBenchmark):
 
     characteristics = ["Different properties for different variables subcomponents"]
 
+    dim_default = 10
+    dim_max = 20
+    dim_supported = (10, 20)
+
     def __init__(self, ndim=None, bounds=None, f_shift="shift_data_7", f_matrix="M_7_D", f_shuffle="shuffle_data_7_D", f_bias=2100.):
         super().__init__()
-        self.dim_changeable = True
-        self.dim_default = 10
-        self.dim_max = 20
-        self.dim_supported = [10, 20]
         self.check_ndim_and_bounds(ndim, self.dim_max, bounds, np.array([[-100., 100.] for _ in range(self.dim_default)]))
         self.make_support_data_path("data_2021")
         self.f_shift = self.check_shift_data(f_shift)[:self.ndim]
@@ -439,12 +439,12 @@ class F82021(CecBenchmark):
     modality = True  # Number of ambiguous peaks, unknown # peaks
     characteristics = ["Asymmetrical", "Different properties around different local optima"]
 
+    dim_default = 10
+    dim_max = 20
+    dim_supported = (2, 10, 20)
+
     def __init__(self, ndim=None, bounds=None, f_shift="shift_data_8", f_matrix="M_8_D", f_bias=2200.):
         super().__init__()
-        self.dim_changeable = True
-        self.dim_default = 10
-        self.dim_max = 20
-        self.dim_supported = [2, 10, 20]
         self.check_ndim_and_bounds(ndim, self.dim_max, bounds, np.array([[-100., 100.] for _ in range(self.dim_default)]))
         self.make_support_data_path("data_2021")
         self.f_shift = self.check_shift_matrix(f_shift)[:, :self.ndim]
@@ -516,12 +516,12 @@ class F92021(CecBenchmark):
     # n_valleys = 1
     characteristics = ["Asymmetrical", "Different properties around different local optima"]
 
+    dim_default = 10
+    dim_max = 20
+    dim_supported = (2, 10, 20)
+
     def __init__(self, ndim=None, bounds=None, f_shift="shift_data_9", f_matrix="M_9_D", f_bias=2400.):
         super().__init__()
-        self.dim_changeable = True
-        self.dim_default = 10
-        self.dim_max = 20
-        self.dim_supported = [2, 10, 20]
         self.check_ndim_and_bounds(ndim, self.dim_max, bounds, np.array([[-100., 100.] for _ in range(self.dim_default)]))
         self.make_support_data_path("data_2021")
         self.f_shift = self.check_shift_matrix(f_shift)[:, :self.ndim]
@@ -598,12 +598,12 @@ class F102021(CecBenchmark):
     # n_valleys = 1
     characteristics = ["Asymmetrical", "Different properties around different local optima"]
 
+    dim_default = 10
+    dim_max = 20
+    dim_supported = (2, 10, 20)
+
     def __init__(self, ndim=None, bounds=None, f_shift="shift_data_10", f_matrix="M_10_D", f_bias=2500.):
         super().__init__()
-        self.dim_changeable = True
-        self.dim_default = 10
-        self.dim_max = 20
-        self.dim_supported = [2, 10, 20]
         self.check_ndim_and_bounds(ndim, self.dim_max, bounds, np.array([[-100., 100.] for _ in range(self.dim_default)]))
         self.make_support_data_path("data_2021")
         self.f_shift = self.check_shift_matrix(f_shift)[:, :self.ndim]

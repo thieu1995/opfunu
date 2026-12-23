@@ -39,11 +39,12 @@ class F12019(CecBenchmark):
 
     characteristics = ["Multimodal with one global minimum", "Very highly conditioned", "fully parameter-dependent"]
 
+    dim_changeable = False
+    dim_default = 9
+    dim_max = 9
+
     def __init__(self, ndim=None, bounds=None, f_shift="shift_data_1", f_bias=1.):
         super().__init__()
-        self.dim_changeable = False
-        self.dim_default = 9
-        self.dim_max = 9
         self.check_ndim_and_bounds(ndim, self.dim_max, bounds, np.array([[-8192., 8192.] for _ in range(self.dim_default)]))
         self.make_support_data_path("data_2019")
         self.f_shift = self.check_shift_data(f_shift)[:self.ndim]
@@ -88,11 +89,12 @@ class F22019(CecBenchmark):
 
     characteristics = ["Multimodal with one global minimum", "Very highly conditioned", "fully parameter-dependent"]
 
+    dim_changeable = False
+    dim_default = 16
+    dim_max = 16
+
     def __init__(self, ndim=None, bounds=None, f_shift="shift_data_2", f_bias=1.):
         super().__init__()
-        self.dim_changeable = False
-        self.dim_default = 16
-        self.dim_max = 16
         self.check_ndim_and_bounds(ndim, self.dim_max, bounds, np.array([[-16384., 16384.] for _ in range(self.dim_default)]))
         self.make_support_data_path("data_2019")
         self.f_shift = self.check_shift_data(f_shift)[:self.ndim]
@@ -143,11 +145,12 @@ class F32019(CecBenchmark):
 
     characteristics = ["Multimodal with one global minimum", "Very highly conditioned", "fully parameter-dependent"]
 
+    dim_changeable = False
+    dim_default = 18
+    dim_max = 18
+
     def __init__(self, ndim=None, bounds=None, f_shift="shift_data_3", f_bias=1.):
         super().__init__()
-        self.dim_changeable = False
-        self.dim_default = 18
-        self.dim_max = 18
         self.check_ndim_and_bounds(ndim, self.dim_max, bounds, np.array([[-4., 4.] for _ in range(self.dim_default)]))
         self.make_support_data_path("data_2019")
         self.f_shift = self.check_shift_data(f_shift)[:self.ndim]
@@ -197,12 +200,12 @@ class F42019(CecBenchmark):
 
     characteristics = ["Local optima’s number is huge", "The penultimate optimum is far from the global optimum"]
 
+    dim_default = 10
+    dim_max = 10
+    dim_supported = (2, 10)
+
     def __init__(self, ndim=None, bounds=None, f_shift="shift_data_4", f_matrix="M_4_D", f_bias=1.):
         super().__init__()
-        self.dim_changeable = True
-        self.dim_default = 10
-        self.dim_max = 10
-        self.dim_supported = [2, 10]
         self.check_ndim_and_bounds(ndim, self.dim_max, bounds, np.array([[-100., 100.] for _ in range(self.dim_default)]))
         self.make_support_data_path("data_2019")
         self.f_shift = self.check_shift_data(f_shift)[:self.ndim]

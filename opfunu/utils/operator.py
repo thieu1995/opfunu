@@ -4,6 +4,8 @@
 #       Github: https://github.com/thieu1995        %                         
 # --------------------------------------------------%
 
+from functools import lru_cache
+
 import numpy as np
 
 
@@ -153,18 +155,32 @@ def doubledip(x, c, s):
         return 0
 
 
+@lru_cache(maxsize=1)
+def _fractal_dips():
+    rng = np.random.RandomState(0)
+    probabilities = (1 / 3,) * 3
+    levels = []
+    for subdivisions in (1, 2, 4):
+        groups = []
+        for _ in range(subdivisions):
+            count = rng.choice(3, p=probabilities)
+            dips = []
+            for _ in range(count):
+                center, scale_draw = rng.uniform(0, 1, size=2)
+                dips.append((center, 1.0 / (subdivisions * (2 - scale_draw))))
+            groups.append(tuple(dips))
+        levels.append(tuple(groups))
+    return tuple(levels)
+
+
 def fractal_1d_func(x):
-    # This function in CEC-2008 F7
-    np.random.seed(0)
-    result1 = 0.0
-    for k in range(1, 4):
-        result2 = 0.0
-        upper = 2 ** (k - 1) + 1
-        for t in range(1, upper):
-            selected = np.random.choice([0, 1, 2], p=1 / 3 * np.ones(3))
-            result2 += np.sum([doubledip(x, np.random.uniform(0, 1), 1.0 / (2 ** (k - 1) * (2 - np.random.uniform(0, 1)))) for _ in range(0, selected)])
-        result1 += result2
-    return result1
+    result = 0.0
+    for groups in _fractal_dips():
+        result += sum(
+            sum(doubledip(x, center, scale) for center, scale in dips)
+            for dips in groups
+        )
+    return np.float64(result)
 
 
 def schwefel_12_func(x):

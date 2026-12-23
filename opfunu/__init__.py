@@ -81,9 +81,17 @@ def get_functions_by_ndim(ndim=None):
         List of the functions
     """
     functions = [cls for classname, cls in ALL_DATABASE if classname not in EXCLUDES]
-    if type(ndim) is int and ndim > 1:
-        return list(filter(lambda f: (f().dim_default == ndim and f().dim_changeable == False), functions))
-    return functions
+    if ndim is None:
+        return functions
+    if type(ndim) is not int or ndim < 1:
+        return []
+
+    matches = []
+    for cls in functions:
+        benchmark = cls if issubclass(cls, cec_based.CecBenchmark) else cls()
+        if not benchmark.dim_changeable and benchmark.dim_default == ndim:
+            matches.append(cls)
+    return matches
 
 
 def get_functions_based_ndim(ndim=None):
@@ -97,9 +105,20 @@ def get_functions_based_ndim(ndim=None):
         List of the functions
     """
     functions = [cls for classname, cls in ALL_DATABASE if classname not in EXCLUDES]
-    if type(ndim) is int and ndim > 1:
-        return list(filter(lambda f: (f().dim_default == ndim or f().dim_changeable == True), functions))
-    return functions
+    if ndim is None:
+        return functions
+    if type(ndim) is not int or ndim < 1:
+        return []
+
+    matches = []
+    for cls in functions:
+        if issubclass(cls, cec_based.CecBenchmark):
+            compatible = cls.supports_dimension(ndim)
+        else:
+            compatible = cls().is_ndim_compatible(ndim)
+        if compatible:
+            matches.append(cls)
+    return matches
 
 
 def get_all_name_based_functions():
@@ -130,8 +149,7 @@ def get_name_based_functions(ndim, continuous=None, linear=None, convex=None, un
 
 def get_cec_based_functions(ndim=None, continuous=None, linear=None, convex=None, unimodal=None, separable=None, differentiable=None,
              scalable=None, randomized_term=None, parametric=True, shifted=True, rotated=None , modality=None):
-    functions = [cls for classname, cls in CEC_DATABASE if classname not in EXCLUDES]
-    functions = list(filter(lambda f: f().is_ndim_compatible(ndim), functions))
+    functions = [cls for cls in get_all_cec_based_functions() if cls.supports_dimension(ndim)]
 
     functions = list(filter(lambda f: (continuous is None) or (f.continuous == continuous), functions))
     functions = list(filter(lambda f: (linear is None) or (f.linear == linear), functions))

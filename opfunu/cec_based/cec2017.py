@@ -40,12 +40,10 @@ class F12017(CecBenchmark):
 
     characteristics = ["Smooth but narrow ridge"]
 
+    dim_supported = (2, 10, 20, 30, 50, 100)
+
     def __init__(self, ndim=None, bounds=None, f_shift="shift_data_1", f_matrix="M_1_D", f_bias=100.):
         super().__init__()
-        self.dim_changeable = True
-        self.dim_default = 30
-        self.dim_max = 100
-        self.dim_supported = [2, 10, 20, 30, 50, 100]
         self.check_ndim_and_bounds(ndim, self.dim_max, bounds, np.array([[-100., 100.] for _ in range(self.dim_default)]))
         self.make_support_data_path("data_2017")
         self.f_shift = self.check_shift_data(f_shift)[:self.ndim]
@@ -306,12 +304,10 @@ class F102017(CecBenchmark):
 
     characteristics = []
 
+    dim_supported = (10, 30, 50, 100)
+
     def __init__(self, ndim=None, bounds=None, f_shift="shift_data_11", f_matrix="M_11_D", f_shuffle="shuffle_data_11_D", f_bias=1100.):
         super().__init__()
-        self.dim_changeable = True
-        self.dim_default = 30
-        self.dim_max = 100
-        self.dim_supported = [10, 30, 50, 100]
         self.check_ndim_and_bounds(ndim, self.dim_max, bounds, np.array([[-100., 100.] for _ in range(self.dim_default)]))
         self.make_support_data_path("data_2017")
         self.f_shift = self.check_shift_data(f_shift)[:self.ndim]
@@ -671,12 +667,10 @@ class F202017(CecBenchmark):
     # n_valleys = 1
     characteristics = ["Asymmetrical", "Different properties around different local optima"]
 
+    dim_supported = (2, 10, 20, 30, 50, 100)
+
     def __init__(self, ndim=None, bounds=None, f_shift="shift_data_21", f_matrix="M_21_D", f_bias=2100.):
         super().__init__()
-        self.dim_changeable = True
-        self.dim_default = 30
-        self.dim_max = 100
-        self.dim_supported = [2, 10, 20, 30, 50, 100]
         self.check_ndim_and_bounds(ndim, self.dim_max, bounds, np.array([[-100., 100.] for _ in range(self.dim_default)]))
         self.make_support_data_path("data_2017")
         self.f_shift = self.check_shift_matrix(f_shift)[:, :self.ndim]
@@ -1159,9 +1153,10 @@ class F282017(F202017):
     characteristics = ["Asymmetrical", "Different properties around different local optima",
                        "Different properties for different variables subcomponents"]
 
+    dim_supported = (10, 30, 50, 100)
+
     def __init__(self, ndim=None, bounds=None, f_shift="shift_data_29", f_matrix="M_29_D", f_shuffle="shuffle_data_29_D", f_bias=2900.):
         super().__init__(ndim, bounds, f_shift, f_matrix, f_bias)
-        self.dim_supported = [10, 30, 50, 100]
         self.f_shuffle = self.check_shuffle_data(f_shuffle, needed_dim=True).reshape((10, -1))
         self.n_funcs = 3
         self.xichmas = [10, 30, 50]
@@ -1208,9 +1203,10 @@ class F292017(F202017):
     characteristics = ["Asymmetrical", "Different properties around different local optima",
                        "Different properties for different variables subcomponents"]
 
+    dim_supported = (10, 30, 50, 100)
+
     def __init__(self, ndim=None, bounds=None, f_shift="shift_data_30", f_matrix="M_30_D", f_shuffle="shuffle_data_30_D", f_bias=3000.):
         super().__init__(ndim, bounds, f_shift, f_matrix, f_bias)
-        self.dim_supported = [10, 30, 50, 100]
         self.f_shuffle = self.check_shuffle_data(f_shuffle, needed_dim=True).reshape((10, -1))
         self.n_funcs = 3
         self.xichmas = [10, 30, 50]
