@@ -349,6 +349,7 @@ class F72005(CecBenchmark):
 
     def __init__(self, ndim=None, bounds=None, f_shift="data_griewank", f_matrix="griewank_M_D", f_bias=-180.):
         super().__init__()
+        self.bounds_are_constraints = bounds is not None
         self.dim_changeable = True
         self.dim_default = 30
         self.dim_max = 100
@@ -1328,4 +1329,5 @@ class F252005(F242005):
 
     def __init__(self, ndim=None, bounds=None, f_shift="data_hybrid_func4", f_matrix="hybrid_func4_M_D", f_bias=260.):
         super().__init__(ndim, bounds, f_shift, f_matrix, f_bias)
+        self.bounds_are_constraints = bounds is not None
         self.check_ndim_and_bounds(ndim, self.dim_max, bounds, np.array([[2., 5.] for _ in range(self.dim_default)]))

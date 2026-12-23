@@ -97,9 +97,13 @@ class F22019(CecBenchmark):
         self.make_support_data_path("data_2019")
         self.f_shift = self.check_shift_data(f_shift)[:self.ndim]
         self.f_bias = f_bias
-        # the f_global and x_global was obtained by executing the cec2019 c code
-        self.f_global = int(np.sqrt(self.ndim)) + f_bias
-        self.x_global = np.zeros(self.ndim)
+        self.f_global = f_bias
+        self.x_global = np.array([
+            [16., -120., 240., -140.],
+            [-120., 1200., -2700., 1680.],
+            [240., -2700., 6480., -4200.],
+            [-140., 1680., -4200., 2800.],
+        ]).ravel()
         self.paras = {"f_shift": self.f_shift, "f_bias": self.f_bias}
 
     def evaluate(self, x, *args):
@@ -113,7 +117,6 @@ class F32019(CecBenchmark):
     .. [1] The 100-Digit Challenge: Problem Definitions and Evaluation Criteria for the 100-Digit
     Challenge Special Session and Competition on Single Objective Numerical Optimization
 
-    **Note: The CEC 2019 implementation and this implementation results match when x* = [0,...,0] and
     """
     name = "F3: Lennard-Jones Minimum Energy Cluster Problem"
     latex_formula = r'F_1(x) = \sum_{i=1}^D z_i^2 + bias, z=x-o,\\ x=[x_1, ..., x_D]; o=[o_1, ..., o_D]: \text{the shifted global optimum}'
@@ -149,9 +152,13 @@ class F32019(CecBenchmark):
         self.make_support_data_path("data_2019")
         self.f_shift = self.check_shift_data(f_shift)[:self.ndim]
         self.f_bias = f_bias
-        # f_global calculated by verifying the cec2019 C value for f(x*) where x*==f_shift
-        self.f_global = 12.712062001703194 + self.f_bias
-        self.x_global = self.f_shift
+        self.f_global = f_bias
+        edge_pairs, opposite_pairs = 12, 3
+        edge_distance = ((edge_pairs + opposite_pairs / 64) /
+                         (edge_pairs + opposite_pairs / 8)) ** (1 / 6)
+        radius = edge_distance / np.sqrt(2)
+        axes = np.eye(3) * radius
+        self.x_global = np.concatenate((axes, -axes)).ravel()
         self.paras = {"f_shift": self.f_shift, "f_bias": self.f_bias}
 
     def evaluate(self, x, *args):
@@ -190,7 +197,7 @@ class F42019(CecBenchmark):
 
     characteristics = ["Local optima’s number is huge", "The penultimate optimum is far from the global optimum"]
 
-    def __init__(self, ndim=None, bounds=None, f_shift="shift_data_4", f_matrix="M_1_D", f_bias=1.):
+    def __init__(self, ndim=None, bounds=None, f_shift="shift_data_4", f_matrix="M_4_D", f_bias=1.):
         super().__init__()
         self.dim_changeable = True
         self.dim_default = 10
@@ -208,7 +215,7 @@ class F42019(CecBenchmark):
     def evaluate(self, x, *args):
         self.n_fe += 1
         self.check_solution(x, self.dim_max, self.dim_supported)
-        z = np.dot(self.f_matrix, x - self.f_shift)
+        z = np.dot(self.f_matrix, 0.0512 * (x - self.f_shift))
         return operator.rastrigin_func(z) + self.f_bias
 
 
@@ -234,7 +241,7 @@ class F52019(F42019):
     def evaluate(self, x, *args):
         self.n_fe += 1
         self.check_solution(x, self.dim_max, self.dim_supported)
-        z = np.dot(self.f_matrix, x - self.f_shift)
+        z = np.dot(self.f_matrix, 6.0 * (x - self.f_shift))
         return operator.griewank_func(z) + self.f_bias
 
 
@@ -260,7 +267,7 @@ class F62019(F42019):
     def evaluate(self, x, *args):
         self.n_fe += 1
         self.check_solution(x, self.dim_max, self.dim_supported)
-        z = np.dot(self.f_matrix, x - self.f_shift)
+        z = np.dot(self.f_matrix, 0.005 * (x - self.f_shift))
         return operator.weierstrass_norm_func(z) + self.f_bias
 
 
@@ -286,7 +293,7 @@ class F72019(F42019):
     def evaluate(self, x, *args):
         self.n_fe += 1
         self.check_solution(x, self.dim_max, self.dim_supported)
-        z = np.dot(self.f_matrix, x - self.f_shift)
+        z = np.dot(self.f_matrix, 10.0 * (x - self.f_shift))
         return operator.modified_schwefel_func(z) + self.f_bias
 
 
@@ -312,7 +319,7 @@ class F82019(F42019):
     def evaluate(self, x, *args):
         self.n_fe += 1
         self.check_solution(x, self.dim_max, self.dim_supported)
-        z = np.dot(self.f_matrix, 0.005*(x - self.f_shift))
+        z = np.dot(self.f_matrix, x - self.f_shift)
         return operator.expanded_scaffer_f6_func(z) + self.f_bias
 
 
@@ -338,7 +345,7 @@ class F92019(F42019):
     def evaluate(self, x, *args):
         self.n_fe += 1
         self.check_solution(x, self.dim_max, self.dim_supported)
-        z = np.dot(self.f_matrix, x - self.f_shift)
+        z = np.dot(self.f_matrix, 0.05 * (x - self.f_shift))
         return operator.happy_cat_func(z, shift=-1.0) + self.f_bias
 
 

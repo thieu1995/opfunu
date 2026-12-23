@@ -398,10 +398,9 @@ def chebyshev_func(x):
             sum_val += (1.0 - abs(px)) ** 2
         y += dy
 
-    for _ in range(2):
-        px = np.sum(1.2 * x[1:]) + x[0]
-        mask = px < dx
-        sum_val += np.sum(px[mask] ** 2)
+    px = np.polyval(x, 1.2)
+    if px < dx:
+        sum_val += 2 * px ** 2
 
     return sum_val
 
@@ -420,7 +419,7 @@ def inverse_hilbert_func(x):
 
     # Reshape x and compute H*x
     x = x.reshape((b, b))
-    y = np.dot(hilbert, x).dot(hilbert.T)
+    y = hilbert @ x
 
     # Compute the absolute deviations
     result = np.sum(np.abs(y - np.eye(b)))
@@ -437,7 +436,7 @@ def lennard_jones_func(x):
     x = np.array(x).ravel()
     ndim = len(x)
     # Minima values from Cambridge cluster database: http://www-wales.ch.cam.ac.uk/~jon/structures/LJ/tables.150.html
-    minima = np.array([-1., -3., -6., -9.103852, -12.712062, -16.505384, -19.821489, -24.113360,
+    minima = np.array([-1., -3., -6., -9.103852, -12.7120622568, -16.505384, -19.821489, -24.113360,
                        -28.422532, -32.765970, -37.967600, -44.326801, -47.845157, -52.322627, -56.815742,
                        -61.317995, -66.530949, -72.659782, -77.1777043, -81.684571, -86.809782, -02.844472,
                        -97.348815, -102.372663])

@@ -9,7 +9,9 @@ import subprocess
 import sys
 
 import numpy as np
+import pytest
 from opfunu import get_all_cec_based_functions
+from opfunu.cec_based import F72008
 
 
 def test_cec_data_loads_without_pkg_resources(tmp_path):
@@ -32,30 +34,25 @@ def test_whenNdimNone_thenDefaultNdimUsed():
         assert f_default.ndim == f_default.dim_default, f'{f.__name__} failed to have ndim == dim_default'
 
 
-def test_whenEvaulateDefaultNdim_thenHasResult():
-    known_failing = []
-    all_functions = [x for x in get_all_cec_based_functions() if x.__name__ not in known_failing]
-    failing = []
-    for f in all_functions:
-        f_default = f()
-        x = np.random.rand(f_default.dim_default)
-        try:
-            f_default.evaluate(x)
-        except x:
-            print(f'{f_default.__name__}:{f_default.dim_default}:{x}')
-            failing.append(f.__name__)
+@pytest.mark.parametrize("benchmark", get_all_cec_based_functions(), ids=lambda cls: cls.__name__)
+def test_cec_optimum_and_bounded_samples(benchmark):
+    problem = benchmark()
+    rng = np.random.default_rng(20261223)
+    samples = rng.uniform(problem.lb, problem.ub, size=(8, problem.ndim))
+    values = np.array([problem.evaluate(x) for x in samples])
+    assert np.isfinite(values).all()
 
-    assert len(failing) == 0, f'{failing} failed to have x_global result in f_global'
+    if benchmark is F72008:
+        assert problem.x_global is None and problem.f_global is None
+        return
 
+    assert np.isfinite(problem.f_global)
+    assert np.isfinite(problem.x_global).all()
+    if problem.bounds_are_constraints:
+        assert np.all(problem.x_global >= problem.lb)
+        assert np.all(problem.x_global <= problem.ub)
 
-def test_whenEvaulateWith_x_global_then_f_global():
-    # The following are broken or have incorrect or unknown correct , values.
-    known_failing = ['F72008']
-    all_functions = [x for x in get_all_cec_based_functions() if x.__name__ not in known_failing]
-    failing = []
-    for f in all_functions:
-        f_default = f()
-        x_global = f_default.x_global
-        if abs(f_default.evaluate(x_global) - f_default.f_global) >= f_default.epsilon:
-            failing.append(f.__name__)
-    assert len(failing) == 0, f'{failing} failed to have x_global result in f_global'
+    value = problem.evaluate(problem.x_global)
+    assert value == pytest.approx(problem.f_global, abs=problem.epsilon, rel=0)
+    assert problem.is_succeed(problem.x_global)
+    assert np.all(values >= problem.f_global - problem.epsilon)

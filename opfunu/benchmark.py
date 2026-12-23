@@ -53,6 +53,7 @@ class Benchmark:
     parametric = True
 
     modality = True  # Number of ambiguous peaks, unknown # peaks
+    bounds_are_constraints = True
 
     # n_basins = 1
     # n_valleys = 1
@@ -182,11 +183,12 @@ class Benchmark:
         Returns
         -------
         is_succeed : bool
-            Answer the question: is the candidate vector at the global minimum?
+            True if the candidate is at a known global minimum.
         """
 
-        # the solution should still be in bounds, otherwise immediate fail.
-        if np.any(x > self.ub) or np.any(x < self.lb):
+        if self.f_global is None:
+            return False
+        if self.bounds_are_constraints and (np.any(x > self.ub) or np.any(x < self.lb)):
             return False
 
         val = self.evaluate(np.squeeze(x))

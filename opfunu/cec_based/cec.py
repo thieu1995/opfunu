@@ -28,11 +28,10 @@ class CecBenchmark(Benchmark, ABC):
         The lower bounds for the problem
     ub : np.ndarray
         The upper bounds for the problem
-    f_global : float
-        The global optimum of the evaluated function.
-    x_global : np.ndarray
-        A list of vectors that provide the locations of the global minimum.
-        Note that some problems have multiple global minima, not all of which may be listed.
+    f_global : float or None
+        The global minimum value, or None when unknown.
+    x_global : np.ndarray or None
+        A point that attains the global minimum, or None when unknown.
     n_fe : int
         The number of function evaluations that the object has been asked to calculate.
     dim_changeable : bool

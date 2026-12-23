@@ -103,4 +103,6 @@ def test_F72008_results():
     assert isinstance(problem.lb, np.ndarray)
     assert len(problem.lb) == ndim
     assert problem.bounds.shape[0] == ndim
-    assert len(problem.x_global) == ndim
+    assert problem.x_global is None
+    assert problem.f_global is None
+    assert not problem.is_succeed(x)

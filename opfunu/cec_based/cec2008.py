@@ -331,8 +331,6 @@ class F72008(CecBenchmark):
         self.f_shift = self.check_shift_data(f_shift)[:self.ndim]
         self.f_shift = self.f_shift / np.max(self.f_shift)
         self.f_bias = f_bias
-        self.f_global = -1e32
-        self.x_global = self.f_shift
         self.paras = {"f_shift": self.f_shift, "f_bias": self.f_bias}
 
     def evaluate(self, x, *args):
