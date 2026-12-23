@@ -4,6 +4,7 @@
 # --------------------------------------------------%
 
 import numpy as np
+import pytest
 from opfunu.utils import operator
 
 
@@ -13,3 +14,15 @@ def test_lennard_jones_func_zero_result():
     """
     x = np.zeros(18)
     assert abs(operator.lennard_jones_func(x) - 1.5e21) <= 1e-8
+
+
+@pytest.mark.parametrize("x", [[-2.0], np.array([-2.0]), np.array([[-2.0]])])
+def test_elliptic_func_single_element(x):
+    result = operator.elliptic_func(x)
+    assert np.isscalar(result)
+    assert result == 4.0
+
+
+@pytest.mark.parametrize("x", [[2.0, 3.0], (2.0, 3.0), np.array([[2.0], [3.0]])])
+def test_elliptic_func_flattens_input(x):
+    assert operator.elliptic_func(x) == 9_000_004.0
