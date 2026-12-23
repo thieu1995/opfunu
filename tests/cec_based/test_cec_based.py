@@ -3,8 +3,26 @@
 #       Github: https://github.com/firestrand       %
 # --------------------------------------------------%
 
+import os
+from pathlib import Path
+import subprocess
+import sys
+
 import numpy as np
 from opfunu import get_all_cec_based_functions
+
+
+def test_cec_data_loads_without_pkg_resources(tmp_path):
+    source_root = str(Path(__file__).resolve().parents[2])
+    env = dict(os.environ, PYTHONPATH=source_root)
+    subprocess.run(
+        [sys.executable, "-c", "import sys\n"
+         "sys.modules['pkg_resources'] = None\n"
+         "from opfunu.cec_based import F12022\n"
+         "benchmark = F12022(ndim=10)\n"
+         "assert benchmark.evaluate(benchmark.x_global) == 300.0\n"],
+        cwd=tmp_path, env=env, check=True,
+    )
 
 
 def test_whenNdimNone_thenDefaultNdimUsed():

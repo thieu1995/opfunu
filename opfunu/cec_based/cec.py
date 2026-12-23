@@ -4,9 +4,10 @@
 #       Github: https://github.com/thieu1995        %                         
 # --------------------------------------------------%
 
-import numpy as np
-import pkg_resources
 from abc import ABC
+from pathlib import Path
+
+import numpy as np
 from opfunu.benchmark import Benchmark
 
 
@@ -78,7 +79,7 @@ class CecBenchmark(Benchmark, ABC):
         self.verbose = False
 
     def make_support_data_path(self, data_name):
-        self.support_path = pkg_resources.resource_filename("opfunu", f"cec_based/{data_name}")
+        self.support_path = str(Path(__file__).resolve().parent / data_name)
 
     def check_shift_data(self, f_shift):
         if type(f_shift) is str:
