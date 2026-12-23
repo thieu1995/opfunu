@@ -35,3 +35,8 @@ def test_zakharov_func_matches_cec_with_array_like_input(x):
 
 def test_schaffer_f7_func_matches_cec():
     assert operator.schaffer_f7_func([1., -2., 3.]) == pytest.approx(9.633399807616533, rel=2e-12)
+
+
+def test_modified_schwefel_func_above_the_folding_boundary():
+    # The reported point has an internal Schwefel coordinate near 997.55.
+    assert operator.modified_schwefel_func([576.585766]) == pytest.approx(441.29350852, abs=1e-8)

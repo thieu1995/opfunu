@@ -296,9 +296,7 @@ def calculate_weight(x, delta=1.):
 
 
 def modified_schwefel_func(x):
-    """
-        This is a direct conversion of the CEC2021 C-Code for the Modified Schwefel F11 Function
-    """
+    """Evaluate the modified Schwefel kernel shared by the CEC suites."""
     z = np.array(x).ravel() + 4.209687462275036e+002
     nx = len(z)
 
