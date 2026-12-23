@@ -47,7 +47,8 @@ jobs:
 
       - name: Run tests
         run: |
-          python -m pytest --doctest-modules --junitxml=junit/pytest-results-${{ matrix.python-version }}.xml --cov=$PROJECT_NAME --cov-report=xml tests/
+          test_temp="$(mktemp -d "$RUNNER_TEMP/pytest.XXXXXXXX")"
+          python -m pytest --basetemp="$test_temp/session" --doctest-modules --junitxml=junit/pytest-results-${{ matrix.python-version }}.xml --cov=$PROJECT_NAME --cov-report=xml tests/
           python -m flake8 tests/
 
       - name: Upload pytest test results

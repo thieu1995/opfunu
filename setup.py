@@ -69,7 +69,13 @@ setup(
     ],
     install_requires=["numpy>=1.16.5", "matplotlib>=3.3.0", "Pillow>=9.1.0", "requests>=2.27.0"],
     extras_require={
-        "dev": ["pytest>=7.1.2", "pytest-cov>=4.0.0", "flake8>=4.0.1", "twine>=4.0.1"],
+        "dev": [
+            'pytest>=7.1.2,<9; python_version < "3.10"',
+            'pytest>=9.0.3; python_version >= "3.10"',
+            "pytest-cov>=4.0.0",
+            "flake8>=4.0.1",
+            "twine>=4.0.1",
+        ],
     },
     python_requires='>=3.8',
 )
