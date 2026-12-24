@@ -71,7 +71,7 @@ def draw_latex(latex, title="Latex equation", figsize=(8, 3), dpi=500,
     verbose : bool
         Show the figure or not. It will not show on linux system.
     """
-    base_url = 'https://latex.codecogs.com/png.latex?\dpi{' + str(dpi) + '}'
+    base_url = r'https://latex.codecogs.com/png.latex?\dpi{' + str(dpi) + '}'
     url = f'{base_url}{latex}'
     response = requests.get(url)
     img = Image.open(BytesIO(response.content))
@@ -122,12 +122,13 @@ def draw_2d(func, lb=None, ub=None, selected_dims=None, n_points=1000,
     fixed_strategy : str
         The selected strategy to set values for other dimensions.
         When your function has > 2 dimensions, you need to set a fixed value for other dimensions to be able to calculate value.
-        List of available strategy: ["min", "max", "mean', "values", "zero"]
-            + min: Set the other dimensions by its lower bound
-            + max: Set the other dimensions by its upper bound
-            + mean: Set the other dimensions by it average value (lower bound + upper bound) / 2
-            + zero: Set the other dimensions by 0
-            + values: Set the other dimensions by your passed values through the parameter: `fixed_values`.
+        Available strategies:
+
+        + min: Set the other dimensions by its lower bound
+        + max: Set the other dimensions by its upper bound
+        + mean: Set the other dimensions by it average value (lower bound + upper bound) / 2
+        + zero: Set the other dimensions by 0
+        + values: Set the other dimensions by your passed values through the parameter: `fixed_values`.
 
     fixed_values : list, tuple, np.ndarray
         Fixed values for all dimensions (length should be the same as lower bound), the selected dimensions will be replaced in the drawing process.
@@ -253,12 +254,13 @@ def draw_3d(func, lb=None, ub=None, selected_dims=None, n_points=1000,
     fixed_strategy : str
         The selected strategy to set values for other dimensions.
         When your function has > 2 dimensions, you need to set a fixed value for other dimensions to be able to calculate value.
-        List of available strategy: ["min", "max", "mean', "values", "zero"]
-            + min: Set the other dimensions by its lower bound
-            + max: Set the other dimensions by its upper bound
-            + mean: Set the other dimensions by it average value (lower bound + upper bound) / 2
-            + zero: Set the other dimensions by 0
-            + values: Set the other dimensions by your passed values through the parameter: `fixed_values`.
+        Available strategies:
+
+        + min: Set the other dimensions by its lower bound
+        + max: Set the other dimensions by its upper bound
+        + mean: Set the other dimensions by it average value (lower bound + upper bound) / 2
+        + zero: Set the other dimensions by 0
+        + values: Set the other dimensions by your passed values through the parameter: `fixed_values`.
 
     fixed_values : list, tuple, np.ndarray
         Fixed values for all dimensions (length should be the same as lower bound), the selected dimensions will be replaced in the drawing process.

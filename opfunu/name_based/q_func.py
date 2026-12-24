@@ -9,7 +9,7 @@ from opfunu.benchmark import Benchmark
 
 
 class Qing(Benchmark):
-    """
+    r"""
     .. [1]  Jamil, M. & Yang, X.-S. A Literature Survey of Benchmark Functions For Global Optimization Problems
     Int. Journal of Mathematical Modelling and Numerical Optimisation, 2013, 4, 150-194.
 
@@ -55,7 +55,7 @@ class Qing(Benchmark):
 
 
 class Quadratic(Benchmark):
-    """
+    r"""
     .. [1]  Jamil, M. & Yang, X.-S. A Literature Survey of Benchmark Functions For Global Optimization Problems
     Int. Journal of Mathematical Modelling and Numerical Optimisation, 2013, 4, 150-194.
 
@@ -101,7 +101,7 @@ class Quadratic(Benchmark):
 
 
 class Quartic(Benchmark):
-    """
+    r"""
     .. [1]  Jamil, M. & Yang, X.-S. A Literature Survey of Benchmark Functions For Global Optimization Problems
     Int. Journal of Mathematical Modelling and Numerical Optimisation, 2013, 4, 150-194.
 
@@ -147,7 +147,7 @@ class Quartic(Benchmark):
 
 
 class Quintic(Benchmark):
-    """
+    r"""
     .. [1]  Jamil, M. & Yang, X.-S. A Literature Survey of Benchmark Functions For Global Optimization Problems
     Int. Journal of Mathematical Modelling and Numerical Optimisation, 2013, 4, 150-194.
 
