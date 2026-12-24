@@ -9,7 +9,7 @@ from opfunu.benchmark import Benchmark
 
 
 class OddSquare(Benchmark):
-    """
+    r"""
     .. [1] Gavana, A. Global Optimization Benchmarks and AMPGO retrieved 2015
 
     .. math::

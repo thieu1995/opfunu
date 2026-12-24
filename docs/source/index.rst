@@ -6,56 +6,58 @@
 Welcome to OPFUNU's documentation!
 ==================================
 
-.. image:: https://img.shields.io/github/v/release/thieu1995/opfunu
-   :target: https://github.com/thieu1995/opfunu/releases
+.. only:: html
 
-.. image:: https://img.shields.io/pypi/wheel/gensim.svg
-   :target: https://pypi.python.org/pypi/opfunu
+   .. image:: https://img.shields.io/github/v/release/thieu1995/opfunu
+      :target: https://github.com/thieu1995/opfunu/releases
 
-.. image:: https://badge.fury.io/py/opfunu.svg
-   :target: https://badge.fury.io/py/opfunu
+   .. image:: https://img.shields.io/pypi/wheel/gensim.svg
+      :target: https://pypi.python.org/pypi/opfunu
 
-.. image:: https://img.shields.io/pypi/pyversions/opfunu.svg
-   :target: https://www.python.org/
+   .. image:: https://badge.fury.io/py/opfunu.svg
+      :target: https://badge.fury.io/py/opfunu
 
-.. image:: https://img.shields.io/pypi/status/opfunu.svg
-   :target: https://img.shields.io/pypi/status/opfunu.svg
+   .. image:: https://img.shields.io/pypi/pyversions/opfunu.svg
+      :target: https://www.python.org/
 
-.. image:: https://img.shields.io/pypi/dm/opfunu.svg
-   :target: https://img.shields.io/pypi/dm/opfunu.svg
+   .. image:: https://img.shields.io/pypi/status/opfunu.svg
+      :target: https://img.shields.io/pypi/status/opfunu.svg
 
-.. image:: https://github.com/thieu1995/opfunu/actions/workflows/publish-package.yaml/badge.svg
-   :target: https://github.com/thieu1995/opfunu/actions/workflows/publish-package.yaml
+   .. image:: https://img.shields.io/pypi/dm/opfunu.svg
+      :target: https://img.shields.io/pypi/dm/opfunu.svg
 
-.. image:: https://pepy.tech/badge/opfunu
-   :target: https://pepy.tech/project/opfunu
+   .. image:: https://github.com/thieu1995/opfunu/actions/workflows/publish-package.yaml/badge.svg
+      :target: https://github.com/thieu1995/opfunu/actions/workflows/publish-package.yaml
 
-.. image:: https://img.shields.io/github/release-date/thieu1995/opfunu.svg
-   :target: https://img.shields.io/github/release-date/thieu1995/opfunu.svg
+   .. image:: https://pepy.tech/badge/opfunu
+      :target: https://pepy.tech/project/opfunu
 
-.. image:: https://readthedocs.org/projects/opfunu/badge/?version=latest
-   :target: https://opfunu.readthedocs.io/en/latest/?badge=latest
+   .. image:: https://img.shields.io/github/release-date/thieu1995/opfunu.svg
+      :target: https://img.shields.io/github/release-date/thieu1995/opfunu.svg
 
-.. image:: https://img.shields.io/badge/Chat-on%20Telegram-blue
-   :target: https://t.me/+fRVCJGuGJg1mNDg1
+   .. image:: https://readthedocs.org/projects/opfunu/badge/?version=latest
+      :target: https://opfunu.readthedocs.io/en/latest/?badge=latest
 
-.. image:: http://isitmaintained.com/badge/resolution/thieu1995/opfunu.svg
-   :target: http://isitmaintained.com/project/thieu1995/opfunu
+   .. image:: https://img.shields.io/badge/Chat-on%20Telegram-blue
+      :target: https://t.me/+fRVCJGuGJg1mNDg1
 
-.. image:: http://isitmaintained.com/badge/open/thieu1995/opfunu.svg
-   :target: http://isitmaintained.com/project/thieu1995/opfunu
+   .. image:: http://isitmaintained.com/badge/resolution/thieu1995/opfunu.svg
+      :target: http://isitmaintained.com/project/thieu1995/opfunu
 
-.. image:: https://img.shields.io/github/contributors/thieu1995/opfunu.svg
-   :target: https://img.shields.io/github/contributors/thieu1995/opfunu.svg
+   .. image:: http://isitmaintained.com/badge/open/thieu1995/opfunu.svg
+      :target: http://isitmaintained.com/project/thieu1995/opfunu
 
-.. image:: https://img.shields.io/badge/PR-Welcome-%23FF8300.svg?
-   :target: https://git-scm.com/book/en/v2/GitHub-Contributing-to-a-Project
+   .. image:: https://img.shields.io/github/contributors/thieu1995/opfunu.svg
+      :target: https://img.shields.io/github/contributors/thieu1995/opfunu.svg
 
-.. image:: https://zenodo.org/badge/DOI/10.5281/zenodo.3620960.svg
-   :target: https://doi.org/10.5281/zenodo.3620960
+   .. image:: https://img.shields.io/badge/PR-Welcome-%23FF8300.svg?
+      :target: https://git-scm.com/book/en/v2/GitHub-Contributing-to-a-Project
 
-.. image:: https://img.shields.io/badge/License-GPLv3-blue.svg
-   :target: https://www.gnu.org/licenses/gpl-3.0
+   .. image:: https://zenodo.org/badge/DOI/10.5281/zenodo.3620960.svg
+      :target: https://doi.org/10.5281/zenodo.3620960
+
+   .. image:: https://img.shields.io/badge/License-GPLv3-blue.svg
+      :target: https://www.gnu.org/licenses/gpl-3.0
 
 
 OPFUNU is a Python library for numerical optimization benchmarks. It includes 196 CEC benchmarks across

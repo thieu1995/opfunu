@@ -47,7 +47,7 @@ class JennrichSampson(Benchmark):
 
 
 class Judge(Benchmark):
-    """
+    r"""
     .. [1] Gavana, A. Global Optimization Benchmarks and AMPGO retrieved 2015
 
     .. math::

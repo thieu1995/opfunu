@@ -9,7 +9,7 @@ from opfunu.benchmark import Benchmark
 
 
 class Katsuura(Benchmark):
-    """
+    r"""
     .. [1] Adorio, E. MVF - "Multivariate Test Functions Library in C for
     Unconstrained Global Optimization", 2005
     [2] Gavana, A. Global Optimization Benchmarks and AMPGO retrieved 2015
@@ -63,7 +63,7 @@ class Katsuura(Benchmark):
 
 
 class Keane(Benchmark):
-    """
+    r"""
     .. [1] Jamil, M. & Yang, X.-S. A Literature Survey of Benchmark Functions For Global Optimization
     Problems Int. Journal of Mathematical Modelling and Numerical Optimisation, 2013, 4, 150-194.
 
@@ -107,7 +107,7 @@ class Keane(Benchmark):
 
 
 class Kowalik(Benchmark):
-    """
+    r"""
     .. [1] Jamil, M. & Yang, X.-S. A Literature Survey of Benchmark Functions For Global Optimization
     Problems Int. Journal of Mathematical Modelling and Numerical Optimisation, 2013, 4, 150-194.
 

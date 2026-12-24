@@ -11,7 +11,7 @@ from opfunu.benchmark import Benchmark
 
 
 class Matyas(Benchmark):
-    """
+    r"""
     .. [1] Jamil, M. & Yang, X.-S. A Literature Survey of Benchmark Functions For Global Optimization
     Problems Int. Journal of Mathematical Modelling and Numerical Optimisation, 2013, 4, 150-194.
 
@@ -54,7 +54,7 @@ class Matyas(Benchmark):
 
 
 class McCormick(Benchmark):
-    """
+    r"""
     .. [1] Jamil, M. & Yang, X.-S. A Literature Survey of Benchmark Functions For Global Optimization
     Problems Int. Journal of Mathematical Modelling and Numerical Optimisation, 2013, 4, 150-194.
 
@@ -140,7 +140,7 @@ class Meyer(Benchmark):
 
 
 class Michalewicz(Benchmark):
-    """
+    r"""
     .. [1] Adorio, E. MVF - "Multivariate Test Functions Library in C for
     Unconstrained Global Optimization", 2005
 
@@ -185,7 +185,7 @@ class Michalewicz(Benchmark):
 
 
 class MieleCantrell(Benchmark):
-    """
+    r"""
     .. [1] Jamil, M. & Yang, X.-S. A Literature Survey of Benchmark Functions For Global Optimization
     Problems Int. Journal of Mathematical Modelling and Numerical Optimisation, 2013, 4, 150-194.
 
@@ -228,7 +228,7 @@ class MieleCantrell(Benchmark):
 
 
 class Mishra01(Benchmark):
-    """
+    r"""
     .. [1] Jamil, M. & Yang, X.-S. A Literature Survey of Benchmark Functions For Global Optimization
     Problems Int. Journal of Mathematical Modelling and Numerical Optimisation, 2013, 4, 150-194.
 
@@ -273,7 +273,7 @@ class Mishra01(Benchmark):
 
 
 class Mishra02(Benchmark):
-    """
+    r"""
     .. [1] Jamil, M. & Yang, X.-S. A Literature Survey of Benchmark Functions For Global Optimization
     Problems Int. Journal of Mathematical Modelling and Numerical Optimisation, 2013, 4, 150-194.
 
@@ -318,7 +318,7 @@ class Mishra02(Benchmark):
 
 
 class Mishra03(Benchmark):
-    """
+    r"""
     .. [1] Jamil, M. & Yang, X.-S. A Literature Survey of Benchmark Functions For Global Optimization
     Problems Int. Journal of Mathematical Modelling and Numerical Optimisation, 2013, 4, 150-194.
 
@@ -361,7 +361,7 @@ class Mishra03(Benchmark):
 
 
 class Mishra04(Benchmark):
-    """
+    r"""
     .. [1] Jamil, M. & Yang, X.-S. A Literature Survey of Benchmark Functions For Global Optimization
     Problems Int. Journal of Mathematical Modelling and Numerical Optimisation, 2013, 4, 150-194.
 
@@ -404,7 +404,7 @@ class Mishra04(Benchmark):
 
 
 class Mishra05(Benchmark):
-    """
+    r"""
     .. [1] Jamil, M. & Yang, X.-S. A Literature Survey of Benchmark Functions For Global Optimization
     Problems Int. Journal of Mathematical Modelling and Numerical Optimisation, 2013, 4, 150-194.
 
@@ -448,7 +448,7 @@ class Mishra05(Benchmark):
 
 
 class Mishra06(Benchmark):
-    """
+    r"""
     .. [1] Jamil, M. & Yang, X.-S. A Literature Survey of Benchmark Functions For Global Optimization
     Problems Int. Journal of Mathematical Modelling and Numerical Optimisation, 2013, 4, 150-194.
 
@@ -494,7 +494,7 @@ class Mishra06(Benchmark):
 
 
 class Mishra07(Benchmark):
-    """
+    r"""
     .. [1] Jamil, M. & Yang, X.-S. A Literature Survey of Benchmark Functions For Global Optimization
     Problems Int. Journal of Mathematical Modelling and Numerical Optimisation, 2013, 4, 150-194.
 
@@ -537,7 +537,7 @@ class Mishra07(Benchmark):
 
 
 class Mishra08(Benchmark):
-    """
+    r"""
     .. [1] Jamil, M. & Yang, X.-S. A Literature Survey of Benchmark Functions For Global Optimization
     Problems Int. Journal of Mathematical Modelling and Numerical Optimisation, 2013, 4, 150-194.
 
@@ -584,7 +584,7 @@ class Mishra08(Benchmark):
 
 
 class Mishra09(Benchmark):
-    """
+    r"""
     .. [1] Jamil, M. & Yang, X.-S. A Literature Survey of Benchmark Functions For Global Optimization
     Problems Int. Journal of Mathematical Modelling and Numerical Optimisation, 2013, 4, 150-194.
 
@@ -638,7 +638,7 @@ class Mishra09(Benchmark):
 
 
 class Mishra10(Benchmark):
-    """
+    r"""
     .. [1] Jamil, M. & Yang, X.-S. A Literature Survey of Benchmark Functions For Global Optimization
     Problems Int. Journal of Mathematical Modelling and Numerical Optimisation, 2013, 4, 150-194.
 
@@ -682,7 +682,7 @@ class Mishra10(Benchmark):
 
 
 class Mishra11(Benchmark):
-    """
+    r"""
     .. [1] Jamil, M. & Yang, X.-S. A Literature Survey of Benchmark Functions For Global Optimization
     Problems Int. Journal of Mathematical Modelling and Numerical Optimisation, 2013, 4, 150-194.
 
@@ -725,7 +725,7 @@ class Mishra11(Benchmark):
 
 
 class MultiModal(Benchmark):
-    """
+    r"""
     .. [1] Gavana, A. Global Optimization Benchmarks and AMPGO retrieved 2015
 
     .. math::

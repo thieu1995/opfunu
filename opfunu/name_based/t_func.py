@@ -11,7 +11,7 @@ from opfunu.utils import operator as _operator
 
 
 class TestTubeHolder(Benchmark):
-    """
+    r"""
     .. [1]  Jamil, M. & Yang, X.-S. A Literature Survey of Benchmark Functions For Global Optimization Problems
     Int. Journal of Mathematical Modelling and Numerical Optimisation, 2013, 4, 150-194.
 
