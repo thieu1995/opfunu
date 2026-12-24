@@ -33,6 +33,14 @@ Subclasses can implement ``_pareto_set(n_points)`` to supply reference
 decisions, or ``_pareto_front(n_points)`` to supply reference objective values
 directly.
 
+Use ``plot_pareto_front()`` and ``plot_pareto_set()`` to turn those samples into
+Matplotlib figures. See the :ref:`pareto-gallery` for two- and three-dimensional
+scatter plots, parallel coordinates, and objective-pair plots.
+
+The repository's ``examples.multi_objective_with_mealpy`` module shows how to
+pass objective vectors to Mealpy's ``obj_weights`` and overlay feasible results
+from several weight vectors on the reference front.
+
 Custom problems with constraints
 --------------------------------
 

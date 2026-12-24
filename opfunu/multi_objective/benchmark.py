@@ -168,6 +168,18 @@ class MultiObjectiveBenchmark(ABC):
             raise ValueError(f"Pareto front must have shape (N, {self.n_obj})")
         return front
 
+    def plot_pareto_front(self, n_points=200, **kwargs):
+        """Return a Pareto-front figure. See :func:`~opfunu.multi_objective.plot_pareto_front`."""
+        from .visualize import plot_pareto_front
+
+        return plot_pareto_front(self, n_points, **kwargs)
+
+    def plot_pareto_set(self, n_points=200, **kwargs):
+        """Return a decision-space figure. See :func:`~opfunu.multi_objective.plot_pareto_set`."""
+        from .visualize import plot_pareto_set
+
+        return plot_pareto_set(self, n_points, **kwargs)
+
     def _pareto_front(self, n_points):
         """Return a known front, using the Pareto set when available."""
         points = self.pareto_set(n_points)
