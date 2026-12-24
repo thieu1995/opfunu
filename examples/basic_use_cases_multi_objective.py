@@ -5,11 +5,12 @@ import numpy as np
 from opfunu import get_multi_objective_functions
 from opfunu.multi_objective import ZDT1
 from opfunu.multi_objective.cec2009 import CF6, UF8, WFG1_M5
+from opfunu.multi_objective.cec2018 import MaF4
 
 
 def main():
     rng = np.random.default_rng(42)
-    for problem in (ZDT1(), UF8(), WFG1_M5()):
+    for problem in (ZDT1(), UF8(), WFG1_M5(), MaF4(n_obj=5)):
         x = (problem.lb + problem.ub) / 2
         print(f"\n{problem.name}")
         print("One candidate:", problem.evaluate(x))

@@ -5,6 +5,13 @@ import numpy as np
 from .benchmark import MultiObjectiveBenchmark, _integer
 
 
+def _linear_shape(positions):
+    ones = np.ones(len(positions))
+    products = np.cumprod(np.column_stack((ones, positions)), axis=1)
+    complements = np.column_stack((ones, 1 - positions[:, ::-1]))
+    return products[:, ::-1] * complements
+
+
 def _spherical_objectives(unit_positions):
     angles = (np.pi / 2) * unit_positions
     ones = np.ones(len(angles))

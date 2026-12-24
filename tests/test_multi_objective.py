@@ -10,7 +10,7 @@ from opfunu import (
 )
 from opfunu.cec_based import F12022
 from opfunu.multi_objective import (
-    BNH, DTLZ2, OSY, ZDT1, ZDT2, ZDT3, ZDT4, ZDT6, EvaluationResult, MultiObjectiveBenchmark, cec2009,
+    BNH, DTLZ2, OSY, ZDT1, ZDT2, ZDT3, ZDT4, ZDT6, EvaluationResult, MultiObjectiveBenchmark,
 )
 from opfunu.name_based import Sphere
 
@@ -215,16 +215,13 @@ def test_constructor_and_reference_sampling_reject_invalid_sizes():
 
 def test_catalog_keeps_single_objective_callers_compatible():
     zdt_benchmarks = [ZDT1, ZDT2, ZDT3, ZDT4, ZDT6]
-    cec_classes = {getattr(cec2009, name) for name in cec2009.__all__}
-    assert [cls for cls in get_multi_objective_functions() if cls not in cec_classes] == zdt_benchmarks + [DTLZ2, BNH, OSY]
-    assert get_multi_objective_functions(ndim=2) == zdt_benchmarks + [BNH]
-    assert get_multi_objective_functions(ndim=2, n_obj=2) == zdt_benchmarks + [DTLZ2, BNH]
-    six_dimensional = get_multi_objective_functions(ndim=6, n_obj=2)
-    assert [cls for cls in six_dimensional if cls not in cec_classes] == zdt_benchmarks + [DTLZ2, OSY]
-    assert get_multi_objective_functions(ndim=4, n_obj=5) == []
-    assert get_multi_objective_functions(n_obj=5) == [
-        DTLZ2, cec2009.R2_DTLZ2_M5, cec2009.R3_DTLZ3_M5, cec2009.WFG1_M5,
-    ]
+    benchmarks = zdt_benchmarks + [DTLZ2, BNH, OSY]
+    assert [cls for cls in get_multi_objective_functions() if cls in benchmarks] == benchmarks
+    assert [cls for cls in get_multi_objective_functions(ndim=2) if cls in benchmarks] == zdt_benchmarks + [BNH]
+    assert [cls for cls in get_multi_objective_functions(ndim=2, n_obj=2) if cls in benchmarks] == zdt_benchmarks + [DTLZ2, BNH]
+    assert [cls for cls in get_multi_objective_functions(ndim=6, n_obj=2) if cls in benchmarks] == zdt_benchmarks + [DTLZ2, OSY]
+    assert DTLZ2 not in get_multi_objective_functions(ndim=4, n_obj=5)
+    assert DTLZ2 in get_multi_objective_functions(n_obj=5)
     assert get_functions_based_ndim() == get_all_name_based_functions() + get_all_cec_based_functions()
     assert get_functions_by_classname("ZDT1") == []
 

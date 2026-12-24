@@ -113,6 +113,33 @@ The formulas, bounds, and rotation data are defined in the competition's
 `technical report <https://github.com/P-N-Suganthan/CEC2009-MOEA/blob/c0ca91ff9b36ea80813e2f1237174d657f815c52/PDF-Tech-Report.pdf>`_
 and `reference archive <https://github.com/P-N-Suganthan/CEC2009-MOEA/blob/c0ca91ff9b36ea80813e2f1237174d657f815c52/CEC09-MOEA-Codes-of-Problems.rar>`_.
 
+CEC 2018 MaF suite
+------------------
+
+MaF1–MaF15 can be configured with ``n_obj``. Most problems default to three
+objectives. MaF8 and MaF9 default to ten objectives and always use two
+decision variables. MaF14 and MaF15 use competition-sized groups of linked
+variables, giving a fixed decision dimension for each objective count.
+
+.. code-block:: python
+
+   from opfunu.multi_objective.cec2018 import MaF4, MaF9
+
+   problem = MaF4(n_obj=10)
+   F = problem.evaluate_batch(problem.pareto_set(n_points=50))
+
+   problem = MaF9(n_obj=10)
+   F, G, H = problem.evaluate_with_constraints([1.5, 0.0])
+
+The objectives follow the competition-era
+`PlatEMO evaluators <https://github.com/BIMK/PlatEMO/tree/f1831555098417abd2dc4927158e96227da4a6d2/Problems/MaF>`_,
+including the biased shape in MaF5 and the angular transformation in MaF6.
+MaF9 exposes an inequality for the exclusion regions described in the
+`CEC 2018 technical report <https://dora.dmu.ac.uk/bitstream/handle/2086/15157/TR-CEC2018-MaOO-Competition.pdf>`_.
+It evaluates the supplied decision and returns a positive residual in an
+excluded region. The polygon intersections use a linear solve for numerical
+stability, including when a polygon edge is nearly vertical.
+
 API reference
 -------------
 
@@ -139,6 +166,18 @@ API reference
    :members:
 
 .. automodule:: opfunu.multi_objective.cec2009.many_objective
+   :members:
+
+.. automodule:: opfunu.multi_objective.cec2018.dtlz_based
+   :members:
+
+.. automodule:: opfunu.multi_objective.cec2018.geometric
+   :members:
+
+.. automodule:: opfunu.multi_objective.cec2018.wfg_based
+   :members:
+
+.. automodule:: opfunu.multi_objective.cec2018.large_scale
    :members:
 
 The benchmarks are defined in the original

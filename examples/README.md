@@ -10,11 +10,10 @@ Run these commands from the repository root with Opfunu installed.
 | Evaluate name-based benchmarks by letter | `python -m examples.name_based.a_func` |
 | Evaluate multi-objective problems, check constraints, and sample Pareto fronts | `python -m examples.basic_use_cases_multi_objective` |
 
-The multi-objective script uses ZDT1 and the CEC 2009 problems UF8, CF6, and
-WFG1_M5. It evaluates a single candidate and a batch, filters feasible results
-using the reported inequality and equality residuals, and evaluates known
-Pareto-optimal decisions. The batch size is independent of the number of
-objectives.
+The multi-objective script uses ZDT1, UF8, CF6, WFG1_M5, and MaF4.
+It evaluates a single candidate and a batch, filters feasible results using
+the reported inequality and equality residuals, and evaluates known
+Pareto-optimal decisions for CF6.
 
 For the optimizer integration, install Mealpy 3 and run
 `python -m examples.example_with_mealpy --benchmark Ackley02`.
