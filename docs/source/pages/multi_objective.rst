@@ -203,6 +203,27 @@ Reference. S. Zapotecas-Martínez, C. A. Coello Coello, H. E. Aguirre, and K. Ta
 *Swarm and Evolutionary Computation*, 81, 101350.
 Numerical tests use the `authors' C evaluator <https://github.com/evo-mx/ZCAT/tree/108fc3687b3e5cb54643b50bb264133c541b4ed3/src>`_.
 
+HYL
+---
+
+HYL1–HYL5 have two to four objectives and demonstrate how multiple decisions
+can map to the same point on the Pareto front. The Pareto sets include
+bands, disconnected strips, and polygonal prisms. Plotting the objective
+space and decision space helps show the difference.
+
+.. code-block:: python
+
+   from opfunu.multi_objective.hyl import HYL3
+
+   problem = HYL3()
+   objective_figure = problem.plot_pareto_front()
+   decision_figure = problem.plot_pareto_set()
+
+Reference. H. Ishibuchi, Y. Peng, and L. M. Pang (2022),
+`Multi-Modal Multi-Objective Test Problems with an Infinite Number of Equivalent Pareto Sets <https://doi.org/10.1109/CEC55065.2022.9870307>`_,
+*IEEE Congress on Evolutionary Computation*.
+Numerical tests use the `HYL classes contributed by Yiming Peng <https://github.com/BIMK/PlatEMO/tree/ed96f505722f0559a702db02462c9823fb7345e3/PlatEMO/Problems/Multi-objective%20optimization/HYL>`_.
+
 API reference
 -------------
 
@@ -250,6 +271,9 @@ API reference
    :members:
 
 .. automodule:: opfunu.multi_objective.zcat
+   :members:
+
+.. automodule:: opfunu.multi_objective.hyl
    :members:
 
 The benchmarks are defined in the original

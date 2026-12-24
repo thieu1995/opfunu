@@ -16,4 +16,4 @@ include opfunu/multi_objective/cec2024/pareto_fronts.npz
 include tests/data/cec2009_reference.json
 include tests/data/cec2018_maf_reference.json
 include tests/data/cec2024_maop_reference.json tests/data/cec2024_maop_front_reference.json
-include tests/data/zcat_reference.json
+include tests/data/hyl_reference.json tests/data/zcat_reference.json
