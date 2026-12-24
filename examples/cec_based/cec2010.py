@@ -1,247 +1,34 @@
-#!/usr/bin/env python
-# Created by "Thieu" at 11:16, 02/07/2022 ----------%                                                                               
-#       Email: nguyenthieu2102@gmail.com            %                                                    
-#       Github: https://github.com/thieu1995        %                         
-# --------------------------------------------------%
+"""Evaluate CEC 2010 and inspect their known optima."""
 
-import opfunu
-import numpy as np
+from examples._single_objective import show_cases
+from opfunu.cec_based import (
+    F12010, F22010, F32010, F42010, F52010, F62010, F72010, F82010, F92010, F102010, F112010, F122010,
+    F132010, F142010, F152010, F162010, F172010, F182010, F192010, F202010,
+)
 
-## Test CEC2010 F1
-print("====================F1")
-problem = opfunu.cec_based.F12010(ndim=100)
-x = np.ones(100)
-print(problem.evaluate(x))
-print(problem.x_global)
-
-print(problem.evaluate(problem.x_global))
-print(problem.is_succeed(x))
-print(problem.is_succeed(problem.x_global))
-
-
-## Test CEC2010 F2
-print("====================F2")
-problem = opfunu.cec_based.F22010(ndim=100)
-x = np.ones(100)
-print(problem.evaluate(x))
-print(problem.x_global)
-
-print(problem.evaluate(problem.x_global))
-print(problem.is_succeed(x))
-print(problem.is_succeed(problem.x_global))
-
-
-## Test CEC2010 F3
-print("====================F3")
-problem = opfunu.cec_based.F32010(ndim=100)
-x = np.ones(100)
-print(problem.evaluate(x))
-print(problem.x_global)
-
-print(problem.evaluate(problem.x_global))
-print(problem.is_succeed(x))
-print(problem.is_succeed(problem.x_global))
+CASES = (
+    (F12010, 100, 1),
+    (F22010, 100, 1),
+    (F32010, 100, 1),
+    (F42010, 105, 1),
+    (F52010, 105, 1),
+    (F62010, 105, 1),
+    (F72010, 105, 1),
+    (F82010, 105, 1),
+    (F92010, 105, 1),
+    (F102010, 105, 1),
+    (F112010, 120, 1),
+    (F122010, 125, 1),
+    (F132010, 125, 1),
+    (F142010, 150, 1),
+    (F152010, 175, 1),
+    (F162010, 210, 1),
+    (F172010, 236, 1),
+    (F182010, 244, 1),
+    (F192010, 250, 1),
+    (F202010, 255, 1),
+)
 
 
-## Test CEC2010 F4
-print("====================F4")
-problem = opfunu.cec_based.F42010(ndim=105)
-x = np.ones(105)
-print(problem.evaluate(x))
-print(problem.x_global)
-
-print(problem.evaluate(problem.x_global))
-print(problem.is_succeed(x))
-print(problem.is_succeed(problem.x_global))
-
-
-## Test CEC2010 F5
-print("====================F5")
-problem = opfunu.cec_based.F52010(ndim=105)
-x = np.ones(105)
-print(problem.evaluate(x))
-print(problem.x_global)
-
-print(problem.evaluate(problem.x_global))
-print(problem.is_succeed(x))
-print(problem.is_succeed(problem.x_global))
-
-
-## Test CEC2010 F6
-print("====================F6")
-problem = opfunu.cec_based.F62010(ndim=105)
-x = np.ones(105)
-print(problem.evaluate(x))
-print(problem.x_global)
-
-print(problem.evaluate(problem.x_global))
-print(problem.is_succeed(x))
-print(problem.is_succeed(problem.x_global))
-
-
-## Test CEC2010 F7
-print("====================F7")
-problem = opfunu.cec_based.F72010(ndim=105)
-x = np.ones(105)
-print(problem.evaluate(x))
-print(problem.x_global)
-
-print(problem.evaluate(problem.x_global))
-print(problem.is_succeed(x))
-print(problem.is_succeed(problem.x_global))
-
-
-## Test CEC2010 F8
-print("====================F8")
-problem = opfunu.cec_based.F82010(ndim=105)
-x = np.ones(105)
-print(problem.evaluate(x))
-print(problem.x_global)
-
-print(problem.evaluate(problem.x_global))
-print(problem.is_succeed(x))
-print(problem.is_succeed(problem.x_global))
-
-
-## Test CEC2010 F9
-print("====================F9")
-problem = opfunu.cec_based.F92010(ndim=105)
-x = np.ones(105)
-print(problem.evaluate(x))
-print(problem.x_global)
-
-print(problem.evaluate(problem.x_global))
-print(problem.is_succeed(x))
-print(problem.is_succeed(problem.x_global))
-
-
-## Test CEC2010 F10
-print("====================F10")
-problem = opfunu.cec_based.F102010(ndim=105)
-x = np.ones(105)
-print(problem.evaluate(x))
-print(problem.x_global)
-
-print(problem.evaluate(problem.x_global))
-print(problem.is_succeed(x))
-print(problem.is_succeed(problem.x_global))
-
-
-## Test CEC2010 F11
-print("====================F11")
-problem = opfunu.cec_based.F112010(ndim=120)
-x = np.ones(120)
-print(problem.evaluate(x))
-print(problem.x_global)
-
-print(problem.evaluate(problem.x_global))
-print(problem.is_succeed(x))
-print(problem.is_succeed(problem.x_global))
-
-
-## Test CEC2010 F12
-print("====================F12")
-problem = opfunu.cec_based.F122010(ndim=125)
-x = np.ones(125)
-print(problem.evaluate(x))
-print(problem.x_global)
-
-print(problem.evaluate(problem.x_global))
-print(problem.is_succeed(x))
-print(problem.is_succeed(problem.x_global))
-
-
-## Test CEC2010 F13
-print("====================F13")
-problem = opfunu.cec_based.F132010(ndim=125)
-x = np.ones(125)
-print(problem.evaluate(x))
-print(problem.x_global)
-
-print(problem.evaluate(problem.x_global))
-print(problem.is_succeed(x))
-print(problem.is_succeed(problem.x_global))
-
-
-## Test CEC2010 F14
-print("====================F14")
-problem = opfunu.cec_based.F142010(ndim=150)
-x = np.ones(150)
-print(problem.evaluate(x))
-print(problem.x_global)
-
-print(problem.evaluate(problem.x_global))
-print(problem.is_succeed(x))
-print(problem.is_succeed(problem.x_global))
-
-
-## Test CEC2010 F15
-print("====================F15")
-problem = opfunu.cec_based.F152010(ndim=175)
-x = np.ones(175)
-print(problem.evaluate(x))
-print(problem.x_global)
-
-print(problem.evaluate(problem.x_global))
-print(problem.is_succeed(x))
-print(problem.is_succeed(problem.x_global))
-
-
-## Test CEC2010 F16
-print("====================F16")
-problem = opfunu.cec_based.F162010(ndim=210)
-x = np.ones(210)
-print(problem.evaluate(x))
-print(problem.x_global)
-
-print(problem.evaluate(problem.x_global))
-print(problem.is_succeed(x))
-print(problem.is_succeed(problem.x_global))
-
-
-## Test CEC2010 F17
-print("====================F17")
-problem = opfunu.cec_based.F172010(ndim=236)
-x = np.ones(236)
-print(problem.evaluate(x))
-print(problem.x_global)
-
-print(problem.evaluate(problem.x_global))
-print(problem.is_succeed(x))
-print(problem.is_succeed(problem.x_global))
-
-
-## Test CEC2010 F18
-print("====================F18")
-problem = opfunu.cec_based.F182010(ndim=244)
-x = np.ones(244)
-print(problem.evaluate(x))
-print(problem.x_global)
-
-print(problem.evaluate(problem.x_global))
-print(problem.is_succeed(x))
-print(problem.is_succeed(problem.x_global))
-
-
-## Test CEC2010 F19
-print("====================F19")
-problem = opfunu.cec_based.F192010(ndim=250)
-x = np.ones(250)
-print(problem.evaluate(x))
-print(problem.x_global)
-
-print(problem.evaluate(problem.x_global))
-print(problem.is_succeed(x))
-print(problem.is_succeed(problem.x_global))
-
-
-## Test CEC2010 F20
-print("====================F20")
-problem = opfunu.cec_based.F202010(ndim=255)
-x = np.ones(255)
-print(problem.evaluate(x))
-print(problem.x_global)
-
-print(problem.evaluate(problem.x_global))
-print(problem.is_succeed(x))
-print(problem.is_succeed(problem.x_global))
+if __name__ == "__main__":
+    show_cases(CASES)

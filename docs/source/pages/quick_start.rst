@@ -100,7 +100,8 @@ How to get the function and use it
     print(all_funcs_2014)
 
 
-For more usage examples please look at [examples](/examples) folder.
+See :ref:`cec-examples` for runnable examples of the CEC suites and
+:doc:`multi_objective` for objective vectors, constraints, and Pareto fronts.
 
 
 .. toctree::

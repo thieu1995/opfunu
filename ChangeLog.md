@@ -1,3 +1,48 @@
+# 🚀 Version 1.2.0
+
+Opfunu 1.2.0 introduces multi-objective optimization benchmarks and adds
+79 single-objective CEC problems. The catalog now contains **570 benchmark
+classes** across single-objective CEC, name-based, and multi-objective suites.
+
+## ✨ Multi-objective benchmarks
+
+- Added `MultiObjectiveBenchmark` with single-candidate and batch evaluation,
+  separate inequality and equality residuals, and Pareto set and front sampling
+  where reference solutions are available.
+- Added **95 multi-objective benchmarks** across ZDT, DTLZ2, BNH, OSY,
+  CEC 2009, CEC 2018 MaF, CEC 2024 MaOP, LSMOP, ZCAT, HYL, and DOSSIER.
+- Added `get_multi_objective_functions()` to filter the catalog by decision
+  dimension and number of objectives. The single-objective API remains compatible.
+
+## 🧪 New single-objective CEC suites
+
+| Suite | New classes | Details |
+| --- | ---: | --- |
+| CEC 2013 LSGO | 15 | 1,000 variables for most problems and 905 for F13 and F14 |
+| CEC 2025 GNBG-II | 24 | Fixed 30-variable problems with known global minimizers |
+| CEC 2026 Niching | 16 | Four dimensions and 15 instances per problem |
+| CEC 2026 GNBG-III | 24 | Fixed 30-variable problems, including noisy F23 and dynamic F24 |
+
+## 📊 Visualization and examples
+
+- Added Pareto front and decision-space plots, including objective-pair
+  plots and parallel coordinates for problems with many objectives.
+- Added runnable examples for every single-objective CEC suite, plus
+  examples for name-based and multi-objective benchmarks.
+- Added Mealpy examples for weighted multi-objective evaluation and constraint
+  handling, and a gallery script for generating Pareto plots.
+
+## 🛠️ Reliability and documentation
+
+- Added numerical regression tests against the published evaluators and
+  benchmark data. CI runs on Python 3.8–3.15.
+- Fixed invalid LaTeX string escapes and updated the Read the Docs build
+  configuration. Added API guides for new suites and a CEC examples index.
+
+[Examples](https://github.com/thieu1995/opfunu/tree/v1.2.0/examples) · [Full comparison](https://github.com/thieu1995/opfunu/compare/v1.1.0...v1.2.0)
+
+---------------------------------------------------------------------
+
 # Version 1.1.0
 
 Opfunu 1.1.0 adds **75 name-based benchmarks**, improves numerical agreement

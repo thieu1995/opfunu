@@ -24,10 +24,12 @@
 
 
 OPFUNU (OPtimization benchmark FUnctions in NUmpy) is a Python library for numerical optimization benchmarks.
-It includes 196 CEC benchmarks across 11 competition editions and 200 name-based benchmarks.
+It includes 275 single-objective CEC benchmarks, 200 name-based benchmarks, and
+95 multi-objective benchmarks, including CEC 2009, CEC 2018 MaF, CEC 2024 MaOP,
+LSMOP, HYL, ZCAT, and the DOSSIER diagnostics.
 
 * **Free software:** GNU General Public License (GPL) V3 license
-* **Total problems**: 396 benchmark classes
+* **Total problems**: 570 benchmark classes
 * **Documentation:** https://opfunu.readthedocs.io
 * **Python versions:** 3.8 and newer
 * **Dependencies:** numpy, matplotlib
@@ -165,6 +167,37 @@ draw_3d(f0.evaluate, f0.lb, f0.ub, selected_dims=(2, 3), n_points=300)
 </table>
 
 
+### Multi-objective example
+
+Evaluate a candidate and plot the reference Pareto front with Opfunu 1.2.0.
+The plot uses two axes for ZDT1 and three axes for UF8.
+
+```python
+from opfunu.multi_objective import ZDT1
+from opfunu.multi_objective.cec2009 import UF8
+
+zdt1 = ZDT1()
+print(zdt1.evaluate(zdt1.lb))  # [0. 1.]
+zdt1.plot_pareto_front(filename="zdt1-front.png")
+
+uf8 = UF8()
+uf8.plot_pareto_front(filename="uf8-three-objective-front.png")
+```
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/source/_static/pareto/zdt1-front.png" alt="ZDT1 two-objective Pareto front" width="100%">
+      <p>ZDT1 Pareto front</p>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/source/_static/pareto/uf8-three-objective-front.png" alt="CEC 2009 UF8 three-objective Pareto front" width="100%">
+      <p>CEC 2009 UF8 Pareto front</p>
+    </td>
+  </tr>
+</table>
+
+
 ### How to draw Latex
 
 Two ways if you want to draw latex equation. 
@@ -188,7 +221,7 @@ draw_latex(f1.latex_formula_dimension, title=None)
 
 
 
-For more usage examples please look at [examples](/examples) folder.
+See the [examples index](examples/README.md) for runnable scripts by CEC suite, including CEC 2013 LSGO, GNBG-II, CEC 2026 Niching, and GNBG-III.
 
 
 
