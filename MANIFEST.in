@@ -18,4 +18,5 @@ include tests/data/cec2009_reference.json
 include tests/data/cec2018_maf_reference.json
 include tests/data/cec2024_maop_reference.json tests/data/cec2024_maop_front_reference.json
 include tests/data/hyl_reference.json tests/data/zcat_reference.json
+include tests/data/lsmop_reference.json tests/generate_lsmop_data.m
 include tests/cec_based/cec2013_lsgo_reference.csv

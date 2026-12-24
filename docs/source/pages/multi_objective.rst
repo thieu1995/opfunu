@@ -170,6 +170,50 @@ returns ``None`` for this suite.
 The `organizers' repository <https://github.com/SichenTao/CEC2024-Competition-MOP-Benchmark-Suite/tree/3f15cc728f52f5864577b75d19feb7e140eb6d48/MaOP>`_
 contains the MATLAB evaluators and the reference front tables.
 
+LSMOP
+-----
+
+LSMOP1–LSMOP9 use uneven groups of linked distance variables and support two
+or more objectives. The default configuration follows the original MATLAB
+evaluator. It starts with 100 distance variables per objective, rounds the
+group allocations to integers, then rounds up to complete subcomponents and
+adds ``n_obj - 1`` position variables.
+For example, the default three-objective configuration has 307 variables.
+``nk`` sets the number of subcomponents per group and defaults to five.
+
+Use ``variant="platemo"`` with ``ndim`` to match a PlatEMO experiment. That
+variant keeps the requested decision dimension, rounds each subcomponent
+size down, and leaves any unused tail coordinates inactive. Both variants
+follow the MATLAB evaluators' one-based full-vector indices in the linkage.
+Dimension-filtered catalog queries use the original grouping with five
+subcomponents.
+
+.. code-block:: python
+
+   from opfunu.multi_objective.lsmop import LSMOP7, LSMOP9
+
+   problem = LSMOP7(n_obj=6)
+   decisions = problem.pareto_set(n_points=50)
+   F = problem.evaluate_batch(decisions)
+
+   problem = LSMOP9(ndim=300, n_obj=3, variant="platemo")
+   reference = problem.pareto_front(n_points=100)
+
+The reference fronts are linear for LSMOP1–LSMOP4, spherical for LSMOP5–LSMOP8,
+and disconnected for LSMOP9. For LSMOP3, LSMOP6, and LSMOP7, ``pareto_set()``
+samples the part of the reference front where the Rosenbrock optima can be
+reached within the decision bounds.
+
+See the `paper <https://doi.org/10.1109/TCYB.2016.2600577>`_,
+`supplement <http://www.soft-computing.de/supplementary_checked.pdf>`_,
+`original MATLAB archive <http://www.soft-computing.de/LSMOP_Matlab.rar>`_,
+and `LSMOP evaluators in PlatEMO <https://github.com/BIMK/PlatEMO/tree/d0427d9f294ab40aef3860ff89ac1a255405636f/PlatEMO/Problems/Multi-objective%20optimization/LSMOP>`_.
+The numerical fixtures can be regenerated with MATLAB by running
+``generate_lsmop_data(original_dir, platemo_dir, output)`` from ``tests``.
+Pass the extracted ``LSMOP_Matlab`` and ``PlatEMO`` directories.
+The SHA-256 of the original archive is
+``5b3a689b9837fe361329f4445b200e06a293a3fe1010851ec1b20a0fc75384f1``.
+
 ZCAT
 ----
 
@@ -295,6 +339,9 @@ API reference
    :members:
 
 .. automodule:: opfunu.multi_objective.cec2024.paired
+   :members:
+
+.. automodule:: opfunu.multi_objective.lsmop
    :members:
 
 .. automodule:: opfunu.multi_objective.zcat
