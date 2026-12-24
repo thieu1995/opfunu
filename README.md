@@ -221,7 +221,7 @@ draw_latex(f1.latex_formula_dimension, title=None)
 
 
 
-For more usage examples please look at [examples](/examples) folder.
+See the [examples index](examples/README.md) for runnable scripts by CEC suite, including CEC 2013 LSGO, GNBG-II, CEC 2026 Niching, and GNBG-III.
 
 
 

@@ -3,9 +3,9 @@
 import numpy as np
 
 
-def show_cases(cases):
+def show_cases(cases, **kwargs):
     for benchmark, ndim, candidate_value in cases:
-        problem = benchmark() if ndim is None else benchmark(ndim=ndim)
+        problem = benchmark(**kwargs) if ndim is None else benchmark(ndim=ndim, **kwargs)
         lower, upper = problem.lb, problem.ub
         x = np.full(problem.ndim, candidate_value, dtype=float)
         if np.any((x < lower) | (x > upper)):
@@ -17,3 +17,5 @@ def show_cases(cases):
         if optimum is not None:
             print("Known optimum:", problem.f_global)
             print("Value at the known solution:", problem.evaluate(optimum))
+        else:
+            print("Global optimum: unknown")

@@ -1,6 +1,39 @@
 opfunu.cec\_based package
 =========================
 
+.. _cec-examples:
+
+Examples
+--------
+
+The `examples index <https://github.com/thieu1995/opfunu/tree/master/examples>`_
+lists a runnable script for each CEC suite. Run the scripts from the
+repository root. These commands cover the suites with fixed dimensions,
+multiple minimizers, or special evaluation behavior.
+
+.. code-block:: bash
+
+   python -m examples.cec_based.cec2013_lsgo
+   python -m examples.cec_based.cec2025
+   python -m examples.cec_based.cec2026
+   python -m examples.cec_based.cec2026_gnbg
+
+To evaluate a candidate in your own program, use a one-dimensional vector
+with ``problem.ndim`` entries. ``create_solution()`` samples a candidate
+from the problem's bounds.
+
+.. code-block:: python
+
+   from opfunu.cec_based.cec2026_gnbg import F12026GNBG
+
+   problem = F12026GNBG()
+   candidate = problem.create_solution()
+   print(problem.evaluate(candidate))
+
+The GNBG-III script also shows how to seed F23's noise and observe F24's
+first landscape shift. For CEC problems with more than one objective,
+see :doc:`multi_objective`.
+
 opfunu.cec\_based.cec module
 ----------------------------
 
