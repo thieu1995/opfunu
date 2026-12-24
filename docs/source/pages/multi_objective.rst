@@ -224,6 +224,33 @@ Reference. H. Ishibuchi, Y. Peng, and L. M. Pang (2022),
 *IEEE Congress on Evolutionary Computation*.
 Numerical tests use the `HYL classes contributed by Yiming Peng <https://github.com/BIMK/PlatEMO/tree/ed96f505722f0559a702db02462c9823fb7345e3/PlatEMO/Problems/Multi-objective%20optimization/HYL>`_.
 
+DOSSIER diagnostics
+-------------------
+
+These are the five continuous diagnostics evaluated in the 2026 study.
+Each decision variable has a corresponding objective. The default is
+100 variables and objectives, with decision bounds of ``[0, 100]``.
+The original scores are maximized. Opfunu returns their negatives so that
+the benchmark uses the library's minimization API.
+Multi-path Exploration starts at the first maximum and keeps a non-increasing
+run, including ties, as in the original evaluator.
+
+.. code-block:: python
+
+   from opfunu.multi_objective.dossier import AntagonisticContradictoryObjectives
+
+   problem = AntagonisticContradictoryObjectives(n_obj=100)
+   F = problem.evaluate(problem.ub / 2)
+   front = problem.pareto_front(n_points=200)
+
+References. S. Shahbandegan, J. G. Hernandez, and E. Dolson (2026),
+`The impact of objective interactions on the performance of massive objective optimization algorithms <https://arxiv.org/abs/2607.13377v1>`_,
+defines the scoring equations in Section II-A and gives examples in Table I.
+The suite originates in Hernandez, Lalejini, and Ofria's
+`A suite of diagnostic metrics for characterizing selection schemes <https://arxiv.org/abs/2204.13839>`_.
+The `original C++ evaluator <https://github.com/jgh9094/ECJ-2023-Suite-Of-Diagnostic-Metrics-For-Characterizing-Selection-Schemes/blob/83b9409eac287aff0e6b183821a8e8d7de7fd630/Source/diagnostic.h>`_
+provides Exploitation Rate, Multi-path Exploration, and Contradictory Objectives.
+
 API reference
 -------------
 
@@ -274,6 +301,9 @@ API reference
    :members:
 
 .. automodule:: opfunu.multi_objective.hyl
+   :members:
+
+.. automodule:: opfunu.multi_objective.dossier
    :members:
 
 The benchmarks are defined in the original
