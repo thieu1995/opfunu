@@ -1,24 +1,14 @@
-#!/usr/bin/env python
-# Created by "Thieu" at 17:22, 22/07/2022 ----------%                                                                               
-#       Email: nguyenthieu2102@gmail.com            %                                                    
-#       Github: https://github.com/thieu1995        %                         
-# --------------------------------------------------%
+"""Evaluate name-based benchmarks beginning with F and inspect their known optima."""
 
-import opfunu
-import numpy as np
+from examples._single_objective import show_cases
+from opfunu.name_based import (
+    FreudensteinRoth,
+)
 
-
-print("====================Test FreudensteinRoth")
-ndim = 2
-problem = opfunu.name_based.FreudensteinRoth(ndim=ndim)
-x = np.ones(ndim)
-print(problem.evaluate(x))
-print(problem.x_global)
-
-print(problem.evaluate(problem.x_global))
-print(problem.is_succeed(x))
-print(problem.is_succeed(problem.x_global))
+CASES = (
+    (FreudensteinRoth, None, 1),
+)
 
 
-
-
+if __name__ == "__main__":
+    show_cases(CASES)

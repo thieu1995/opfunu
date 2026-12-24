@@ -1,152 +1,25 @@
-#!/usr/bin/env python
-# Created by "Thieu" at 09:59, 13/07/2022 ----------%                                                                               
-#       Email: nguyenthieu2102@gmail.com            %                                                    
-#       Github: https://github.com/thieu1995        %                         
-# --------------------------------------------------%
+"""Evaluate CEC 2022 and inspect their known optima."""
 
-import opfunu
-import numpy as np
+from examples._single_objective import show_cases
+from opfunu.cec_based import (
+    F12022, F22022, F32022, F42022, F52022, F62022, F72022, F82022, F92022, F102022, F112022, F122022,
+)
 
-
-## Test CEC2022 F1
-print("====================F1")
-problem = opfunu.cec_based.F12022(ndim=10)
-x = np.ones(10)
-print(problem.evaluate(x))
-print(problem.x_global)
-
-print(problem.evaluate(problem.x_global))
-print(problem.is_succeed(x))
-print(problem.is_succeed(problem.x_global))
-
-
-## Test CEC2022 F2
-print("====================F2")
-problem = opfunu.cec_based.F22022(ndim=10)
-x = np.ones(10)
-print(problem.evaluate(x))
-print(problem.x_global)
-
-print(problem.evaluate(problem.x_global))
-print(problem.is_succeed(x))
-print(problem.is_succeed(problem.x_global))
+CASES = (
+    (F12022, 10, 1),
+    (F22022, 10, 1),
+    (F32022, 10, 1),
+    (F42022, 10, 1),
+    (F52022, 10, 1),
+    (F62022, 10, 1),
+    (F72022, 10, 1),
+    (F82022, 10, 1),
+    (F92022, 10, 1),
+    (F102022, 10, 1),
+    (F112022, 10, 1),
+    (F122022, 10, 1),
+)
 
 
-## Test CEC2022 F3
-print("====================F3")
-problem = opfunu.cec_based.F32022(ndim=10)
-x = np.ones(10)
-print(problem.evaluate(x))
-print(problem.x_global)
-
-print(problem.evaluate(problem.x_global))
-print(problem.is_succeed(x))
-print(problem.is_succeed(problem.x_global))
-
-
-## Test CEC2022 F4
-print("====================F4")
-problem = opfunu.cec_based.F42022(ndim=10)
-x = np.ones(10)
-print(problem.evaluate(x))
-print(problem.x_global)
-
-print(problem.evaluate(problem.x_global))
-print(problem.is_succeed(x))
-print(problem.is_succeed(problem.x_global))
-
-
-## Test CEC2022 F5
-print("====================F5")
-problem = opfunu.cec_based.F52022(ndim=10)
-x = np.ones(10)
-print(problem.evaluate(x))
-print(problem.x_global)
-
-print(problem.evaluate(problem.x_global))
-print(problem.is_succeed(x))
-print(problem.is_succeed(problem.x_global))
-
-
-## Test CEC2022 F6
-print("====================F6")
-problem = opfunu.cec_based.F62022(ndim=10)
-x = np.ones(10)
-print(problem.evaluate(x))
-print(problem.x_global)
-
-print(problem.evaluate(problem.x_global))
-print(problem.is_succeed(x))
-print(problem.is_succeed(problem.x_global))
-
-
-## Test CEC2022 F7
-print("====================F7")
-problem = opfunu.cec_based.F72022(ndim=10)
-x = np.ones(10)
-print(problem.evaluate(x))
-print(problem.x_global)
-
-print(problem.evaluate(problem.x_global))
-print(problem.is_succeed(x))
-print(problem.is_succeed(problem.x_global))
-
-
-## Test CEC2022 F8
-print("====================F8")
-problem = opfunu.cec_based.F82022(ndim=10)
-x = np.ones(10)
-print(problem.evaluate(x))
-print(problem.x_global)
-
-print(problem.evaluate(problem.x_global))
-print(problem.is_succeed(x))
-print(problem.is_succeed(problem.x_global))
-
-
-## Test CEC2022 F9
-print("====================F9")
-problem = opfunu.cec_based.F92022(ndim=10)
-x = np.ones(10)
-print(problem.evaluate(x))
-print(problem.x_global)
-
-print(problem.evaluate(problem.x_global))
-print(problem.is_succeed(x))
-print(problem.is_succeed(problem.x_global))
-
-
-## Test CEC2022 F10
-print("====================F10")
-problem = opfunu.cec_based.F102022(ndim=10)
-x = np.ones(10)
-print(problem.evaluate(x))
-print(problem.x_global)
-
-print(problem.evaluate(problem.x_global))
-print(problem.is_succeed(x))
-print(problem.is_succeed(problem.x_global))
-
-
-## Test CEC2022 F11
-print("====================F11")
-problem = opfunu.cec_based.F112022(ndim=10)
-x = np.ones(10)
-print(problem.evaluate(x))
-print(problem.x_global)
-
-print(problem.evaluate(problem.x_global))
-print(problem.is_succeed(x))
-print(problem.is_succeed(problem.x_global))
-
-
-## Test CEC2022 F12
-print("====================F12")
-problem = opfunu.cec_based.F122022(ndim=10)
-x = np.ones(10)
-print(problem.evaluate(x))
-print(problem.x_global)
-
-print(problem.evaluate(problem.x_global))
-print(problem.is_succeed(x))
-print(problem.is_succeed(problem.x_global))
+if __name__ == "__main__":
+    show_cases(CASES)

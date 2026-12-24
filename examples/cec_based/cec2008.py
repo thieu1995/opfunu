@@ -1,91 +1,20 @@
-#!/usr/bin/env python
-# Created by "Thieu" at 22:26, 01/07/2022 ----------%                                                                               
-#       Email: nguyenthieu2102@gmail.com            %                                                    
-#       Github: https://github.com/thieu1995        %                         
-# --------------------------------------------------%
+"""Evaluate CEC 2008 and inspect their known optima."""
 
-import opfunu
-import numpy as np
+from examples._single_objective import show_cases
+from opfunu.cec_based import (
+    F12008, F22008, F32008, F42008, F52008, F62008, F72008,
+)
 
-## Test CEC2008 F1
-print("====================F1")
-problem = opfunu.cec_based.F12008(ndim=100)
-x = np.ones(100)
-print(problem.evaluate(x))
-print(problem.x_global)
-
-print(problem.evaluate(problem.x_global))
-print(problem.is_succeed(x))
-print(problem.is_succeed(problem.x_global))
+CASES = (
+    (F12008, 100, 1),
+    (F22008, 100, 1),
+    (F32008, 100, 1),
+    (F42008, 100, 1),
+    (F52008, 100, 1),
+    (F62008, 100, 1),
+    (F72008, 100, 0.5),
+)
 
 
-## Test CEC2008 F2
-print("====================F2")
-problem = opfunu.cec_based.F22008(ndim=100)
-x = np.ones(100)
-print(problem.evaluate(x))
-print(problem.x_global)
-
-print(problem.evaluate(problem.x_global))
-print(problem.is_succeed(x))
-print(problem.is_succeed(problem.x_global))
-
-
-## Test CEC2008 F3
-print("====================F3")
-problem = opfunu.cec_based.F32008(ndim=100)
-x = np.ones(100)
-print(problem.evaluate(x))
-print(problem.x_global)
-
-print(problem.evaluate(problem.x_global))
-print(problem.is_succeed(x))
-print(problem.is_succeed(problem.x_global))
-
-
-## Test CEC2008 F4
-print("====================F4")
-problem = opfunu.cec_based.F42008(ndim=100)
-x = np.ones(100)
-print(problem.evaluate(x))
-print(problem.x_global)
-
-print(problem.evaluate(problem.x_global))
-print(problem.is_succeed(x))
-print(problem.is_succeed(problem.x_global))
-
-
-## Test CEC2008 F5
-print("====================F5")
-problem = opfunu.cec_based.F52008(ndim=100)
-x = np.ones(100)
-print(problem.evaluate(x))
-print(problem.x_global)
-
-print(problem.evaluate(problem.x_global))
-print(problem.is_succeed(x))
-print(problem.is_succeed(problem.x_global))
-
-
-## Test CEC2008 F6
-print("====================F6")
-problem = opfunu.cec_based.F62008(ndim=100)
-x = np.ones(100)
-print(problem.evaluate(x))
-print(problem.x_global)
-
-print(problem.evaluate(problem.x_global))
-print(problem.is_succeed(x))
-print(problem.is_succeed(problem.x_global))
-
-
-## Test CEC2008 F7
-print("====================F7")
-problem = opfunu.cec_based.F72008(ndim=100)
-x = np.random.uniform(0, 1, 100)
-print(problem.evaluate(x))
-print(problem.x_global)
-
-print(problem.evaluate(problem.x_global))
-print(problem.is_succeed(x))
-print(problem.is_succeed(problem.x_global))
+if __name__ == "__main__":
+    show_cases(CASES)

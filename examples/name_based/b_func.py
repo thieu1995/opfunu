@@ -1,229 +1,34 @@
-#!/usr/bin/env python
-# Created by "Thieu" at 20:40, 18/07/2022 ----------%                                                                               
-#       Email: nguyenthieu2102@gmail.com            %                                                    
-#       Github: https://github.com/thieu1995        %                         
-# --------------------------------------------------%
-
-import opfunu
-import numpy as np
-
-
-print("====================Test BartelsConn")
-problem = opfunu.name_based.BartelsConn(ndim=25)
-x = np.ones(25)
-print(problem.evaluate(x))
-print(problem.x_global)
-
-print(problem.evaluate(problem.x_global))
-print(problem.is_succeed(x))
-print(problem.is_succeed(problem.x_global))
-
-
-print("====================Test Beale")
-problem = opfunu.name_based.Beale(ndim=2)
-x = np.ones(2)
-print(problem.evaluate(x))
-print(problem.x_global)
-
-print(problem.evaluate(problem.x_global))
-print(problem.is_succeed(x))
-print(problem.is_succeed(problem.x_global))
-
-
-print("====================Test BiggsExp02")
-problem = opfunu.name_based.BiggsExp02(ndim=2)
-x = np.ones(2)
-print(problem.evaluate(x))
-print(problem.x_global)
-
-print(problem.evaluate(problem.x_global))
-print(problem.is_succeed(x))
-print(problem.is_succeed(problem.x_global))
-
-
-print("====================Test BiggsExp03")
-problem = opfunu.name_based.BiggsExp03(ndim=3)
-x = np.ones(3)
-print(problem.evaluate(x))
-print(problem.x_global)
-
-print(problem.evaluate(problem.x_global))
-print(problem.is_succeed(x))
-print(problem.is_succeed(problem.x_global))
-
-
-print("====================Test BiggsExp04")
-problem = opfunu.name_based.BiggsExp04(ndim=4)
-x = np.ones(4)
-print(problem.evaluate(x))
-print(problem.x_global)
-
-print(problem.evaluate(problem.x_global))
-print(problem.is_succeed(x))
-print(problem.is_succeed(problem.x_global))
-
-
-print("====================Test BiggsExp05")
-problem = opfunu.name_based.BiggsExp05(ndim=5)
-x = np.ones(5)
-print(problem.evaluate(x))
-print(problem.x_global)
-
-print(problem.evaluate(problem.x_global))
-print(problem.is_succeed(x))
-print(problem.is_succeed(problem.x_global))
-
-
-print("====================Test Bird")
-problem = opfunu.name_based.Bird(ndim=2)
-x = np.ones(2)
-print(problem.evaluate(x))
-print(problem.x_global)
-
-print(problem.evaluate(problem.x_global))
-print(problem.is_succeed(x))
-print(problem.is_succeed(problem.x_global))
-
-
-print("====================Test Bohachevsky1")
-problem = opfunu.name_based.Bohachevsky1(ndim=2)
-x = np.ones(2)
-print(problem.evaluate(x))
-print(problem.x_global)
-
-print(problem.evaluate(problem.x_global))
-print(problem.is_succeed(x))
-print(problem.is_succeed(problem.x_global))
-
-
-print("====================Test Bohachevsky2")
-problem = opfunu.name_based.Bohachevsky2(ndim=2)
-x = np.ones(2)
-print(problem.evaluate(x))
-print(problem.x_global)
-
-print(problem.evaluate(problem.x_global))
-print(problem.is_succeed(x))
-print(problem.is_succeed(problem.x_global))
-
-
-print("====================Test Bohachevsky3")
-problem = opfunu.name_based.Bohachevsky3(ndim=2)
-x = np.ones(2)
-print(problem.evaluate(x))
-print(problem.x_global)
-
-print(problem.evaluate(problem.x_global))
-print(problem.is_succeed(x))
-print(problem.is_succeed(problem.x_global))
-
-
-print("====================Test Booth")
-problem = opfunu.name_based.Booth(ndim=2)
-x = np.ones(2)
-print(problem.evaluate(x))
-print(problem.x_global)
-
-print(problem.evaluate(problem.x_global))
-print(problem.is_succeed(x))
-print(problem.is_succeed(problem.x_global))
-
-
-print("====================Test BoxBetts")
-problem = opfunu.name_based.BoxBetts(ndim=3)
-x = np.ones(3)
-print(problem.evaluate(x))
-print(problem.x_global)
-
-print(problem.evaluate(problem.x_global))
-print(problem.is_succeed(x))
-print(problem.is_succeed(problem.x_global))
-
-
-print("====================Test Branin01")
-problem = opfunu.name_based.Branin01(ndim=2)
-x = np.ones(2)
-print(problem.evaluate(x))
-print(problem.x_global)
-
-print(problem.evaluate(problem.x_global))
-print(problem.is_succeed(x))
-print(problem.is_succeed(problem.x_global))
-
-
-print("====================Test Branin02")
-problem = opfunu.name_based.Branin02(ndim=2)
-x = np.ones(2)
-print(problem.evaluate(x))
-print(problem.x_global)
-
-print(problem.evaluate(problem.x_global))
-print(problem.is_succeed(x))
-print(problem.is_succeed(problem.x_global))
-
-
-print("====================Test Brent")
-problem = opfunu.name_based.Brent(ndim=2)
-x = np.ones(2)
-print(problem.evaluate(x))
-print(problem.x_global)
-
-print(problem.evaluate(problem.x_global))
-print(problem.is_succeed(x))
-print(problem.is_succeed(problem.x_global))
-
-
-print("====================Test Brown")
-problem = opfunu.name_based.Brown(ndim=13)
-x = np.ones(13)
-print(problem.evaluate(x))
-print(problem.x_global)
-
-print(problem.evaluate(problem.x_global))
-print(problem.is_succeed(x))
-print(problem.is_succeed(problem.x_global))
-
-
-print("====================Test Bukin02")
-ndim = 2
-problem = opfunu.name_based.Bukin02(ndim=ndim)
-x = np.ones(ndim)
-print(problem.evaluate(x))
-print(problem.x_global)
-
-print(problem.evaluate(problem.x_global))
-print(problem.is_succeed(x))
-print(problem.is_succeed(problem.x_global))
-
-
-print("====================Test Bukin04")
-ndim = 2
-problem = opfunu.name_based.Bukin04(ndim=ndim)
-x = np.ones(ndim)
-print(problem.evaluate(x))
-print(problem.x_global)
-
-print(problem.evaluate(problem.x_global))
-print(problem.is_succeed(x))
-print(problem.is_succeed(problem.x_global))
-
-
-print("====================Test Bukin06")
-ndim = 2
-problem = opfunu.name_based.Bukin06(ndim=ndim)
-x = np.ones(ndim)
-print(problem.evaluate(x))
-print(problem.x_global)
-
-print(problem.evaluate(problem.x_global))
-print(problem.is_succeed(x))
-print(problem.is_succeed(problem.x_global))
-
-
-
-
-
-
-
-
-
+"""Evaluate name-based benchmarks beginning with B and inspect their known optima."""
+
+from examples._single_objective import show_cases
+from opfunu.name_based import (
+    BartelsConn, Beale, BiggsExp02, BiggsExp03, BiggsExp04, BiggsExp05, Bird, Bohachevsky1,
+    Bohachevsky2, Bohachevsky3, Booth, BoxBetts, Branin01, Branin02, Brent, Brown, Bukin02, Bukin04,
+    Bukin06,
+)
+
+CASES = (
+    (BartelsConn, None, 1),
+    (Beale, None, 1),
+    (BiggsExp02, None, 1),
+    (BiggsExp03, None, 1),
+    (BiggsExp04, None, 1),
+    (BiggsExp05, None, 1),
+    (Bird, None, 1),
+    (Bohachevsky1, None, 1),
+    (Bohachevsky2, None, 1),
+    (Bohachevsky3, None, 1),
+    (Booth, None, 1),
+    (BoxBetts, None, 1),
+    (Branin01, None, 1),
+    (Branin02, None, 1),
+    (Brent, None, 1),
+    (Brown, 13, 1),
+    (Bukin02, None, 1),
+    (Bukin04, None, 1),
+    (Bukin06, None, 1),
+)
+
+
+if __name__ == "__main__":
+    show_cases(CASES)

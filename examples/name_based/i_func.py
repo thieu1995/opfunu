@@ -1,20 +1,14 @@
-#!/usr/bin/env python
-# Created by "Thieu" at 18:47, 22/07/2022 ----------%                                                                               
-#       Email: nguyenthieu2102@gmail.com            %                                                    
-#       Github: https://github.com/thieu1995        %                         
-# --------------------------------------------------%
+"""Evaluate name-based benchmarks beginning with I and inspect their known optima."""
 
-import opfunu
-import numpy as np
+from examples._single_objective import show_cases
+from opfunu.name_based import (
+    Infinity,
+)
+
+CASES = (
+    (Infinity, 13, 1),
+)
 
 
-print("====================Test Infinity")
-ndim = 13
-problem = opfunu.name_based.Infinity(ndim=ndim)
-x = np.ones(ndim)
-print(problem.evaluate(x))
-print(problem.x_global)
-
-print(problem.evaluate(problem.x_global))
-print(problem.is_succeed(x))
-print(problem.is_succeed(problem.x_global))
+if __name__ == "__main__":
+    show_cases(CASES)
