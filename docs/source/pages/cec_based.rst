@@ -96,3 +96,38 @@ opfunu.cec\_based.cec2022 module
    :members:
    :undoc-members:
    :show-inheritance:
+
+CEC 2026 Niching
+----------------
+
+The IEEE CEC 2026 competition on benchmarking niching methods for
+multimodal optimization defines 16 single-objective problems. Each is
+available in dimensions 2, 5, 10, and 20, with instances numbered 1
+through 15. The default case has 10 dimensions and uses instance 1.
+
+.. code-block:: python
+
+   from opfunu.cec_based import F12026
+
+   problem = F12026(ndim=5, instance=7)
+   value = problem.evaluate(problem.x_global)
+   minima = problem.global_minima
+
+``x_global`` is one known minimizer. ``global_minima`` gives every known
+minimizer as rows of an array. The competition budget is available as
+``max_evals``, and ``n_fe`` counts calls that evaluate a candidate.
+
+The instance data and reference test values were generated using the
+Python evaluator published by the
+`IEEE CIS Task Force on Multimodal Optimization <https://sites.google.com/view/tf-mmo/activities/competitions/mmocec2026>`_.
+The dimensions, instances, and budget are described in the
+`competition report <https://doi.org/10.5281/zenodo.19466241>`_.
+To regenerate the data and test values, run
+``python tests/cec_based/_generate_cec2026_data.py /path/to/python_code``
+with the official Python archive extracted and its NumPy, pandas, SciPy,
+and openpyxl dependencies installed. The reference archive SHA-256 is
+``58992150205248af70cc764923faf167a1864cf358a0db720752fe1281cbb0d1``.
+
+.. automodule:: opfunu.cec_based.cec2026
+   :members:
+   :show-inheritance:

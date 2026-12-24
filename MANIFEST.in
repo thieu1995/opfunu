@@ -10,3 +10,4 @@ include opfunu/cec_based/data_2019/*.txt
 include opfunu/cec_based/data_2020/*.txt
 include opfunu/cec_based/data_2021/*.txt
 include opfunu/cec_based/data_2022/*.txt
+include opfunu/cec_based/data_2026/*.npz
