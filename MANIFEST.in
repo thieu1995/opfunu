@@ -22,3 +22,4 @@ include tests/data/hyl_reference.json tests/data/zcat_reference.json
 include tests/data/lsmop_reference.json tests/generate_lsmop_data.m
 include tests/cec_based/cec2013_lsgo_reference.csv
 include tests/cec_based/cec2025_reference.json tests/cec_based/generate_cec2025_reference.m tests/cec_based/_generate_cec2025_data.py
+include tests/cec_based/cec2026_gnbg_reference.json tests/cec_based/generate_cec2026_gnbg_reference.m tests/cec_based/_generate_cec2026_gnbg_data.py

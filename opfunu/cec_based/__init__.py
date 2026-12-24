@@ -18,5 +18,6 @@ from .cec2021 import *
 from .cec2022 import *
 from .cec2025 import *
 from .cec2026 import *
+from .cec2026_gnbg import *
 
 __all__ = [s for s in dir() if not s.startswith('_')]

@@ -6,10 +6,7 @@ from pathlib import Path
 import numpy as np
 
 
-def load_case(path):
-    from scipy.io import loadmat
-
-    problem = loadmat(path, simplify_cells=True)["GNBG"]
+def pack_case(problem, extra=()):
     ndim, count = problem["Dimension"], problem["o"]
     case = np.empty((), dtype=[
         ("centers", "<f8", (count, ndim)), ("rotations", "<f8", (count, ndim, ndim)),
@@ -17,13 +14,20 @@ def load_case(path):
         ("frequencies", "<f8", (count, 4)), ("powers", "<f8", (count,)),
         ("biases", "<f8", (count,)), ("optimum", "<f8", (ndim,)), ("minimum", "<f8"),
         ("lower", "<f8"), ("upper", "<f8"), ("max_evals", "<i8"), ("threshold", "<f8"),
+        *((name, dtype) for name, dtype, _ in extra),
     ])
     rotations = np.asarray(problem["RotationMatrix"]).reshape(ndim, ndim, count)
     case[()] = (problem["Component_MinimumPosition"], np.moveaxis(rotations, -1, 0), problem["Component_H"],
                 problem["Mu"], problem["Omega"], problem["lambda"], problem["ComponentSigma"],
                 problem["OptimumPosition"], problem["OptimumValue"], problem["MinCoordinate"], problem["MaxCoordinate"],
-                problem["MaxEvals"], problem["AcceptanceThreshold"])
+                problem["MaxEvals"], problem["AcceptanceThreshold"], *(value for _, _, value in extra))
     return case
+
+
+def load_case(path):
+    from scipy.io import loadmat
+
+    return pack_case(loadmat(path, simplify_cells=True)["GNBG"])
 
 
 def main():

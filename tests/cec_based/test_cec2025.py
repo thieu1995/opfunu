@@ -73,6 +73,7 @@ def test_gnbg_ii_invalid_candidates_do_not_count(point):
 
 def test_gnbg_ii_reuses_official_data_across_independent_instances(monkeypatch):
     from opfunu.cec_based import cec2025
+    from opfunu.cec_based._gnbg import _load_problem
 
     load = np.load
     loaded = []
@@ -81,7 +82,7 @@ def test_gnbg_ii_reuses_official_data_across_independent_instances(monkeypatch):
         loaded.append(path)
         return load(path, *args, **kwargs)
 
-    cec2025._load_problem.cache_clear()
+    _load_problem.cache_clear()
     monkeypatch.setattr(np, "load", track_load)
     first = cec2025.F242025()
     second = cec2025.F242025(bounds=([-150.] * 30, [150.] * 30))

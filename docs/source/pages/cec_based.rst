@@ -202,3 +202,44 @@ and openpyxl dependencies installed. The reference archive SHA-256 is
 .. automodule:: opfunu.cec_based.cec2026
    :members:
    :show-inheritance:
+
+CEC 2026 GNBG-III
+------------------
+
+The 24 GNBG-III problems have 30 variables in ``[-100, 100]`` and a
+competition budget of 500,000 evaluations. The CEC catalog uses the
+class names ``F12026GNBG`` through ``F242026GNBG``.
+
+.. code-block:: python
+
+   from opfunu.cec_based.cec2026_gnbg import F242026GNBG
+
+   problem = F242026GNBG(seed=42)
+   value = problem.evaluate(problem.x_global)
+   minima = problem.global_minima
+
+F23 adds independent Gaussian noise with standard deviation ``0.001`` to
+each objective observation. Its ``x_global``, ``global_minima``, and
+``f_global`` describe the underlying noise-free objective. F24 shifts all
+component centers with Gaussian displacements of standard deviation ``15``
+before the next evaluation after each 20,000 completed evaluations. The
+shifted centers are clipped to ``[-80, 80]``. ``x_global`` and
+``global_minima`` reflect the current landscape. Both problems accept
+``seed`` for their instance-local NumPy random generator.
+
+See Salgotra, Deb, and Gandomi's *GNBG-III: A Property-Aware Benchmark
+Suite for Diagnosing Continuous Black-Box Optimizers*, GECCO Companion
+2026, pp. 1507–1510, and the
+`GNBG-III MATLAB reference <https://github.com/rohitsalgotra/GNBG-III/blob/32f9617e06ff4c29464ce406865166a207c73cfa/GNBG-III-Matlab.zip>`_.
+The archive SHA-256 is
+``0a3e396d6c11e51089417f85a878c3e915c9da435cfa6050b0d5508efd90cbed``.
+Run ``python -m tests.cec_based._generate_cec2026_gnbg_data`` with the
+extracted ``GNBG_III_Benchmarks`` directory to regenerate the packaged data.
+Run ``generate_cec2026_gnbg_reference(reference, output)`` in MATLAB from
+``tests/cec_based`` to regenerate the fixtures. Use the extracted
+``GNBG-III-Matlab`` directory for ``reference`` and
+``cec2026_gnbg_reference.json`` for ``output``.
+
+.. automodule:: opfunu.cec_based.cec2026_gnbg
+   :members:
+   :show-inheritance:
