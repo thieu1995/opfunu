@@ -6,6 +6,7 @@
 
 import numpy as np
 from opfunu.benchmark import Benchmark
+from opfunu.name_based._catalog import _CatalogBenchmark
 
 
 class Ursem01(Benchmark):
@@ -51,3 +52,49 @@ class Ursem01(Benchmark):
         self.check_solution(x)
         self.n_fe += 1
         return -np.sin(2 * x[0] - 0.5 * np.pi) - 3.0 * np.cos(x[1]) - 0.5 * x[0]
+
+
+class Ursem03(_CatalogBenchmark):
+    """Ursem 03 objective function."""
+
+    name = "Ursem 03 Function"
+    latex_formula = r"f(x)=-\tfrac14\sum_i(2-|x_i|)(3-|x_i|)\cos(2.2\pi x_i)"
+    separable = True
+    differentiable = False
+    _default_bounds = ((-2, 2), (-1.5, 1.5))
+    _minimum = -3.0
+
+    def _evaluate(self, x):
+        envelope = (2 - np.abs(x)) * (3 - np.abs(x)) / 4
+        return -envelope @ np.cos(2.2 * np.pi * x)
+
+
+class Ursem04(_CatalogBenchmark):
+    """Ursem 04 objective function."""
+
+    name = "Ursem 04 Function"
+    latex_formula = r"f(x)=-\tfrac32 (1-\|x\|_2/2)\cos(\pi x_1/2)"
+    differentiable = False
+    _default_bounds = (-2.0, 2.0)
+    _minimum = -1.5
+
+    def _evaluate(self, x):
+        envelope = 1 - np.hypot(*x) / 2
+        return -1.5 * envelope * np.cos(np.pi * x[0] / 2)
+
+
+class UrsemWaves(_CatalogBenchmark):
+    """Ursem Waves objective function."""
+
+    name = "Ursem Waves Function"
+    latex_formula = r"f(x)=-x_1(0.9x_1+3.5x_2^3)+4.7\cos[3x_1-(2+x_1)x_2^2]\sin(2.5\pi x_1)"
+    _default_bounds = ((-0.9, 1.2), (-1.2, 1.2))
+    _optimal_point = 1.2
+    _minimum = -8.5536
+
+    def _evaluate(self, x):
+        first, second = x
+        second_squared = second * second
+        angle = 3 * first - second_squared * (2 + first)
+        slope = -first * (0.9 * first + 3.5 * second_squared * second)
+        return slope + 4.7 * np.cos(angle) * np.sin(2.5 * np.pi * first)

@@ -6,6 +6,7 @@
 
 import numpy as np
 from opfunu.benchmark import Benchmark
+from opfunu.name_based._catalog import _CatalogBenchmark
 
 
 class CamelThreeHump(Benchmark):
@@ -646,3 +647,19 @@ class Cube(Benchmark):
         self.check_solution(x)
         self.n_fe += 1
         return 100.0 * (x[1] - x[0] ** 3.0) ** 2.0 + (1.0 - x[0]) ** 2.0
+
+
+class CarromTable(_CatalogBenchmark):
+    """Carrom Table objective function."""
+
+    name = "Carrom Table Function"
+    latex_formula = r"f(x)=-\frac{\cos^2(x_1)\cos^2(x_2)}{30}e^{2|1-\|x\|_2/\pi|}"
+    differentiable = False
+    _default_bounds = (-10.0, 10.0)
+    _optimal_point = (9.646167708, 9.646167708)
+    _minimum = -24.156815547391126
+
+    def _evaluate(self, x):
+        radius = np.hypot(*x)
+        amplitude = np.cos(x).prod()
+        return -(amplitude**2 / 30) * np.exp(2 * abs(1 - radius / np.pi))

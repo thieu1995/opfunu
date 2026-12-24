@@ -6,6 +6,7 @@
 
 import numpy as np
 from opfunu.benchmark import Benchmark
+from opfunu.name_based._catalog import _CatalogBenchmark
 
 
 class VenterSobiezcczanskiSobieski(Benchmark):
@@ -54,3 +55,20 @@ class VenterSobiezcczanskiSobieski(Benchmark):
         v = -100.0 * np.cos(x[0] ** 2.0 / 30.0) + x[1] ** 2.0
         w = - 100.0 * np.cos(x[1]) ** 2.0 - 100.0 * np.cos(x[1] ** 2.0 / 30.0)
         return u + v + w
+
+
+class Vincent(_CatalogBenchmark):
+    """Vincent objective function."""
+
+    name = "Vincent Function"
+    latex_formula = r"f(x)=-\sum_i \sin(10\log x_i)"
+    scalable = True
+    latex_formula_dimension = r"d \ge 2"
+    separable = True
+    _default_bounds = (0.25, 10.0)
+
+    def _global_minimum(self):
+        return np.full(self.ndim, np.exp(np.pi / 20)), -float(self.ndim)
+
+    def _evaluate(self, x):
+        return -np.sin(np.log(x) * 10).sum()

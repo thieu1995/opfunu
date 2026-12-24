@@ -6,7 +6,9 @@
 + Load bundled CEC data directly from the installed package without `pkg_resources`.
 + Reuse parsed CEC data across instances and filter benchmark classes by supported dimension without loading their data. Unsupported CEC dimensions and missing files now raise exceptions callers can handle.
 
-## Benchmark corrections
+## Benchmarks
+
++ Add 75 name-based benchmark implementations with tests for their objective values and known optima.
 
 + Align the CEC 2013, 2017, 2019, and 2022 implementations with their competition references. CEC 2017 keeps its public class names and uses the original competition data indices and biases for those classes.
 + Correct the optimum metadata and transformations in CEC 2019. The reported optima of `F22019` and `F32019` now have feasible solutions that evaluate to 1 within numerical tolerance.
