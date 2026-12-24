@@ -61,11 +61,11 @@ Welcome to OPFUNU's documentation!
 
 
 OPFUNU is a Python library for numerical optimization benchmarks. It includes 212 single-objective
-CEC benchmarks, 200 name-based benchmarks, and 46 multi-objective benchmarks, including CEC 2009
-and CEC 2018 MaF.
+CEC benchmarks, 200 name-based benchmarks, and 56 multi-objective benchmarks, including CEC 2009,
+CEC 2018 MaF, and CEC 2024 MaOP.
 
 * **Free software:** GNU General Public License (GPL) V3 license
-* **Total problems**: 458 benchmark classes
+* **Total problems**: 468 benchmark classes
 * **Documentation:** https://opfunu.readthedocs.io
 * **Python versions:** 3.8 and newer
 * **Dependencies:** numpy, matplotlib

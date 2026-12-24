@@ -140,6 +140,28 @@ It evaluates the supplied decision and returns a positive residual in an
 excluded region. The polygon intersections use a linear solve for numerical
 stability, including when a polygon edge is nearly vertical.
 
+CEC 2024 MaOP suite
+-------------------
+
+MaOP1–MaOP10 use three objectives by default and ``n_obj + 4`` decision
+variables. Candidates are bounded by ``[0, 1]``. Batch evaluation applies the
+competition's single-candidate calculation independently to each row.
+``pareto_front()`` samples the published reference tables for 3, 5, 8, and
+10 objectives. Other objective counts return ``None`` for the front.
+The competition tables supply objective vectors, so ``pareto_set()``
+returns ``None`` for this suite.
+
+.. code-block:: python
+
+   from opfunu.multi_objective.cec2024 import MaOP7
+
+   problem = MaOP7(n_obj=8, ndim=12)
+   F = problem.evaluate_batch([problem.lb, problem.ub])
+   reference = problem.pareto_front(n_points=100)
+
+The `organizers' repository <https://github.com/SichenTao/CEC2024-Competition-MOP-Benchmark-Suite/tree/3f15cc728f52f5864577b75d19feb7e140eb6d48/MaOP>`_
+contains the MATLAB evaluators and the reference front tables.
+
 API reference
 -------------
 
@@ -178,6 +200,12 @@ API reference
    :members:
 
 .. automodule:: opfunu.multi_objective.cec2018.large_scale
+   :members:
+
+.. automodule:: opfunu.multi_objective.cec2024.linked
+   :members:
+
+.. automodule:: opfunu.multi_objective.cec2024.paired
    :members:
 
 The benchmarks are defined in the original
