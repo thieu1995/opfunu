@@ -229,7 +229,7 @@ class Hosaki(Benchmark):
     latex_formula = r'f(x) = \left ( 1 - 8 x_1 + 7 x_1^2 - \frac{7}{3} x_1^3 + \frac{1}{4} x_1^4 \right ) x_2^2 e^{-x_1}'
     latex_formula_dimension = r'd = 2'
     latex_formula_bounds = r' 0 <= x_1 <= 5, 0 <= x2 <= 6'
-    latex_formula_global_optimum = r'f(4, 2) = −2.3458'
+    latex_formula_global_optimum = r'f(4, 2) = -2.3458'
     continuous = True
     linear = False
     convex = True

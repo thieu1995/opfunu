@@ -52,7 +52,7 @@ class Beale(Benchmark):
     """
     name = "Beale Function"
     latex_formula = r'f_{\text{Beale}}(x) = \left(x_1 x_2 - x_1 + 1.5\right)^{2} +' + \
-                    '\left(x_1 x_2^{2} - x_1 + 2.25\right)^{2} + \left(x_1 x_2^{3} - x_1 + 2.625\right)^{2}'
+                    r'\left(x_1 x_2^{2} - x_1 + 2.25\right)^{2} + \left(x_1 x_2^{3} - x_1 + 2.625\right)^{2}'
     latex_formula_dimension = r'd = 2'
     latex_formula_bounds = r'x_i \in [-4.5, 4.5], \forall i \in \llbracket 1, d\rrbracket'
     latex_formula_global_optimum = r'f(3.0, 0.5) = 0.0'

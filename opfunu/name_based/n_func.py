@@ -9,7 +9,7 @@ from opfunu.benchmark import Benchmark
 
 
 class NeedleEye(Benchmark):
-    """
+    r"""
     .. [1] Gavana, A. Global Optimization Benchmarks and AMPGO retrieved 2015
 
     .. math::
@@ -69,7 +69,7 @@ class NeedleEye(Benchmark):
 
 
 class NewFunction01(Benchmark):
-    """
+    r"""
     .. [1] Mishra, S. Global Optimization by Differential Evolution and
     Particle Swarm Methods: Evaluation on Some Benchmark Functions. Munich Personal RePEc Archive, 2006, 1005
 
@@ -81,7 +81,7 @@ class NewFunction01(Benchmark):
     *Global optimum*: :math:`f(x) = -0.18459899925`for :math:`x = [-8.46669057, -9.99982177]`
     """
     name = "NewFunction01 Function"
-    latex_formula = "f_{\text{NewFunction01}}(x) = \left | {\cos\left(\sqrt{\left|{x_{1}^{2}+ x_{2}}\right|}\right)} \right |^{0.5} + (x_{1} + x_{2})/100"
+    latex_formula = r"f_{\text{NewFunction01}}(x) = \left | {\cos\left(\sqrt{\left|{x_{1}^{2}+ x_{2}}\right|}\right)} \right |^{0.5} + (x_{1} + x_{2})/100"
     latex_formula_dimension = r'd = 2'
     latex_formula_bounds = r'x_i \in [-10, 10]'
     latex_formula_global_optimum = r'f([-8.46669057, -9.99982177]) = -0.18459899925'
@@ -113,7 +113,7 @@ class NewFunction01(Benchmark):
 
 
 class NewFunction02(Benchmark):
-    """
+    r"""
     .. [1] Mishra, S. Global Optimization by Differential Evolution and
     Particle Swarm Methods: Evaluation on Some Benchmark Functions. Munich Personal RePEc Archive, 2006, 1005
 
@@ -125,7 +125,7 @@ class NewFunction02(Benchmark):
     *Global optimum*: :math:`f(x) = -0.19933159253`for :math:`x = [-9.94103375, -9.99771235]`
     """
     name = "NewFunction02 Function"
-    latex_formula = "f_{\text{NewFunction02}}(x) = \left | {\sin\left(\sqrt{\lvert{x_{1}^{2} + x_{2}}\rvert}\right)} \right |^{0.5} + (x_{1} + x_{2})/100"
+    latex_formula = r"f_{\text{NewFunction02}}(x) = \left | {\sin\left(\sqrt{\lvert{x_{1}^{2} + x_{2}}\rvert}\right)} \right |^{0.5} + (x_{1} + x_{2})/100"
     latex_formula_dimension = r'd = 2'
     latex_formula_bounds = r'x_i \in [-10, 10]'
     latex_formula_global_optimum = r'f([-9.94103375, -9.99771235]) = -0.19933159253'

@@ -10,7 +10,7 @@ from opfunu.name_based.r_func import Rastrigin as _Rastrigin
 
 
 class YaoLiu04(Benchmark):
-    """
+    r"""
     .. [1]  Yao X., Liu Y. (1997) Fast evolution strategies. In: Angeline P.J., Reynolds R.G., McDonnell J.R., Eberhart R. (eds)
     Evolutionary Programming VI. EP 1997. Lecture Notes in Computer Science, vol 1213. Springer, Berlin, Heidelberg
 
