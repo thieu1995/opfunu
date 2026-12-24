@@ -29,7 +29,7 @@ copyright = '2023, Thieu'
 author = 'Thieu'
 
 # The full version, including alpha/beta/rc tags
-release = '1.0.4'
+release = '1.1.0'
 
 
 # -- General configuration ---------------------------------------------------

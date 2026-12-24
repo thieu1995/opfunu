@@ -4,6 +4,8 @@
 #       Github: https://github.com/thieu1995        %                         
 # --------------------------------------------------%
 
+from functools import lru_cache
+
 import numpy as np
 
 
@@ -128,6 +130,8 @@ def non_continuous_rastrigin_func(x):
 def elliptic_func(x):
     x = np.array(x).ravel()
     ndim = len(x)
+    if ndim == 1:
+        return x[0] ** 2
     idx = np.arange(0, ndim)
     return np.sum(10 ** (6.0 * idx / (ndim - 1)) * x ** 2)
 
@@ -151,18 +155,32 @@ def doubledip(x, c, s):
         return 0
 
 
+@lru_cache(maxsize=1)
+def _fractal_dips():
+    rng = np.random.RandomState(0)
+    probabilities = (1 / 3,) * 3
+    levels = []
+    for subdivisions in (1, 2, 4):
+        groups = []
+        for _ in range(subdivisions):
+            count = rng.choice(3, p=probabilities)
+            dips = []
+            for _ in range(count):
+                center, scale_draw = rng.uniform(0, 1, size=2)
+                dips.append((center, 1.0 / (subdivisions * (2 - scale_draw))))
+            groups.append(tuple(dips))
+        levels.append(tuple(groups))
+    return tuple(levels)
+
+
 def fractal_1d_func(x):
-    # This function in CEC-2008 F7
-    np.random.seed(0)
-    result1 = 0.0
-    for k in range(1, 4):
-        result2 = 0.0
-        upper = 2 ** (k - 1) + 1
-        for t in range(1, upper):
-            selected = np.random.choice([0, 1, 2], p=1 / 3 * np.ones(3))
-            result2 += np.sum([doubledip(x, np.random.uniform(0, 1), 1.0 / (2 ** (k - 1) * (2 - np.random.uniform(0, 1)))) for _ in range(0, selected)])
-        result1 += result2
-    return result1
+    result = 0.0
+    for groups in _fractal_dips():
+        result += sum(
+            sum(doubledip(x, center, scale) for center, scale in dips)
+            for dips in groups
+        )
+    return np.float64(result)
 
 
 def schwefel_12_func(x):
@@ -193,7 +211,7 @@ def tasy_func(x, beta=0.5):
     x = np.array(x).ravel()
     ndim = len(x)
     idx = np.arange(0, ndim)
-    up = 1 + beta * ((idx - 1) / (ndim - 1)) * np.sqrt(np.abs(x))
+    up = 1 + beta * (idx / (ndim - 1)) * np.sqrt(np.abs(x))
     x_temp = np.abs(x) ** up
     return np.where(x > 0, x_temp, x)
 
@@ -266,6 +284,22 @@ def lunacek_bi_rastrigin_func(x, miu0=2.5, d=1, shift=0.0):
     return result
 
 
+def lunacek_bi_rastrigin_cec_func(x, f_shift, f_matrix):
+    """Evaluate the shifted and rotated Lunacek function from the CEC 2021 reference."""
+    x = np.asarray(x).ravel()
+    f_shift = np.asarray(f_shift).ravel()
+    ndim = len(x)
+    mu0 = 2.5
+    s = 1.0 - 1.0 / (2.0 * np.sqrt(ndim + 20) - 8.2)
+    mu1 = -np.sqrt((mu0 ** 2 - 1.0) / s)
+
+    signed = 0.2 * (x - f_shift) * np.where(f_shift < 0, -1.0, 1.0)
+    first_basin = np.sum(signed ** 2)
+    second_basin = s * np.sum((signed + mu0 - mu1) ** 2) + ndim
+    rotated = np.dot(f_matrix, signed)
+    return min(first_basin, second_basin) + 10.0 * (ndim - np.sum(np.cos(2.0 * np.pi * rotated)))
+
+
 def calculate_weight(x, delta=1.):
     ndim = len(x)
     temp = np.sum(x ** 2)
@@ -278,9 +312,7 @@ def calculate_weight(x, delta=1.):
 
 
 def modified_schwefel_func(x):
-    """
-        This is a direct conversion of the CEC2021 C-Code for the Modified Schwefel F11 Function
-    """
+    """Evaluate the modified Schwefel kernel shared by the CEC suites."""
     z = np.array(x).ravel() + 4.209687462275036e+002
     nx = len(z)
 
@@ -314,8 +346,9 @@ def hgbat_func(x, shift=0.0):
 
 
 def zakharov_func(x):
-    x = np.array(x).ravel()
-    temp = np.sum(0.5 * x)
+    """Evaluate Zakharov with the coordinate weights used by CEC 2017 and 2022."""
+    x = np.asarray(x).ravel()
+    temp = np.sum(0.5 * np.arange(1, len(x) + 1) * x)
     return np.sum(x ** 2) + temp ** 2 + temp ** 4
 
 
@@ -347,13 +380,12 @@ def expanded_schaffer_f6_func(x):
 
 
 def schaffer_f7_func(x):
-    x = np.array(x).ravel()
-    ndim = len(x)
-    result = 0.0
-    for idx in range(0, ndim - 1):
-        t = x[idx] ** 2 + x[idx + 1] ** 2
-        result += np.sqrt(t) * (np.sin(50. * t ** 0.2) + 1)
-    return (result / (ndim - 1)) ** 2
+    """Evaluate the Schaffer F7 kernel from the CEC 2017 and 2022 reference code."""
+    x = np.asarray(x).ravel()
+    radii = np.sqrt(x[:-1] ** 2 + x[1:] ** 2)
+    terms = np.sqrt(radii) * (1.0 + np.sin(50.0 * radii ** 0.2) ** 2)
+    scale = 1.0 / (len(x) - 1)
+    return (np.sum(terms) * scale) ** 2
 
 
 def chebyshev_func(x):
@@ -382,10 +414,9 @@ def chebyshev_func(x):
             sum_val += (1.0 - abs(px)) ** 2
         y += dy
 
-    for _ in range(2):
-        px = np.sum(1.2 * x[1:]) + x[0]
-        mask = px < dx
-        sum_val += np.sum(px[mask] ** 2)
+    px = np.polyval(x, 1.2)
+    if px < dx:
+        sum_val += 2 * px ** 2
 
     return sum_val
 
@@ -404,7 +435,7 @@ def inverse_hilbert_func(x):
 
     # Reshape x and compute H*x
     x = x.reshape((b, b))
-    y = np.dot(hilbert, x).dot(hilbert.T)
+    y = hilbert @ x
 
     # Compute the absolute deviations
     result = np.sum(np.abs(y - np.eye(b)))
@@ -421,7 +452,7 @@ def lennard_jones_func(x):
     x = np.array(x).ravel()
     ndim = len(x)
     # Minima values from Cambridge cluster database: http://www-wales.ch.cam.ac.uk/~jon/structures/LJ/tables.150.html
-    minima = np.array([-1., -3., -6., -9.103852, -12.712062, -16.505384, -19.821489, -24.113360,
+    minima = np.array([-1., -3., -6., -9.103852, -12.7120622568, -16.505384, -19.821489, -24.113360,
                        -28.422532, -32.765970, -37.967600, -44.326801, -47.845157, -52.322627, -56.815742,
                        -61.317995, -66.530949, -72.659782, -77.1777043, -81.684571, -86.809782, -02.844472,
                        -97.348815, -102.372663])

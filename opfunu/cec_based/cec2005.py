@@ -40,9 +40,6 @@ class F12005(CecBenchmark):
 
     def __init__(self, ndim=None, bounds=None, f_shift="data_sphere", f_bias=-450.):
         super().__init__()
-        self.dim_changeable = True
-        self.dim_default = 30
-        self.dim_max = 100
         self.check_ndim_and_bounds(ndim, self.dim_max, bounds, np.array([[-100., 100.] for _ in range(self.dim_default)]))
         self.make_support_data_path("data_2005")
         self.f_shift = self.check_shift_data(f_shift)[:self.ndim]
@@ -88,9 +85,6 @@ class F22005(CecBenchmark):
 
     def __init__(self, ndim=None, bounds=None, f_shift="data_schwefel_102", f_bias=-450.):
         super().__init__()
-        self.dim_changeable = True
-        self.dim_default = 30
-        self.dim_max = 100
         self.check_ndim_and_bounds(ndim, self.dim_max, bounds, np.array([[-100., 100.] for _ in range(self.dim_default)]))
         self.make_support_data_path("data_2005")
         self.f_shift = self.check_shift_data(f_shift)[:self.ndim]
@@ -137,12 +131,10 @@ class F32005(CecBenchmark):
     # n_basins = 1
     # n_valleys = 1
 
+    dim_supported = (10, 30, 50)
+
     def __init__(self, ndim=None, bounds=None, f_shift="data_high_cond_elliptic_rot", f_matrix="elliptic_M_D", f_bias=-450.):
         super().__init__()
-        self.dim_changeable = True
-        self.dim_default = 30
-        self.dim_max = 100
-        self.dim_supported = [10, 30, 50]
         self.check_ndim_and_bounds(ndim, self.dim_max, bounds, np.array([[-100., 100.] for _ in range(self.dim_default)]))
         self.make_support_data_path("data_2005")
         self.f_shift = self.check_shift_data(f_shift)[:self.ndim]
@@ -191,9 +183,6 @@ class F42005(CecBenchmark):
 
     def __init__(self, ndim=None, bounds=None, f_shift="data_schwefel_102", f_bias=-450.):
         super().__init__()
-        self.dim_changeable = True
-        self.dim_default = 30
-        self.dim_max = 100
         self.check_ndim_and_bounds(ndim, self.dim_max, bounds, np.array([[-100., 100.] for _ in range(self.dim_default)]))
         self.make_support_data_path("data_2005")
         self.f_shift = self.check_shift_data(f_shift)[:self.ndim]
@@ -245,9 +234,6 @@ class F52005(CecBenchmark):
 
     def __init__(self, ndim=None, bounds=None, f_shift="data_schwefel_206", f_bias=-310.):
         super().__init__()
-        self.dim_changeable = True
-        self.dim_default = 30
-        self.dim_max = 100
         self.check_ndim_and_bounds(ndim, self.dim_max, bounds, np.array([[-100., 100.] for _ in range(self.dim_default)]))
         self.make_support_data_path("data_2005")
         shift_data, matrix_data = self.load_shift_and_matrix_data(f_shift)
@@ -300,9 +286,6 @@ class F62005(CecBenchmark):
 
     def __init__(self, ndim=None, bounds=None, f_shift="data_rosenbrock", f_bias=390.):
         super().__init__()
-        self.dim_changeable = True
-        self.dim_default = 30
-        self.dim_max = 100
         self.check_ndim_and_bounds(ndim, self.dim_max, bounds, np.array([[-100., 100.] for _ in range(self.dim_default)]))
         self.make_support_data_path("data_2005")
         self.f_shift = self.check_shift_data(f_shift)[:self.ndim]
@@ -347,12 +330,11 @@ class F72005(CecBenchmark):
     # n_basins = 1
     # n_valleys = 1
 
+    dim_supported = (10, 30, 50)
+
     def __init__(self, ndim=None, bounds=None, f_shift="data_griewank", f_matrix="griewank_M_D", f_bias=-180.):
         super().__init__()
-        self.dim_changeable = True
-        self.dim_default = 30
-        self.dim_max = 100
-        self.dim_supported = [10, 30, 50]
+        self.bounds_are_constraints = bounds is not None
         self.check_ndim_and_bounds(ndim, self.dim_max, bounds, np.array([[0., 600.] for _ in range(self.dim_default)]))
         self.make_support_data_path("data_2005")
         self.f_shift = self.check_shift_data(f_shift)[:self.ndim]
@@ -399,12 +381,10 @@ class F82005(CecBenchmark):
     # n_basins = 1
     # n_valleys = 1
 
+    dim_supported = (10, 30, 50)
+
     def __init__(self, ndim=None, bounds=None, f_shift="data_ackley", f_matrix="ackley_M_D", f_bias=-140.):
         super().__init__()
-        self.dim_changeable = True
-        self.dim_default = 30
-        self.dim_max = 100
-        self.dim_supported = [10, 30, 50]
         self.check_ndim_and_bounds(ndim, self.dim_max, bounds, np.array([[-32., 32.] for _ in range(self.dim_default)]))
         self.make_support_data_path("data_2005")
         self.f_shift = self.check_shift_data(f_shift)[:self.ndim]
@@ -459,9 +439,6 @@ class F92005(CecBenchmark):
 
     def __init__(self, ndim=None, bounds=None, f_shift="data_rastrigin", f_bias=-330.):
         super().__init__()
-        self.dim_changeable = True
-        self.dim_default = 30
-        self.dim_max = 100
         self.check_ndim_and_bounds(ndim, self.dim_max, bounds, np.array([[-5., 5.] for _ in range(self.dim_default)]))
         self.make_support_data_path("data_2005")
         self.f_shift = self.check_shift_data(f_shift)[:self.ndim]
@@ -507,12 +484,10 @@ class F102005(CecBenchmark):
     # n_basins = 1
     # n_valleys = 1
 
+    dim_supported = (10, 30, 50)
+
     def __init__(self, ndim=None, bounds=None, f_shift="data_rastrigin", f_matrix="rastrigin_M_D", f_bias=-330.):
         super().__init__()
-        self.dim_changeable = True
-        self.dim_default = 30
-        self.dim_max = 100
-        self.dim_supported = [10, 30, 50]
         self.check_ndim_and_bounds(ndim, self.dim_max, bounds, np.array([[-5., 5.] for _ in range(self.dim_default)]))
         self.make_support_data_path("data_2005")
         self.f_shift = self.check_shift_data(f_shift)[:self.ndim]
@@ -559,13 +534,11 @@ class F112005(CecBenchmark):
     # n_basins = 1
     # n_valleys = 1
 
+    dim_supported = (10, 30, 50)
+
     def __init__(self, ndim=None, bounds=None, f_shift="data_weierstrass", f_matrix="weierstrass_M_D", f_bias=90.,
                  a=0.5, b=3, k_max=20):
         super().__init__()
-        self.dim_changeable = True
-        self.dim_default = 30
-        self.dim_max = 100
-        self.dim_supported = [10, 30, 50]
         self.check_ndim_and_bounds(ndim, self.dim_max, bounds, np.array([[-0.5, 0.5] for _ in range(self.dim_default)]))
         self.make_support_data_path("data_2005")
         self.f_shift = self.check_shift_data(f_shift)[:self.ndim]
@@ -617,9 +590,6 @@ class F122005(CecBenchmark):
 
     def __init__(self, ndim=None, bounds=None, f_shift="data_schwefel_213", f_bias=-460.):
         super().__init__()
-        self.dim_changeable = True
-        self.dim_default = 30
-        self.dim_max = 100
         self.check_ndim_and_bounds(ndim, self.dim_max, bounds, np.array([[-np.pi, np.pi] for _ in range(self.dim_default)]))
         self.make_support_data_path("data_2005")
         shift_data, a_matrix, b_matrix = self.load_two_matrix_and_shift_data(f_shift)
@@ -677,9 +647,6 @@ class F132005(CecBenchmark):
 
     def __init__(self, ndim=None, bounds=None, f_shift="data_EF8F2", f_bias=-130.):
         super().__init__()
-        self.dim_changeable = True
-        self.dim_default = 30
-        self.dim_max = 100
         self.check_ndim_and_bounds(ndim, self.dim_max, bounds, np.array([[-3., 1.] for _ in range(self.dim_default)]))
         self.make_support_data_path("data_2005")
         self.f_shift = self.check_shift_data(f_shift)[:self.ndim]
@@ -725,12 +692,10 @@ class F142005(CecBenchmark):
     # n_basins = 1
     # n_valleys = 1
 
+    dim_supported = (10, 30, 50)
+
     def __init__(self, ndim=None, bounds=None, f_shift="data_E_ScafferF6", f_matrix="E_ScafferF6_M_D", f_bias=-300.):
         super().__init__()
-        self.dim_changeable = True
-        self.dim_default = 30
-        self.dim_max = 100
-        self.dim_supported = [10, 30, 50]
         self.check_ndim_and_bounds(ndim, self.dim_max, bounds, np.array([[-100., 100.] for _ in range(self.dim_default)]))
         self.make_support_data_path("data_2005")
         self.f_shift = self.check_shift_data(f_shift)[:self.ndim]
@@ -778,9 +743,6 @@ class F152005(CecBenchmark):
 
     def __init__(self, ndim=None, bounds=None, f_shift="data_hybrid_func1", f_bias=120.):
         super().__init__()
-        self.dim_changeable = True
-        self.dim_default = 30
-        self.dim_max = 100
         self.check_ndim_and_bounds(ndim, self.dim_max, bounds, np.array([[-5., 5.] for _ in range(self.dim_default)]))
         self.make_support_data_path("data_2005")
         self.f_shift = self.load_matrix_data(f_shift)[:, :self.ndim]        # This shift as matrix for M functions
@@ -859,12 +821,10 @@ class F162005(CecBenchmark):
     # n_basins = 1
     # n_valleys = 1
 
+    dim_supported = (10, 30, 50)
+
     def __init__(self, ndim=None, bounds=None, f_shift="data_hybrid_func1", f_matrix="hybrid_func1_M_D", f_bias=120.):
         super().__init__()
-        self.dim_changeable = True
-        self.dim_default = 30
-        self.dim_max = 100
-        self.dim_supported = [10, 30, 50]
         self.check_ndim_and_bounds(ndim, self.dim_max, bounds, np.array([[-5., 5.] for _ in range(self.dim_default)]))
         self.make_support_data_path("data_2005")
         self.f_shift = self.load_matrix_data(f_shift)[:, :self.ndim]        # This shift as matrix for M functions
@@ -981,12 +941,10 @@ class F182005(CecBenchmark):
     # n_basins = 1
     # n_valleys = 1
 
+    dim_supported = (10, 30, 50)
+
     def __init__(self, ndim=None, bounds=None, f_shift="data_hybrid_func2", f_matrix="hybrid_func2_M_D", f_bias=10.):
         super().__init__()
-        self.dim_changeable = True
-        self.dim_default = 30
-        self.dim_max = 100
-        self.dim_supported = [10, 30, 50]
         self.check_ndim_and_bounds(ndim, self.dim_max, bounds, np.array([[-5., 5.] for _ in range(self.dim_default)]))
         self.make_support_data_path("data_2005")
         self.f_shift = self.load_matrix_data(f_shift)[:, :self.ndim]        # This shift as matrix for M functions
@@ -1107,12 +1065,10 @@ class F212005(CecBenchmark):
     # n_basins = 1
     # n_valleys = 1
 
+    dim_supported = (10, 30, 50)
+
     def __init__(self, ndim=None, bounds=None, f_shift="data_hybrid_func3", f_matrix="hybrid_func3_M_D", f_bias=360.):
         super().__init__()
-        self.dim_changeable = True
-        self.dim_default = 30
-        self.dim_max = 100
-        self.dim_supported = [10, 30, 50]
         self.check_ndim_and_bounds(ndim, self.dim_max, bounds, np.array([[-5., 5.] for _ in range(self.dim_default)]))
         self.make_support_data_path("data_2005")
         self.f_shift = self.load_matrix_data(f_shift)[:, :self.ndim]        # This shift as matrix for M functions
@@ -1248,12 +1204,10 @@ class F242005(CecBenchmark):
     # n_basins = 1
     # n_valleys = 1
 
+    dim_supported = (10, 30, 50)
+
     def __init__(self, ndim=None, bounds=None, f_shift="data_hybrid_func4", f_matrix="hybrid_func4_M_D", f_bias=260.):
         super().__init__()
-        self.dim_changeable = True
-        self.dim_default = 30
-        self.dim_max = 100
-        self.dim_supported = [10, 30, 50]
         self.check_ndim_and_bounds(ndim, self.dim_max, bounds, np.array([[-5., 5.] for _ in range(self.dim_default)]))
         self.make_support_data_path("data_2005")
         self.f_shift = self.load_matrix_data(f_shift)[:, :self.ndim]        # This shift as matrix for M functions
@@ -1328,4 +1282,5 @@ class F252005(F242005):
 
     def __init__(self, ndim=None, bounds=None, f_shift="data_hybrid_func4", f_matrix="hybrid_func4_M_D", f_bias=260.):
         super().__init__(ndim, bounds, f_shift, f_matrix, f_bias)
+        self.bounds_are_constraints = bounds is not None
         self.check_ndim_and_bounds(ndim, self.dim_max, bounds, np.array([[2., 5.] for _ in range(self.dim_default)]))

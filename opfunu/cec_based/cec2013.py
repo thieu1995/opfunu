@@ -9,6 +9,27 @@ from opfunu.cec_based.cec import CecBenchmark
 from opfunu.utils import operator
 
 
+def _composition_shifts(benchmark, f_shift):
+    if isinstance(f_shift, str) and f_shift == "shift_data":
+        return benchmark.load_shift_data(f_shift)[:10 * benchmark.ndim].reshape(10, benchmark.ndim)
+    return benchmark.check_shift_matrix(f_shift)[:, :benchmark.ndim]
+
+
+def _lunacek(x, f_shift, first_rotation=None, second_rotation=None):
+    signed = 0.2 * (x - f_shift) * np.where(f_shift < 0, -1.0, 1.0)
+    ndim = len(signed)
+    mu0 = 2.5
+    s = 1.0 - 1.0 / (2.0 * np.sqrt(ndim + 20) - 8.2)
+    mu1 = -np.sqrt((mu0 ** 2 - 1.0) / s)
+    first_basin = np.sum(signed ** 2)
+    second_basin = s * np.sum((signed + mu0 - mu1) ** 2) + ndim
+    cosine_input = signed if first_rotation is None else first_rotation @ signed
+    cosine_input *= 100.0 ** (np.arange(ndim) / (2 * (ndim - 1)))
+    if second_rotation is not None:
+        cosine_input = second_rotation @ cosine_input
+    return min(first_basin, second_basin) + 10.0 * (ndim - np.sum(np.cos(2.0 * np.pi * cosine_input)))
+
+
 class F12013(CecBenchmark):
     """
     .. [1] Liang, J. J., Qu, B. Y., Suganthan, P. N., & Hernández-Díaz, A. G. (2013). Problem definitions and evaluation criteria
@@ -38,12 +59,10 @@ class F12013(CecBenchmark):
     # n_basins = 1
     # n_valleys = 1
 
+    dim_supported = (2, 5, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100)
+
     def __init__(self, ndim=None, bounds=None, f_shift="shift_data", f_bias=-1400.):
         super().__init__()
-        self.dim_changeable = True
-        self.dim_default = 30
-        self.dim_max = 100
-        self.dim_supported = [2, 5, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100]
         self.check_ndim_and_bounds(ndim, self.dim_max, bounds, np.array([[-100., 100.] for _ in range(self.dim_default)]))
         self.make_support_data_path("data_2013")
         self.f_shift = self.check_shift_matrix(f_shift, selected_idx=0)
@@ -89,12 +108,10 @@ class F22013(CecBenchmark):
 
     characteristics = ["Quadratic ill-conditioned", "Smooth local irregularities"]
 
+    dim_supported = (2, 5, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100)
+
     def __init__(self, ndim=None, bounds=None, f_shift="shift_data", f_matrix="M_D", f_bias=-1300.):
         super().__init__()
-        self.dim_changeable = True
-        self.dim_default = 30
-        self.dim_max = 100
-        self.dim_supported = [2, 5, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100]
         self.check_ndim_and_bounds(ndim, self.dim_max, bounds, np.array([[-100., 100.] for _ in range(self.dim_default)]))
         self.make_support_data_path("data_2013")
         self.f_shift = self.check_shift_matrix(f_shift, selected_idx=0)
@@ -142,12 +159,10 @@ class F32013(CecBenchmark):
 
     characteristics = ["Smooth but narrow ridge"]
 
+    dim_supported = (2, 5, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100)
+
     def __init__(self, ndim=None, bounds=None, f_shift="shift_data", f_matrix="M_D", f_bias=-1200.):
         super().__init__()
-        self.dim_changeable = True
-        self.dim_default = 30
-        self.dim_max = 100
-        self.dim_supported = [2, 5, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100]
         self.check_ndim_and_bounds(ndim, self.dim_max, bounds, np.array([[-100., 100.] for _ in range(self.dim_default)]))
         self.make_support_data_path("data_2013")
         self.f_shift = self.check_shift_matrix(f_shift, selected_idx=0)
@@ -160,10 +175,15 @@ class F32013(CecBenchmark):
     def evaluate(self, x, *args):
         self.n_fe += 1
         self.check_solution(x, self.dim_max, self.dim_supported)
-        M1 = self.f_matrix[:self.ndim, :]
-        M2 = self.f_matrix[self.ndim:2*self.ndim, :]
-        z = operator.tasy_func(np.dot(M1, x - self.f_shift), beta=0.5)
-        return operator.bent_cigar_func(np.dot(M2, z)) + self.f_bias
+        z = self._rotate_asymmetric(x - self.f_shift)
+        return operator.bent_cigar_func(z) + self.f_bias
+
+    def _rotate_asymmetric(self, shifted, conditioning=1.0):
+        first_rotation, second_rotation = np.split(self.f_matrix, 2)
+        rotated = first_rotation @ shifted
+        transformed = np.where(rotated > 0, operator.tasy_func(rotated), shifted)
+        scales = conditioning ** (np.arange(self.ndim) / (2 * (self.ndim - 1)))
+        return second_rotation @ (scales * transformed)
 
 
 class F42013(F22013):
@@ -213,7 +233,12 @@ class F52013(F12013):
     def evaluate(self, x, *args):
         self.n_fe += 1
         self.check_solution(x, self.dim_max, self.dim_supported)
-        return operator.different_powers_func(x - self.f_shift) + self.f_bias
+        return self._evaluate_shifted(x - self.f_shift) + self.f_bias
+
+    @staticmethod
+    def _evaluate_shifted(z):
+        powers = 2 + 4 * np.arange(len(z)) // (len(z) - 1)
+        return np.sqrt(np.sum(np.abs(z) ** powers))
 
 
 class F62013(F22013):
@@ -263,16 +288,8 @@ class F72013(F32013):
     def evaluate(self, x, *args):
         self.n_fe += 1
         self.check_solution(x, self.dim_max, self.dim_supported)
-        M1 = self.f_matrix[:self.ndim, :]
-        M2 = self.f_matrix[self.ndim:2*self.ndim, :]
-        alpha = operator.generate_diagonal_matrix(self.ndim, alpha=10)
-        temp = operator.tasy_func(np.dot(M1, x - self.f_shift), beta=0.5)
-        y = np.dot(np.matmul(alpha, M2), temp)
-        result = 0.
-        for idx in range(0, self.ndim-1):
-            z = np.sqrt(y[idx]**2 + y[idx+1]**2)
-            result += np.sqrt(z) * (1 + np.sin(50*z**0.2)**2)
-        return result**2 + self.f_bias
+        z = self._rotate_asymmetric(x - self.f_shift, conditioning=10.0)
+        return operator.schaffer_f7_func(z) + self.f_bias
 
 
 class F82013(F32013):
@@ -296,11 +313,7 @@ class F82013(F32013):
     def evaluate(self, x, *args):
         self.n_fe += 1
         self.check_solution(x, self.dim_max, self.dim_supported)
-        M1 = self.f_matrix[:self.ndim, :]
-        M2 = self.f_matrix[self.ndim:2*self.ndim, :]
-        alpha = operator.generate_diagonal_matrix(self.ndim, alpha=10)
-        temp = operator.tasy_func(np.dot(M1, x - self.f_shift), beta=0.5)
-        z = np.dot(np.matmul(alpha, M2), temp)
+        z = self._rotate_asymmetric(x - self.f_shift, conditioning=10.0)
         return operator.ackley_func(z) + self.f_bias
 
 
@@ -331,12 +344,8 @@ class F92013(F32013):
     def evaluate(self, x, *args):
         self.n_fe += 1
         self.check_solution(x, self.dim_max, self.dim_supported)
-        M1 = self.f_matrix[:self.ndim, :]
-        M2 = self.f_matrix[self.ndim:2*self.ndim, :]
-        alpha = operator.generate_diagonal_matrix(self.ndim, alpha=10)
-        temp = operator.tasy_func(np.dot(M1, 0.5*(x - self.f_shift)/100), beta=0.5)
-        z = np.dot(np.matmul(alpha, M2), temp)
-        return operator.weierstrass_norm_func(z, a=0.5, b=3., k_max=20) + self.f_bias
+        z = self._rotate_asymmetric(0.005 * (x - self.f_shift), conditioning=10.0)
+        return operator.weierstrass_norm_func(z, a=self.a, b=self.b, k_max=self.k_max) + self.f_bias
 
 
 class F102013(F22013):
@@ -392,8 +401,9 @@ class F112013(F12013):
         self.n_fe += 1
         self.check_solution(x, self.dim_max, self.dim_supported)
         alpha = operator.generate_diagonal_matrix(self.ndim, alpha=10)
-        temp = operator.tosz_func(5.12*(x - self.f_shift)/100)
-        z = np.matmul(alpha, operator.tasy_func(temp, beta=0.2))
+        rotated = 0.0512 * (x - self.f_shift)
+        transformed = operator.tosz_func(rotated)
+        z = alpha @ np.where(transformed > 0, operator.tasy_func(transformed, beta=0.2), rotated)
         return operator.rastrigin_func(z) + self.f_bias
 
 
@@ -423,12 +433,12 @@ class F122013(F32013):
     def evaluate(self, x, *args):
         self.n_fe += 1
         self.check_solution(x, self.dim_max, self.dim_supported)
-        M1 = self.f_matrix[:self.ndim, :]
-        M2 = self.f_matrix[self.ndim:2*self.ndim, :]
+        first_rotation, second_rotation = np.split(self.f_matrix, 2)
         alpha = operator.generate_diagonal_matrix(self.ndim, alpha=10)
-        temp1 = np.matmul(np.matmul(M1, alpha), M2)
-        temp2 = operator.tosz_func(np.dot(M1, 5.12*(x - self.f_shift)/100))
-        z = np.dot(temp1, operator.tasy_func(temp2, beta=0.2))
+        rotated = first_rotation @ (0.0512 * (x - self.f_shift))
+        transformed = operator.tosz_func(rotated)
+        z = np.where(transformed > 0, operator.tasy_func(transformed, beta=0.2), rotated)
+        z = first_rotation @ (alpha @ (second_rotation @ z))
         return operator.rastrigin_func(z) + self.f_bias
 
 
@@ -461,14 +471,13 @@ class F132013(F32013):
     def evaluate(self, x, *args):
         self.n_fe += 1
         self.check_solution(x, self.dim_max, self.dim_supported)
-        M1 = self.f_matrix[:self.ndim, :]
-        M2 = self.f_matrix[self.ndim:2*self.ndim, :]
+        first_rotation, second_rotation = np.split(self.f_matrix, 2)
         alpha = operator.generate_diagonal_matrix(self.ndim, alpha=10)
-        x_star = np.dot(M1, 5.12*(x - self.f_shift)/100)
-        y = operator.rounder(x_star, np.abs(x_star))
-        temp1 = operator.tasy_func(operator.tosz_func(y), beta=0.2)
-        temp2 = np.matmul(np.matmul(M1, alpha), M2)
-        z = np.dot(temp2, temp1)
+        rotated = first_rotation @ (0.0512 * (x - self.f_shift))
+        rotated = np.where(np.abs(rotated) > 0.5, np.floor(2.0 * rotated + 0.5) / 2.0, rotated)
+        transformed = operator.tosz_func(rotated)
+        z = np.where(transformed > 0, operator.tasy_func(transformed, beta=0.2), rotated)
+        z = first_rotation @ (alpha @ (second_rotation @ z))
         return operator.rastrigin_func(z) + self.f_bias
 
 
@@ -600,10 +609,7 @@ class F172013(F12013):
     def evaluate(self, x, *args):
         self.n_fe += 1
         self.check_solution(x, self.dim_max, self.dim_supported)
-        miu0 = 2.5
-        y = 10.0*(x - self.f_shift)/100
-        x_hat = 2*np.sign(self.f_shift)*y
-        return operator.lunacek_bi_rastrigin_func(x_hat, miu0=miu0, d=1, shift=miu0) + self.f_bias
+        return _lunacek(x, self.f_shift) + self.f_bias
 
 
 class F182013(F32013):
@@ -634,10 +640,8 @@ class F182013(F32013):
     def evaluate(self, x, *args):
         self.n_fe += 1
         self.check_solution(x, self.dim_max, self.dim_supported)
-        miu0 = 2.5
-        y = 10.0*(x - self.f_shift)/100
-        x_hat = 2*np.sign(y)*y
-        return operator.lunacek_bi_rastrigin_func(x_hat, miu0=miu0, d=1, shift=miu0) + self.f_bias
+        first_rotation, second_rotation = np.split(self.f_matrix, 2)
+        return _lunacek(x, self.f_shift, first_rotation, second_rotation) + self.f_bias
 
 
 class F192013(F22013):
@@ -664,7 +668,7 @@ class F192013(F22013):
     def evaluate(self, x, *args):
         self.n_fe += 1
         self.check_solution(x, self.dim_max, self.dim_supported)
-        z = np.dot(self.f_matrix, 5*(x - self.f_shift)/100)
+        z = 0.05 * (x - self.f_shift)
         return operator.grie_rosen_cec_func(z) + self.f_bias
 
 class F202013(F32013):
@@ -692,10 +696,8 @@ class F202013(F32013):
     def evaluate(self, x, *args):
         self.n_fe += 1
         self.check_solution(x, self.dim_max, self.dim_supported)
-        M1 = self.f_matrix[:self.ndim, :]
-        M2 = self.f_matrix[self.ndim:2*self.ndim, :]
-        z = np.dot(M2, operator.tasy_func(np.dot(M1, x - self.f_shift), beta=0.5))
-        return operator.expanded_scaffer_f6_func(z) + self.f_bias
+        z = self._rotate_asymmetric(x - self.f_shift)
+        return operator.expanded_schaffer_f6_func(z) + self.f_bias
 
 
 class F212013(CecBenchmark):
@@ -728,15 +730,13 @@ class F212013(CecBenchmark):
     # n_valleys = 1
     characteristics = ["Asymmetrical", "Different properties around different local optima"]
 
+    dim_supported = (2, 5, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100)
+
     def __init__(self, ndim=None, bounds=None, f_shift="shift_data", f_matrix="M_D", f_bias=700.):
         super().__init__()
-        self.dim_changeable = True
-        self.dim_default = 30
-        self.dim_max = 100
-        self.dim_supported = [2, 5, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100]
         self.check_ndim_and_bounds(ndim, self.dim_max, bounds, np.array([[-100., 100.] for _ in range(self.dim_default)]))
         self.make_support_data_path("data_2013")
-        self.f_shift = self.check_shift_matrix(f_shift)[:, :self.ndim]
+        self.f_shift = _composition_shifts(self, f_shift)
         self.f_matrix = self.check_matrix_data(f_matrix)[:, :self.ndim]
         self.f_bias = f_bias
         self.f_global = f_bias
@@ -745,10 +745,10 @@ class F212013(CecBenchmark):
         self.xichmas = [10, 20, 30, 40, 50]
         self.lamdas = [1., 1e-6, 1e-26, 1e-6, 0.1]
         self.bias = [0, 100, 200, 300, 400]
-        self.g0 = F62013(self.ndim, f_shift=self.f_shift[0], f_matrix=self.f_matrix[:self.ndim, :self.ndim], f_bias=0)
+        self.g0 = F62013(self.ndim, f_shift=self.f_shift[0], f_matrix=self.f_matrix[:self.ndim], f_bias=0)
         self.g1 = F52013(self.ndim, None, self.f_shift[1], f_bias=0)
-        self.g2 = F32013(self.ndim, None, self.f_shift[2], f_matrix=self.f_matrix[:2*self.ndim, :self.ndim], f_bias=0)
-        self.g3 = F42013(self.ndim, None, self.f_shift[3], self.f_matrix[:self.ndim, :self.ndim], 0)
+        self.g2 = F32013(self.ndim, None, self.f_shift[2], f_matrix=self.f_matrix[2 * self.ndim:4 * self.ndim], f_bias=0)
+        self.g3 = F42013(self.ndim, None, self.f_shift[3], self.f_matrix[3 * self.ndim:4 * self.ndim], 0)
         self.g4 = F12013(self.ndim, None, self.f_shift[4], f_bias=0)
         self.paras = {"f_shift": self.f_shift, "f_bias": self.f_bias, "f_matrix": self.f_matrix}
 
@@ -761,12 +761,9 @@ class F212013(CecBenchmark):
         w0 = operator.calculate_weight(x - self.f_shift[0], self.xichmas[0])
 
         # g2: Rotated Different Powers Function f5’
-        g1 = self.lamdas[1] * self.g1.evaluate(x) + self.bias[1]
+        rotated = self.f_matrix[self.ndim:2 * self.ndim] @ (x - self.f_shift[1])
+        g1 = self.lamdas[1] * self.g1._evaluate_shifted(rotated) + self.bias[1]
         w1 = operator.calculate_weight(x - self.f_shift[1], self.xichmas[1])
-
-        # s1 = np.dot(self.f_matrix[: self.ndim, :], x - self.f_shift[1])
-        # g1 = self.lamdas[1] * operator.different_powers_func(s1) + self.bias[1]
-        # w1 = operator.calculate_weight(x - self.f_shift[1], self.xichmas[1])
 
         # g3 Rotated Bent Cigar Function f3’
         g2 = self.lamdas[2] * self.g2.evaluate(x) + self.bias[2]
@@ -816,15 +813,13 @@ class F222013(CecBenchmark):
     # n_valleys = 1
     characteristics = ["Asymmetrical", "Different properties around different local optima"]
 
+    dim_supported = (2, 5, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100)
+
     def __init__(self, ndim=None, bounds=None, f_shift="shift_data", f_bias=800.):
         super().__init__()
-        self.dim_changeable = True
-        self.dim_default = 30
-        self.dim_max = 100
-        self.dim_supported = [2, 5, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100]
         self.check_ndim_and_bounds(ndim, self.dim_max, bounds, np.array([[-100., 100.] for _ in range(self.dim_default)]))
         self.make_support_data_path("data_2013")
-        self.f_shift = self.check_shift_matrix(f_shift)[:, :self.ndim]
+        self.f_shift = _composition_shifts(self, f_shift)
         self.f_bias = f_bias
         self.f_global = f_bias
         self.x_global = self.f_shift[0]
@@ -887,15 +882,13 @@ class F232013(CecBenchmark):
     # n_valleys = 1
     characteristics = ["Asymmetrical", "Different properties around different local optima"]
 
+    dim_supported = (2, 5, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100)
+
     def __init__(self, ndim=None, bounds=None, f_shift="shift_data", f_matrix="M_D", f_bias=900.):
         super().__init__()
-        self.dim_changeable = True
-        self.dim_default = 30
-        self.dim_max = 100
-        self.dim_supported = [2, 5, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100]
         self.check_ndim_and_bounds(ndim, self.dim_max, bounds, np.array([[-100., 100.] for _ in range(self.dim_default)]))
         self.make_support_data_path("data_2013")
-        self.f_shift = self.check_shift_matrix(f_shift)[:, :self.ndim]
+        self.f_shift = _composition_shifts(self, f_shift)
         self.f_matrix = self.check_matrix_data(f_matrix)[:, :self.ndim]
         self.f_bias = f_bias
         self.f_global = f_bias
@@ -904,9 +897,9 @@ class F232013(CecBenchmark):
         self.xichmas = [20, 20, 20]
         self.lamdas = [1., 1., 1.]
         self.bias = [0, 100, 200]
-        self.g0 = F152013(self.ndim, None, self.f_shift[0], self.f_matrix[:self.ndim, :self.ndim], f_bias=0)
-        self.g1 = F152013(self.ndim, None, self.f_shift[1], self.f_matrix[:self.ndim, :self.ndim], f_bias=0)
-        self.g2 = F152013(self.ndim, None, self.f_shift[2], self.f_matrix[:self.ndim, :self.ndim], f_bias=0)
+        self.g0 = F152013(self.ndim, None, self.f_shift[0], self.f_matrix[:self.ndim], f_bias=0)
+        self.g1 = F152013(self.ndim, None, self.f_shift[1], self.f_matrix[self.ndim:2 * self.ndim], f_bias=0)
+        self.g2 = F152013(self.ndim, None, self.f_shift[2], self.f_matrix[2 * self.ndim:3 * self.ndim], f_bias=0)
         self.paras = {"f_shift": self.f_shift, "f_bias": self.f_bias}
 
     def evaluate(self, x, *args):
@@ -959,15 +952,13 @@ class F242013(CecBenchmark):
     # n_valleys = 1
     characteristics = ["Asymmetrical", "Different properties around different local optima"]
 
+    dim_supported = (2, 5, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100)
+
     def __init__(self, ndim=None, bounds=None, f_shift="shift_data", f_matrix="M_D", f_bias=1000.):
         super().__init__()
-        self.dim_changeable = True
-        self.dim_default = 30
-        self.dim_max = 100
-        self.dim_supported = [2, 5, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100]
         self.check_ndim_and_bounds(ndim, self.dim_max, bounds, np.array([[-100., 100.] for _ in range(self.dim_default)]))
         self.make_support_data_path("data_2013")
-        self.f_shift = self.check_shift_matrix(f_shift)[:, :self.ndim]
+        self.f_shift = _composition_shifts(self, f_shift)
         self.f_matrix = self.check_matrix_data(f_matrix)[:, :self.ndim]
         self.f_bias = f_bias
         self.f_global = f_bias
@@ -976,9 +967,9 @@ class F242013(CecBenchmark):
         self.xichmas = [20, 20, 20]
         self.lamdas = [0.25, 1.0, 2.5]
         self.bias = [0, 100, 200]
-        self.g0 = F152013(self.ndim, None, self.f_shift[0], self.f_matrix[:self.ndim, :self.ndim], f_bias=0)
-        self.g1 = F122013(self.ndim, None, self.f_shift[1], self.f_matrix[:2*self.ndim, :self.ndim], f_bias=0)
-        self.g2 = F92013(self.ndim, None, self.f_shift[2], self.f_matrix[:2*self.ndim, :self.ndim], f_bias=0)
+        self.g0 = F152013(self.ndim, None, self.f_shift[0], self.f_matrix[:self.ndim], f_bias=0)
+        self.g1 = F122013(self.ndim, None, self.f_shift[1], self.f_matrix[self.ndim:3 * self.ndim], f_bias=0)
+        self.g2 = F92013(self.ndim, None, self.f_shift[2], self.f_matrix[2 * self.ndim:4 * self.ndim], f_bias=0)
         self.paras = {"f_shift": self.f_shift, "f_bias": self.f_bias}
 
     def evaluate(self, x, *args):
@@ -1050,15 +1041,13 @@ class F262013(CecBenchmark):
     # n_valleys = 1
     characteristics = ["Asymmetrical", "Different properties around different local optima"]
 
+    dim_supported = (2, 5, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100)
+
     def __init__(self, ndim=None, bounds=None, f_shift="shift_data", f_matrix="M_D", f_bias=1200.):
         super().__init__()
-        self.dim_changeable = True
-        self.dim_default = 30
-        self.dim_max = 100
-        self.dim_supported = [2, 5, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100]
         self.check_ndim_and_bounds(ndim, self.dim_max, bounds, np.array([[-100., 100.] for _ in range(self.dim_default)]))
         self.make_support_data_path("data_2013")
-        self.f_shift = self.check_shift_matrix(f_shift)[:, :self.ndim]
+        self.f_shift = _composition_shifts(self, f_shift)
         self.f_matrix = self.check_matrix_data(f_matrix)[:, :self.ndim]
         self.f_bias = f_bias
         self.f_global = f_bias
@@ -1067,11 +1056,11 @@ class F262013(CecBenchmark):
         self.xichmas = [10, 10, 10, 10, 10]
         self.lamdas = [0.25, 1., 1e-7, 2.5, 10.]
         self.bias = [0, 100, 200, 300, 400]
-        self.g0 = F152013(self.ndim, None, self.f_shift[0], self.f_matrix[:self.ndim, :self.ndim], f_bias=0)
-        self.g1 = F122013(self.ndim, None, self.f_shift[1], self.f_matrix[:2*self.ndim, :self.ndim], f_bias=0)
-        self.g2 = F22013(self.ndim, None, self.f_shift[2], self.f_matrix[:self.ndim, :self.ndim], f_bias=0)
-        self.g3 = F92013(self.ndim, None, self.f_shift[3], self.f_matrix[:2*self.ndim, :self.ndim], f_bias=0)
-        self.g4 = F102013(self.ndim, None, self.f_shift[4], self.f_matrix[:self.ndim, :self.ndim], f_bias=0)
+        self.g0 = F152013(self.ndim, None, self.f_shift[0], self.f_matrix[:self.ndim], f_bias=0)
+        self.g1 = F122013(self.ndim, None, self.f_shift[1], self.f_matrix[self.ndim:3 * self.ndim], f_bias=0)
+        self.g2 = F22013(self.ndim, None, self.f_shift[2], self.f_matrix[2 * self.ndim:3 * self.ndim], f_bias=0)
+        self.g3 = F92013(self.ndim, None, self.f_shift[3], self.f_matrix[3 * self.ndim:5 * self.ndim], f_bias=0)
+        self.g4 = F102013(self.ndim, None, self.f_shift[4], self.f_matrix[4 * self.ndim:5 * self.ndim], f_bias=0)
         self.paras = {"f_shift": self.f_shift, "f_bias": self.f_bias, "f_matrix": self.f_matrix}
 
     def evaluate(self, x, *args):
@@ -1134,15 +1123,13 @@ class F272013(CecBenchmark):
     # n_valleys = 1
     characteristics = ["Asymmetrical", "Different properties around different local optima"]
 
+    dim_supported = (2, 5, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100)
+
     def __init__(self, ndim=None, bounds=None, f_shift="shift_data", f_matrix="M_D", f_bias=1300.):
         super().__init__()
-        self.dim_changeable = True
-        self.dim_default = 30
-        self.dim_max = 100
-        self.dim_supported = [2, 5, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100]
         self.check_ndim_and_bounds(ndim, self.dim_max, bounds, np.array([[-100., 100.] for _ in range(self.dim_default)]))
         self.make_support_data_path("data_2013")
-        self.f_shift = self.check_shift_matrix(f_shift)[:, :self.ndim]
+        self.f_shift = _composition_shifts(self, f_shift)
         self.f_matrix = self.check_matrix_data(f_matrix)[:, :self.ndim]
         self.f_bias = f_bias
         self.f_global = f_bias
@@ -1151,10 +1138,10 @@ class F272013(CecBenchmark):
         self.xichmas = [10, 10, 10, 20, 20]
         self.lamdas = [100, 10, 2.5, 25, 0.1]
         self.bias = [0, 100, 200, 300, 400]
-        self.g0 = F102013(self.ndim, None, self.f_shift[0], self.f_matrix[:self.ndim, :self.ndim], f_bias=0)
-        self.g1 = F122013(self.ndim, None, self.f_shift[1], self.f_matrix[:2*self.ndim, :self.ndim], f_bias=0)
-        self.g2 = F152013(self.ndim, None, self.f_shift[2], self.f_matrix[:self.ndim, :self.ndim], f_bias=0)
-        self.g3 = F92013(self.ndim, None, self.f_shift[3], self.f_matrix[:2*self.ndim, :self.ndim], f_bias=0)
+        self.g0 = F102013(self.ndim, None, self.f_shift[0], self.f_matrix[:self.ndim], f_bias=0)
+        self.g1 = F122013(self.ndim, None, self.f_shift[1], self.f_matrix[self.ndim:3 * self.ndim], f_bias=0)
+        self.g2 = F152013(self.ndim, None, self.f_shift[2], self.f_matrix[2 * self.ndim:3 * self.ndim], f_bias=0)
+        self.g3 = F92013(self.ndim, None, self.f_shift[3], self.f_matrix[3 * self.ndim:5 * self.ndim], f_bias=0)
         self.g4 = F12013(self.ndim, None, self.f_shift[4], f_bias=0)
         self.paras = {"f_shift": self.f_shift, "f_bias": self.f_bias, "f_matrix": self.f_matrix}
 
@@ -1218,27 +1205,25 @@ class F282013(CecBenchmark):
     # n_valleys = 1
     characteristics = ["Asymmetrical", "Different properties around different local optima"]
 
+    dim_supported = (2, 5, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100)
+
     def __init__(self, ndim=None, bounds=None, f_shift="shift_data", f_matrix="M_D", f_bias=1400.):
         super().__init__()
-        self.dim_changeable = True
-        self.dim_default = 30
-        self.dim_max = 100
-        self.dim_supported = [2, 5, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100]
         self.check_ndim_and_bounds(ndim, self.dim_max, bounds, np.array([[-100., 100.] for _ in range(self.dim_default)]))
         self.make_support_data_path("data_2013")
-        self.f_shift = self.check_shift_matrix(f_shift)[:, :self.ndim]
+        self.f_shift = _composition_shifts(self, f_shift)
         self.f_matrix = self.check_matrix_data(f_matrix)[:, :self.ndim]
         self.f_bias = f_bias
         self.f_global = f_bias
         self.x_global = self.f_shift[0]
         self.n_funcs = 5
         self.xichmas = [10, 20, 30, 40, 50]
-        self.lamdas = [2.5, 2.5e-6, 2.5, 5e-4, 0.1]
+        self.lamdas = [2.5, 2.5e-3, 2.5, 5e-4, 0.1]
         self.bias = [0, 100, 200, 300, 400]
-        self.g0 = F192013(self.ndim, None, self.f_shift[0], self.f_matrix[:self.ndim, :self.ndim], f_bias=0)
-        self.g1 = F72013(self.ndim, None, self.f_shift[1], self.f_matrix[2*self.ndim:4*self.ndim, :self.ndim], f_bias=0)
-        self.g2 = F152013(self.ndim, None, self.f_shift[2], self.f_matrix[:self.ndim, :self.ndim], f_bias=0)
-        self.g3 = F202013(self.ndim, None, self.f_shift[3], self.f_matrix[:2*self.ndim, :self.ndim], f_bias=0)
+        self.g0 = F192013(self.ndim, None, self.f_shift[0], self.f_matrix[:self.ndim], f_bias=0)
+        self.g1 = F72013(self.ndim, None, self.f_shift[1], self.f_matrix[self.ndim:3 * self.ndim], f_bias=0)
+        self.g2 = F152013(self.ndim, None, self.f_shift[2], self.f_matrix[2 * self.ndim:3 * self.ndim], f_bias=0)
+        self.g3 = F202013(self.ndim, None, self.f_shift[3], self.f_matrix[3 * self.ndim:5 * self.ndim], f_bias=0)
         self.g4 = F12013(self.ndim, None, self.f_shift[4], f_bias=0)
         self.paras = {"f_shift": self.f_shift, "f_bias": self.f_bias, "f_matrix": self.f_matrix}
 

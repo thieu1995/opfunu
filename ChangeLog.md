@@ -1,3 +1,56 @@
+# Version 1.1.0
+
+Opfunu 1.1.0 adds **75 name-based benchmarks**, improves numerical agreement
+with the CEC competition references, and makes repeated CEC initialization faster.
+This release supports Python 3.8 and later.
+
+## New benchmarks
+
+- Added 75 functions to `opfunu.name_based`, including Sphere, Rastrigin,
+  Rosenbrock, Powell, Trid, and the Shekel family. The library now exposes
+  200 name-based and 196 CEC benchmark classes.
+- The new classes use the existing Opfunu API for evaluating candidates,
+  inspecting bounds, and retrieving known optima.
+
+## Benchmark accuracy
+
+- Corrected formulas, transformations, and composition parameters in CEC 2013,
+  2017, 2019, and 2022 against the competition implementations.
+- Corrected CEC 2019 F2 (Inverse Hilbert) and F3 (Lennard-Jones). Both now expose
+  feasible solutions that evaluate to the official optimum of 1 within numerical
+  tolerance.
+- Treated the default bounds of CEC 2005 F7 and F25 as initialization ranges.
+  Corrected the Meyer optimum and bounds, handled single-element elliptic inputs,
+  and aligned the Zakharov, Schaffer F7, and Lunacek operators with CEC.
+
+## Performance and reliability
+
+- Reused parsed CEC data across benchmark instances. Dimension lookups use class
+  metadata and avoid opening data files.
+- Loaded bundled data directly from the installed package without `pkg_resources`.
+- Isolated the random generator of CEC 2008 F7 (FastFractal) while preserving its
+  reproducible objective values.
+
+## Upgrading from 1.0.4
+
+- Python 3.7 support has ended.
+- CEC 2017 retains its public class names. Those classes now load the original
+  competition data and biases, so results from older releases may differ.
+- CEC 2008 F7 now returns `None` for `x_global` and `f_global` because its
+  global optimum has not been published.
+- Invalid CEC dimensions raise `ValueError`. Missing benchmark data raises
+  `FileNotFoundError`.
+
+## Testing and packaging
+
+- Added numerical reference and regression tests, including the modified
+  Schwefel folding case and checks for known optima.
+- Updated GitHub Actions to test Python 3.8–3.15 and validate the wheel and source
+  distribution. CI uses private temporary directories and requires a patched
+  pytest version on Python 3.10 and later.
+
+---------------------------------------------------------------------
+
 # Version 1.0.4
 
 + Fix p value in F10 and F17 of CEC-2017

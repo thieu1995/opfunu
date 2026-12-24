@@ -6,6 +6,7 @@
 
 import numpy as np
 from opfunu.benchmark import Benchmark
+from opfunu.name_based.r_func import Rastrigin as _Rastrigin
 
 
 class YaoLiu04(Benchmark):
@@ -54,3 +55,9 @@ class YaoLiu04(Benchmark):
         self.check_solution(x)
         self.n_fe += 1
         return np.abs(x).max()
+
+
+class YaoLiu09(_Rastrigin):
+    """Rastrigin form of the Yao-Liu 09 benchmark."""
+
+    name = "Yao-Liu 09 Function"

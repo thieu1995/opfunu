@@ -1,6 +1,19 @@
 opfunu.name\_based package
 ==========================
 
+The 75 name-based benchmarks added in version 1.1.0 implement the
+mathematical objectives in Opfunu. The
+`SciPy 1.18.1 benchmark catalog <https://github.com/scipy/scipy/tree/v1.18.1/benchmarks/benchmarks/go_benchmark_functions>`_
+served as a coverage checklist and a numerical reference for tests. The existing Opfunu names
+``Himmelblau``, ``CamelThreeHump``, and ``CamelSixHump``
+correspond to SciPy's ``HimmelBlau``, ``ThreeHumpCamel``, and
+``SixHumpCamel``.
+
+``Sargan`` uses the full interaction sum in its published formula for
+dimensions above two. ``Schwefel26`` uses a higher-precision normalization
+constant so its reported minimum is zero. ``Trid`` and ``Step2`` compute
+their optimum metadata for the requested dimension.
+
 opfunu.name\_based.a\_func module
 ---------------------------------
 

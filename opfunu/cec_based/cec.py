@@ -4,10 +4,34 @@
 #       Github: https://github.com/thieu1995        %                         
 # --------------------------------------------------%
 
-import numpy as np
-import pkg_resources
 from abc import ABC
+from functools import lru_cache
+from pathlib import Path
+
+import numpy as np
 from opfunu.benchmark import Benchmark
+
+
+_DATA_DIRECTORY = Path(__file__).resolve().parent
+
+
+@lru_cache(maxsize=32)
+def _read_numeric_data(path, modified_ns, size):
+    data = np.loadtxt(path, dtype=float)
+    data.setflags(write=False)
+    return data
+
+
+def _supports_dimension(benchmark, ndim):
+    if ndim is None:
+        return True
+    if type(ndim) is not int:
+        return False
+    if not benchmark.dim_changeable:
+        return ndim == benchmark.dim_default
+    return (ndim >= benchmark.dim_min
+            and (benchmark.dim_max is None or ndim <= benchmark.dim_max)
+            and (benchmark.dim_supported is None or ndim in benchmark.dim_supported))
 
 
 class CecBenchmark(Benchmark, ABC):
@@ -27,11 +51,10 @@ class CecBenchmark(Benchmark, ABC):
         The lower bounds for the problem
     ub : np.ndarray
         The upper bounds for the problem
-    f_global : float
-        The global optimum of the evaluated function.
-    x_global : np.ndarray
-        A list of vectors that provide the locations of the global minimum.
-        Note that some problems have multiple global minima, not all of which may be listed.
+    f_global : float or None
+        The global minimum value, or None when unknown.
+    x_global : np.ndarray or None
+        A point that attains the global minimum, or None when unknown.
     n_fe : int
         The number of function evaluations that the object has been asked to calculate.
     dim_changeable : bool
@@ -57,28 +80,31 @@ class CecBenchmark(Benchmark, ABC):
     rotated = False
 
     modality = True  # Number of ambiguous peaks, unknown # peaks
-
-    # n_basins = 1
-    # n_valleys = 1
+    dim_changeable = True
+    dim_default = 30
+    dim_min = 2
+    dim_max = 100
+    dim_supported = None
 
     def __init__(self):
         super().__init__()
-        self._bounds = None
-        self._ndim = None
-        self.dim_changeable = True
-        self.dim_default = 30
-        self.dim_max = 100
-        self.dim_supported = None
-        self.f_global = None
-        self.x_global = None
-        self.n_fe = 0
+        cls = type(self)
+        self.dim_changeable = cls.dim_changeable
+        self.dim_default = cls.dim_default
+        self.dim_max = cls.dim_max
+        self.dim_supported = None if cls.dim_supported is None else list(cls.dim_supported)
         self.f_shift = None
         self.f_bias = None
         self.support_path = None
         self.verbose = False
 
     def make_support_data_path(self, data_name):
-        self.support_path = pkg_resources.resource_filename("opfunu", f"cec_based/{data_name}")
+        self.support_path = str(_DATA_DIRECTORY / data_name)
+
+    def _load_numeric_data(self, filename):
+        path = (Path(self.support_path) / f"{filename}.txt").resolve()
+        info = path.stat()
+        return _read_numeric_data(path, info.st_mtime_ns, info.st_size).copy()
 
     def check_shift_data(self, f_shift):
         if type(f_shift) is str:
@@ -126,39 +152,38 @@ class CecBenchmark(Benchmark, ABC):
                 raise ValueError(f"The shuffle data should be a list/tuple or np.array!")
 
     def check_m_group(self, m_group=None):
-        if type(m_group) is int:
-            if int(self.ndim / m_group) > 1:
-                return m_group
-            else:
-                raise ValueError(f"ndim is too small or m_group is too large!")
-        else:
-            raise ValueError(f"m_group is positive integer!")
+        if type(m_group) is not int or m_group <= 0:
+            raise ValueError("m_group must be a positive integer")
+        if self.ndim < 2 * m_group:
+            raise ValueError("ndim must be at least twice m_group")
+        return m_group
 
     def load_shift_data(self, filename=None):
-        data = np.genfromtxt(f"{self.support_path}/{filename}.txt", dtype=float)
-        return data.reshape((-1))
+        return self._load_numeric_data(filename).reshape(-1)
 
     def load_matrix_data(self, filename=None):
-        try:
-            data = np.genfromtxt(f"{self.support_path}/{filename}.txt", dtype=float)
-            return data
-        except FileNotFoundError:
-            print(f'The file named: {filename}.txt is not found.')
-            print(f"{self.__class__.__name__} problem is only supported ndim in {self.dim_supported}!")
-            exit(1)
+        return self._load_numeric_data(filename)
 
     def load_shift_and_matrix_data(self, filename=None):
-        data = np.genfromtxt(f"{self.support_path}/{filename}.txt", dtype=float)
+        data = self._load_numeric_data(filename)
         shift_data = data[:1, :].ravel()
         matrix_data = data[1:, :]
         return shift_data, matrix_data
 
     def load_two_matrix_and_shift_data(self, filename=None):
-        data = np.genfromtxt(f"{self.support_path}/{filename}.txt", dtype=float)
+        data = self._load_numeric_data(filename)
         a_matrix = data[:100, :]
         b_matrix = data[100:200, :]
         shift_data = data[200:, :].ravel()
         return shift_data, a_matrix, b_matrix
+
+    @classmethod
+    def supports_dimension(cls, ndim):
+        """Check dimension support with the default constructor parameters."""
+        return _supports_dimension(cls, ndim)
+
+    def is_ndim_compatible(self, ndim):
+        return _supports_dimension(self, ndim)
 
     def check_solution(self, x, dim_max=None, dim_support=None):
         """
@@ -171,7 +196,6 @@ class CecBenchmark(Benchmark, ABC):
         dim_max : The maximum number of variables that the function is supported
         dim_support : List of the supported dimensions
         """
-        # if not self.dim_changeable and (len(x) != self._ndim):
         if len(x) != self._ndim:
             raise ValueError(f"{self.__class__.__name__} problem, the length of solution should have {self._ndim} variables!")
         if (dim_max is not None) and (len(x) > dim_max):
@@ -194,42 +218,29 @@ class CecBenchmark(Benchmark, ABC):
         default_bounds : np.ndarray
             List of initial lower bound and upper bound values
         """
-        if ndim is None:
-            self._bounds = default_bounds if bounds is None else np.array(bounds).T
-            self._ndim = self._bounds.shape[0]
-            if dim_max is not None and self._ndim > dim_max:
-                raise ValueError(f"{self.__class__.__name__} problem supports maximum {dim_max} variables!")
+        name = type(self).__name__
+        if bounds is not None:
+            selected_bounds = np.array(bounds).T
+            selected_ndim = selected_bounds.shape[0]
+            if not self.dim_changeable and selected_ndim != self.dim_default:
+                raise ValueError(f"{name} requires bounds for {self.dim_default} variables")
+        elif ndim is None or not self.dim_changeable:
+            selected_bounds = default_bounds
+            selected_ndim = default_bounds.shape[0]
+            if self.verbose and ndim is not None and ndim != selected_ndim:
+                print(f"{name} is fixed at {selected_ndim} variables")
         else:
-            if bounds is None:
-                if self.dim_changeable:
-                    if type(ndim) is int and ndim > 1:
-                        if dim_max is None or ndim <= dim_max:
-                            # # Check if ndim in supported dimensions
-                            # if self.dim_supported is not None and ndim not in self.dim_supported:
-                            #     raise ValueError(f'{self.__class__.__name__} ndim not in supported dimensions '
-                            #                      f'{self.dim_supported}')
-                            self._ndim = int(ndim)
-                            self._bounds = np.array([default_bounds[0] for _ in range(self._ndim)])
-                        else:
-                            raise ValueError(f"{self.__class__.__name__} problem supports maximum {dim_max} variables!")
-                    else:
-                        raise ValueError('ndim must be an integer and > 1!')
-                else:
-                    self._ndim = self.dim_default
-                    self._bounds = default_bounds
-                    if self.verbose:
-                        print(f"{self.__class__.__name__} is fixed problem with {self.dim_default} variables!")
-            else:
-                if self.dim_changeable:
-                    self._bounds = np.array(bounds).T
-                    self._ndim = self._bounds.shape[0]
-                    if self._ndim > dim_max:
-                        raise ValueError(f"{self.__class__.__name__} problem supports maximum {dim_max} variables!")
-                    else:
-                        print(f"{self.__class__.__name__} problem is set with {self._ndim} variables!")
-                else:
-                    self._bounds = np.array(bounds).T
-                    if self._bounds.shape[0] == self.dim_default:
-                        self._ndim = self.dim_default
-                    else:
-                        raise ValueError(f"{self.__class__.__name__} is fixed problem with {self._ndim} variables. Please setup the correct bounds!")
+            if type(ndim) is not int or ndim < 2:
+                raise ValueError("ndim must be an integer greater than 1")
+            selected_bounds = None
+            selected_ndim = ndim
+
+        if dim_max is not None and selected_ndim > dim_max:
+            raise ValueError(f"{name} supports at most {dim_max} variables")
+        if self.dim_supported is not None and selected_ndim not in self.dim_supported:
+            raise ValueError(f"{name} supports only ndim in {self.dim_supported}")
+        if selected_bounds is None:
+            selected_bounds = np.repeat(default_bounds[:1], selected_ndim, axis=0)
+
+        self._ndim = selected_ndim
+        self._bounds = selected_bounds

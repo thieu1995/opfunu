@@ -4,7 +4,7 @@
 ---
 
 
-[![GitHub release](https://img.shields.io/badge/release-1.0.4-yellow.svg)](https://github.com/thieu1995/opfunu/releases)
+[![GitHub release](https://img.shields.io/github/v/release/thieu1995/opfunu)](https://github.com/thieu1995/opfunu/releases)
 [![Wheel](https://img.shields.io/pypi/wheel/gensim.svg)](https://pypi.python.org/pypi/opfunu) 
 [![PyPI version](https://badge.fury.io/py/opfunu.svg)](https://badge.fury.io/py/opfunu)
 ![PyPI - Python Version](https://img.shields.io/pypi/pyversions/opfunu.svg)
@@ -23,14 +23,13 @@
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
 
 
-OPFUNU (OPtimization benchmark FUnctions in NUmpy) is the largest python library for cutting-edge numerical 
-optimization benchmark functions. Contains all CEC competition functions from 2005, 2008, 2010, 2013, 2014, 2015, 
-2017, 2019, 2020, 2021, 2022. Besides, more than 300 traditional functions with different dimensions are implemented.
+OPFUNU (OPtimization benchmark FUnctions in NUmpy) is a Python library for numerical optimization benchmarks.
+It includes 196 CEC benchmarks across 11 competition editions and 200 name-based benchmarks.
 
 * **Free software:** GNU General Public License (GPL) V3 license
-* **Total problems**: > 500 problems
+* **Total problems**: 396 benchmark classes
 * **Documentation:** https://opfunu.readthedocs.io
-* **Python versions:** >= 3.7.x
+* **Python versions:** 3.8 and newer
 * **Dependencies:** numpy, matplotlib
 
 

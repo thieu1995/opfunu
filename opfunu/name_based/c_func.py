@@ -6,6 +6,7 @@
 
 import numpy as np
 from opfunu.benchmark import Benchmark
+from opfunu.name_based._catalog import _CatalogBenchmark
 
 
 class CamelThreeHump(Benchmark):
@@ -539,7 +540,7 @@ class CrownedCross(Benchmark):
     .. [1] Mishra, S. Global Optimization by Differential Evolution and Particle Swarm Methods:
     Evaluation on Some Benchmark Functions Munich University, 2006
     """
-    name = "Cross-Leg-Table Function"
+    name = "Crowned Cross Function"
     latex_formula = r'f(x) = 0.0001 \left(\left|{e^{\left|{100 - \frac{\sqrt{x_{1}^{2} + x_{2}^{2}}}{\pi}}\right|}' + \
         r'\sin\left(x_{1}\right) \sin\left(x_{2}\right)}\right| + 1\right)^{0.1}'
     latex_formula_dimension = r'd = 2'
@@ -646,3 +647,19 @@ class Cube(Benchmark):
         self.check_solution(x)
         self.n_fe += 1
         return 100.0 * (x[1] - x[0] ** 3.0) ** 2.0 + (1.0 - x[0]) ** 2.0
+
+
+class CarromTable(_CatalogBenchmark):
+    """Carrom Table objective function."""
+
+    name = "Carrom Table Function"
+    latex_formula = r"f(x)=-\frac{\cos^2(x_1)\cos^2(x_2)}{30}e^{2|1-\|x\|_2/\pi|}"
+    differentiable = False
+    _default_bounds = (-10.0, 10.0)
+    _optimal_point = (9.646167708, 9.646167708)
+    _minimum = -24.156815547391126
+
+    def _evaluate(self, x):
+        radius = np.hypot(*x)
+        amplitude = np.cos(x).prod()
+        return -(amplitude**2 / 30) * np.exp(2 * abs(1 - radius / np.pi))
