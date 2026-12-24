@@ -35,6 +35,7 @@ import re
 from .utils.visualize import draw_2d, draw_3d, draw_latex
 from . import name_based
 from . import cec_based
+from .multi_objective import get_multi_objective_functions
 
 FUNC_DATABASE = inspect.getmembers(name_based, inspect.isclass)
 CEC_DATABASE = inspect.getmembers(cec_based, inspect.isclass)
