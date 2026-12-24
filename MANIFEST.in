@@ -11,6 +11,7 @@ include opfunu/cec_based/data_2019/*.txt
 include opfunu/cec_based/data_2020/*.txt
 include opfunu/cec_based/data_2021/*.txt
 include opfunu/cec_based/data_2022/*.txt
+include opfunu/cec_based/data_2025/*.npz
 include opfunu/cec_based/data_2026/*.npz
 include opfunu/multi_objective/cec2009/rotation.npz
 include opfunu/multi_objective/cec2024/pareto_fronts.npz
@@ -20,3 +21,4 @@ include tests/data/cec2024_maop_reference.json tests/data/cec2024_maop_front_ref
 include tests/data/hyl_reference.json tests/data/zcat_reference.json
 include tests/data/lsmop_reference.json tests/generate_lsmop_data.m
 include tests/cec_based/cec2013_lsgo_reference.csv
+include tests/cec_based/cec2025_reference.json tests/cec_based/generate_cec2025_reference.m tests/cec_based/_generate_cec2025_data.py

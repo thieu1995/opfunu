@@ -16,6 +16,7 @@ from .cec2019 import *
 from .cec2020 import *
 from .cec2021 import *
 from .cec2022 import *
+from .cec2025 import *
 from .cec2026 import *
 
 __all__ = [s for s in dir() if not s.startswith('_')]

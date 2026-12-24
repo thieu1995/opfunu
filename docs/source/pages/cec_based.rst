@@ -130,6 +130,44 @@ opfunu.cec\_based.cec2022 module
    :undoc-members:
    :show-inheritance:
 
+CEC 2025 GNBG-II
+-----------------
+
+GNBG-II defines 24 single-objective minimization problems for the IEEE CEC
+and GECCO 2025 competitions. The official instances have 30 variables
+bounded by ``[-100, 100]``. F1–F6 are unimodal. F7–F15 are multimodal with
+one component, and F16–F24 have multiple components.
+
+.. code-block:: python
+
+   from opfunu.cec_based.cec2025 import F242025
+
+   problem = F242025()
+   value = problem.evaluate(problem.x_global)
+   minima = problem.global_minima
+
+``x_global`` is the minimizer recorded in the instance data. ``global_minima``
+also returns the centers of other components tied at ``f_global``. The
+competition's acceptance threshold is available as ``epsilon``. ``max_evals``
+is 500,000 for F1–F15 and 1,000,000 for F16–F24. ``n_fe`` counts evaluated
+candidates.
+
+See the `GNBG paper <https://arxiv.org/abs/2312.07083>`_, the
+`GNBG-II competition paper <https://doi.org/10.1145/3712255.3734271>`_, and
+the `official MATLAB archive <https://github.com/rohitsalgotra/GNBG-II/blob/6b4d94bbffbccc9d6966effdc0977aab2210308b/GNBG%20II-%20Instance.MATLAB.zip>`_.
+The archive SHA-256 is
+``a4f73e6a2b780baa3ea156eedcd0b5adb6b45dd9ebc031187ee83b3e444914e6``.
+To regenerate packaged parameters, run
+``python tests/cec_based/_generate_cec2025_data.py /path/to/official_matlab``
+with SciPy installed. To regenerate test values, run
+``generate_cec2025_reference(reference, output)`` in MATLAB from
+``tests/cec_based``. Use the extracted archive directory for ``reference``
+and the fixture path ``cec2025_reference.json`` for ``output``.
+
+.. automodule:: opfunu.cec_based.cec2025
+   :members:
+   :show-inheritance:
+
 CEC 2026 Niching
 ----------------
 
