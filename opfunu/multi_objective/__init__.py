@@ -1,10 +1,16 @@
 """Multi-objective benchmarks and catalog queries."""
 
 from .benchmark import EvaluationResult, MultiObjectiveBenchmark, _integer
+from .constrained import BNH, OSY
 from .dtlz import DTLZ2
-from .zdt import ZDT1, ZDT3
+from .zdt import ZDT1, ZDT2, ZDT3, ZDT4, ZDT6
 
-__all__ = ["MultiObjectiveBenchmark", "EvaluationResult", "ZDT1", "ZDT3", "DTLZ2", "get_multi_objective_functions"]
+__all__ = [
+    "MultiObjectiveBenchmark", "EvaluationResult", "ZDT1", "ZDT2", "ZDT3", "ZDT4", "ZDT6",
+    "DTLZ2", "BNH", "OSY", "get_multi_objective_functions",
+]
+
+_BENCHMARKS = (ZDT1, ZDT2, ZDT3, ZDT4, ZDT6, DTLZ2, BNH, OSY)
 
 
 def get_multi_objective_functions(ndim=None, n_obj=None):
@@ -17,4 +23,4 @@ def get_multi_objective_functions(ndim=None, n_obj=None):
         ndim = _integer("ndim", ndim, 1)
     if n_obj is not None:
         n_obj = _integer("n_obj", n_obj, 2)
-    return [benchmark for benchmark in (ZDT1, ZDT3, DTLZ2) if benchmark._supports_configuration(ndim, n_obj)]
+    return [benchmark for benchmark in _BENCHMARKS if benchmark._supports_configuration(ndim, n_obj)]

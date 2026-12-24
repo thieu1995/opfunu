@@ -20,16 +20,26 @@ class ZDT1(MultiObjectiveBenchmark):
     name = "ZDT1"
 
     def __init__(self, ndim=30):
-        super().__init__(ndim=_integer("ndim", ndim, 2), n_obj=2, bounds=(0, 1))
+        ndim = _integer("ndim", ndim, 2)
+        super().__init__(ndim=ndim, n_obj=2, bounds=self._decision_bounds(ndim))
 
     @classmethod
     def _supports_configuration(cls, ndim, n_obj):
         return (ndim is None or ndim >= 2) and (n_obj is None or n_obj == 2)
 
+    def _decision_bounds(self, ndim):
+        return 0, 1
+
     def _evaluate(self, X):
-        first = X[:, 0]
-        scale = 1 + 9 * np.mean(X[:, 1:], axis=1)
+        first = self._first_objective(X[:, 0])
+        scale = self._distance(X[:, 1:])
         return np.column_stack((first, self._second_objective(first, scale)))
+
+    def _first_objective(self, first_variable):
+        return first_variable
+
+    def _distance(self, tail):
+        return 1 + 9 * np.mean(tail, axis=1)
 
     def _second_objective(self, first, scale):
         return scale * (1 - np.sqrt(first / scale))
@@ -41,6 +51,15 @@ class ZDT1(MultiObjectiveBenchmark):
 
     def _pareto_set(self, n_points):
         return self._pareto_decisions(np.linspace(0, 1, n_points))
+
+
+class ZDT2(ZDT1):
+    """Two-objective ZDT benchmark with a concave Pareto front."""
+
+    name = "ZDT2"
+
+    def _second_objective(self, first, scale):
+        return scale * (1 - (first / scale)**2)
 
 
 class ZDT3(ZDT1):
@@ -65,3 +84,40 @@ class ZDT3(ZDT1):
             for index, (lower, upper) in enumerate(intervals)
         ])
         return self._pareto_decisions(first)
+
+
+class ZDT4(ZDT1):
+    """Two-objective ZDT benchmark with many local Pareto fronts."""
+
+    name = "ZDT4"
+
+    def __init__(self, ndim=10):
+        super().__init__(ndim)
+
+    def _decision_bounds(self, ndim):
+        lower = np.full(ndim, -5.)
+        upper = np.full(ndim, 5.)
+        lower[0], upper[0] = 0, 1
+        return lower, upper
+
+    def _distance(self, tail):
+        return 1 + np.sum(tail**2 + 10 * (1 - np.cos(4 * np.pi * tail)), axis=1)
+
+
+class ZDT6(ZDT2):
+    """Two-objective ZDT benchmark with a nonuniform density of optimal objectives."""
+
+    name = "ZDT6"
+
+    def __init__(self, ndim=10):
+        super().__init__(ndim)
+
+    def _first_objective(self, first_variable):
+        return 1 - np.exp(-4 * first_variable) * np.sin(6 * np.pi * first_variable)**6
+
+    def _distance(self, tail):
+        return 1 + 9 * np.mean(tail, axis=1)**0.25
+
+    def _pareto_set(self, n_points):
+        minimum_location = np.arctan(9 * np.pi) / (6 * np.pi)
+        return self._pareto_decisions(np.linspace(minimum_location, 0, n_points))

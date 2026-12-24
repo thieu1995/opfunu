@@ -9,7 +9,7 @@ from opfunu import (
     get_multi_objective_functions,
 )
 from opfunu.cec_based import F12022
-from opfunu.multi_objective import DTLZ2, ZDT1, ZDT3, EvaluationResult, MultiObjectiveBenchmark
+from opfunu.multi_objective import BNH, DTLZ2, OSY, ZDT1, ZDT2, ZDT3, ZDT4, ZDT6, EvaluationResult, MultiObjectiveBenchmark
 from opfunu.name_based import Sphere
 
 
@@ -212,9 +212,11 @@ def test_constructor_and_reference_sampling_reject_invalid_sizes():
 
 
 def test_catalog_keeps_single_objective_callers_compatible():
-    assert get_multi_objective_functions() == [ZDT1, ZDT3, DTLZ2]
-    assert get_multi_objective_functions(ndim=2) == [ZDT1, ZDT3]
-    assert get_multi_objective_functions(ndim=2, n_obj=2) == [ZDT1, ZDT3, DTLZ2]
+    zdt_benchmarks = [ZDT1, ZDT2, ZDT3, ZDT4, ZDT6]
+    assert get_multi_objective_functions() == zdt_benchmarks + [DTLZ2, BNH, OSY]
+    assert get_multi_objective_functions(ndim=2) == zdt_benchmarks + [BNH]
+    assert get_multi_objective_functions(ndim=2, n_obj=2) == zdt_benchmarks + [DTLZ2, BNH]
+    assert get_multi_objective_functions(ndim=6, n_obj=2) == zdt_benchmarks + [DTLZ2, OSY]
     assert get_multi_objective_functions(ndim=4, n_obj=5) == []
     assert get_multi_objective_functions(n_obj=5) == [DTLZ2]
     assert get_functions_based_ndim() == get_all_name_based_functions() + get_all_cec_based_functions()
@@ -225,3 +227,70 @@ def test_catalog_keeps_single_objective_callers_compatible():
         assert np.isscalar(value)
         assert value == pytest.approx(problem.f_global)
         assert problem.is_succeed(problem.x_global)
+
+
+# pymoo 0.6.2 objective values at the lower bounds, upper bounds, and a point between them.
+@pytest.mark.parametrize("benchmark,ndim,expected", [
+    (ZDT2, 7, [[0., 1.], [1., 9.9], [.4, 4.565217391304348]]),
+    (ZDT4, 5, [[0., 101.], [1., 90.95012437887911], [.4, 3.585786437626905]]),
+    (ZDT6, 9, [[1., 0.], [1., 9.9], [.8505944322432504, 8.068743146096764]]),
+])
+def test_additional_zdt_problems_match_objective_reference(benchmark, ndim, expected):
+    problem = benchmark(ndim=ndim)
+    points = np.stack((problem.lb, problem.ub, .6 * problem.lb + .4 * problem.ub))
+    np.testing.assert_allclose(problem.evaluate_batch(points), expected, atol=1e-13, rtol=0)
+
+
+@pytest.mark.parametrize("benchmark,exponent,first_minimum", [
+    (ZDT2, 2, 0), (ZDT4, .5, 0), (ZDT6, 2, .2807753191),
+])
+def test_additional_zdt_fronts_match_analytic_shapes(benchmark, exponent, first_minimum):
+    problem = benchmark()
+    front = problem.pareto_front(23)
+    decisions = problem.pareto_set(23)
+    assert problem.n_fe == 0
+    assert np.all((problem.lb <= decisions) & (decisions <= problem.ub))
+    assert front[0, 0] == pytest.approx(first_minimum, abs=4e-10)
+    assert front[-1, 0] == pytest.approx(1)
+    assert np.all(np.diff(front[:, 0]) > 0)
+    np.testing.assert_allclose(front[:, 1], 1 - front[:, 0] ** exponent)
+    np.testing.assert_allclose(problem.evaluate_batch(decisions), front)
+
+
+def test_zdt4_bounds_use_rastrigin_domain_for_tail():
+    problem = ZDT4(ndim=4)
+    np.testing.assert_array_equal(problem.bounds, [[0, 1], [-5, 5], [-5, 5], [-5, 5]])
+
+
+# Residuals from pymoo 0.6.2, scaled back to the original inequality definitions.
+@pytest.mark.parametrize("benchmark,objectives,inequalities", [
+    (BNH, [[0., 50.], [136., 4.], [21.76, 23.44]],
+     [[0., -65.3], [-16., -37.3], [-14.56, -45.94]]),
+    (OSY, [[-120., 2.], [-1700., 386.], [-111.68, 67.28]],
+     [[2., -6., -2., -2., 0., 0.], [-18., 14., -2., -22., 6., -10.], [-6., 2., -2., -10., -1.44, -.16]]),
+])
+def test_constrained_problems_match_objective_and_inequality_reference(benchmark, objectives, inequalities):
+    problem = benchmark()
+    points = np.stack((problem.lb, problem.ub, .6 * problem.lb + .4 * problem.ub))
+    result = problem.evaluate_batch_with_constraints(points)
+    np.testing.assert_allclose(result.F, objectives, atol=1e-13, rtol=0)
+    np.testing.assert_allclose(result.G, inequalities, atol=1e-13, rtol=0)
+    assert result.H.shape == (len(points), 0)
+    assert problem.n_fe == len(points)
+
+
+def test_bnh_pareto_set_is_feasible_and_matches_reference_front():
+    problem = BNH()
+    front = problem.pareto_front(11)
+    values = problem.evaluate_batch_with_constraints(problem.pareto_set(11))
+    assert np.all(values.G <= 0)
+    assert np.all(np.diff(front[:, 0]) > 0)
+    assert np.all(np.diff(front[:, 1]) < 0)
+    np.testing.assert_array_equal(front[[0, 6, 10]], [[0., 50.], [72., 8.], [136., 4.]])
+    np.testing.assert_array_equal(values.F, front)
+
+
+def test_osy_identifies_a_feasible_point():
+    problem = OSY()
+    feasible = problem.evaluate_with_constraints([1, 1, 3, 2, 3, 4])
+    np.testing.assert_array_equal(feasible.G, [0., -4., -2., -4., -2., 0.])

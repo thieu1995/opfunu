@@ -2,9 +2,11 @@ Multi-objective benchmarks
 ==========================
 
 ``opfunu.multi_objective`` provides continuous problems that minimize a vector
-of objectives. ZDT1 and ZDT3 have two objectives and use 30 decision variables
-by default. DTLZ2 defaults to three objectives and 12 variables. With
-``DTLZ2(n_obj=m)``, the default number of variables is ``m + 9``.
+of objectives. ZDT1, ZDT2, and ZDT3 use 30 decision variables by default.
+ZDT4 and ZDT6 use 10. DTLZ2 defaults to three objectives and 12 variables.
+With ``DTLZ2(n_obj=m)``, the default number of variables is ``m + 9``.
+BNH and OSY have two objectives and use fixed dimensions with inequality
+constraints.
 
 .. code-block:: python
 
@@ -24,13 +26,26 @@ by default. DTLZ2 defaults to three objectives and 12 variables. With
 optimal objective values. Both methods return ``None`` when the corresponding
 reference data is unavailable. The reference samples do not increase
 ``n_fe``, which counts candidates evaluated through the public evaluation
-methods. Decision variables for these three benchmarks lie in ``[0, 1]``.
+methods. ZDT4 uses ``[0, 1]`` for its first variable and ``[-5, 5]`` for the
+others. ZDT6 samples Pareto-optimal decisions along the first branch of its
+first objective. OSY provides objective and constraint values.
 Subclasses can implement ``_pareto_set(n_points)`` to supply reference
 decisions, or ``_pareto_front(n_points)`` to supply reference objective values
 directly.
 
 Custom problems with constraints
 --------------------------------
+
+For a built-in constrained benchmark, use the same evaluation API.
+
+.. code-block:: python
+
+   from opfunu.multi_objective import BNH
+
+   problem = BNH()
+   F, G, H = problem.evaluate_with_constraints([2.0, 1.0])
+
+BNH and OSY return residuals in the units of their original constraints.
 
 Implement ``_evaluate(X)`` to return an objective matrix of shape
 ``(N, n_obj)``, where each row of ``X`` contains one candidate. A constrained
@@ -77,11 +92,17 @@ API reference
 .. autofunction:: opfunu.multi_objective.get_multi_objective_functions
 
 .. automodule:: opfunu.multi_objective.zdt
-   :members: ZDT1, ZDT3
+   :members: ZDT1, ZDT2, ZDT3, ZDT4, ZDT6
 
 .. automodule:: opfunu.multi_objective.dtlz
    :members: DTLZ2
 
+.. automodule:: opfunu.multi_objective.constrained
+   :members: BNH, OSY
+
 The benchmarks are defined in the original
-`ZDT paper <https://doi.org/10.1162/106365600568202>`_ and
-`DTLZ report <https://doi.org/10.3929/ethz-a-004284199>`_.
+`ZDT paper <https://doi.org/10.1162/106365600568202>`_,
+`DTLZ report <https://doi.org/10.3929/ethz-a-004284199>`_,
+Binh and Korn's *MOBES: A multiobjective evolution strategy for constrained
+optimization problems* (1997), and
+`Osyczka and Kundu's paper <https://doi.org/10.1007/BF01743536>`_.
