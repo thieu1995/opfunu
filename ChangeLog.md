@@ -1,25 +1,53 @@
 # Version 1.1.0
 
-## Compatibility
+Opfunu 1.1.0 adds **75 name-based benchmarks**, improves numerical agreement
+with the CEC competition references, and makes repeated CEC initialization faster.
+This release supports Python 3.8 and later.
 
-+ Require Python 3.8 or later and test Python 3.8 through 3.15 in CI.
-+ Load bundled CEC data directly from the installed package without `pkg_resources`.
-+ Reuse parsed CEC data across instances and filter benchmark classes by supported dimension without loading their data. Unsupported CEC dimensions and missing files now raise exceptions callers can handle.
+## New benchmarks
 
-## Benchmarks
+- Added 75 functions to `opfunu.name_based`, including Sphere, Rastrigin,
+  Rosenbrock, Powell, Trid, and the Shekel family. The library now exposes
+  200 name-based and 196 CEC benchmark classes.
+- The new classes use the existing Opfunu API for evaluating candidates,
+  inspecting bounds, and retrieving known optima.
 
-+ Add 75 name-based benchmark implementations with tests for their objective values and known optima.
+## Benchmark accuracy
 
-+ Align the CEC 2013, 2017, 2019, and 2022 implementations with their competition references. CEC 2017 keeps its public class names and uses the original competition data indices and biases for those classes.
-+ Correct the optimum metadata and transformations in CEC 2019. The reported optima of `F22019` and `F32019` now have feasible solutions that evaluate to 1 within numerical tolerance.
-+ Treat the default bounds of CEC 2005 F7 and F25 as initialization ranges. Report the unpublished optimum of CEC 2008 F7 as `None` for both `x_global` and `f_global`.
-+ Preserve the reproducible output of CEC 2008 F7 while isolating its random generator from the caller.
-+ Correct the Meyer benchmark's optimum and bounds, handle single-element elliptic inputs, and match the CEC formulas for Zakharov, Schaffer F7, and Lunacek.
+- Corrected formulas, transformations, and composition parameters in CEC 2013,
+  2017, 2019, and 2022 against the competition implementations.
+- Corrected CEC 2019 F2 (Inverse Hilbert) and F3 (Lennard-Jones). Both now expose
+  feasible solutions that evaluate to the official optimum of 1 within numerical
+  tolerance.
+- Treated the default bounds of CEC 2005 F7 and F25 as initialization ranges.
+  Corrected the Meyer optimum and bounds, handled single-element elliptic inputs,
+  and aligned the Zakharov, Schaffer F7, and Lunacek operators with CEC.
 
-## Testing and CI
+## Performance and reliability
 
-+ Add reference and regression tests, including the historical modified Schwefel folding regression. Parameterize repeated benchmark tests and check each CEC function against its reported optimum when known.
-+ Update GitHub Actions for testing, distribution builds, and artifact upload and download. Require pytest 9.0.3 or later on Python 3.10+ and use private temporary directories for CI test runs.
+- Reused parsed CEC data across benchmark instances. Dimension lookups use class
+  metadata and avoid opening data files.
+- Loaded bundled data directly from the installed package without `pkg_resources`.
+- Isolated the random generator of CEC 2008 F7 (FastFractal) while preserving its
+  reproducible objective values.
+
+## Upgrading from 1.0.4
+
+- Python 3.7 support has ended.
+- CEC 2017 retains its public class names. Those classes now load the original
+  competition data and biases, so results from older releases may differ.
+- CEC 2008 F7 now returns `None` for `x_global` and `f_global` because its
+  global optimum has not been published.
+- Invalid CEC dimensions raise `ValueError`. Missing benchmark data raises
+  `FileNotFoundError`.
+
+## Testing and packaging
+
+- Added numerical reference and regression tests, including the modified
+  Schwefel folding case and checks for known optima.
+- Updated GitHub Actions to test Python 3.8–3.15 and validate the wheel and source
+  distribution. CI uses private temporary directories and requires a patched
+  pytest version on Python 3.10 and later.
 
 ---------------------------------------------------------------------
 
