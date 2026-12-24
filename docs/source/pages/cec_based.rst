@@ -41,6 +41,39 @@ opfunu.cec\_based.cec2013 module
    :undoc-members:
    :show-inheritance:
 
+CEC 2013 Large-Scale Global Optimization
+----------------------------------------
+
+The CEC 2013 LSGO suite defines 15 single-objective minimization problems.
+F13 and F14 each use 905 variables, with five shared variables between
+adjacent groups. The other functions each use 1,000 variables. The
+``LSGO`` suffix identifies these classes in the CEC catalog.
+
+.. code-block:: python
+
+   from opfunu.cec_based.cec2013_lsgo import F132013LSGO
+
+   problem = F132013LSGO()
+   value = problem.evaluate(problem.x_global)  # 0.0
+
+F14 assigns conflicting shifts to the shared variables. The individual
+group minima cannot all be attained together, and the global minimizer
+and its objective value are unknown (``x_global`` and ``f_global`` are
+``None``).
+
+The search bounds follow the
+`technical report <https://gitlab.com/daniel.molina/lsgo_cec2013_benchmarks/-/blob/295e6cdf559a7754d1b40e49c5403c3e4a54a270/cec2013-lsgo-benchmark-tech-report.pdf>`_
+and the MATLAB competition driver. The numerical tests use values
+generated with the original C++ evaluator and data, available in the
+`reference archive <https://gitlab.com/daniel.molina/lsgo_cec2013_benchmarks/-/tree/295e6cdf559a7754d1b40e49c5403c3e4a54a270/cpp>`_.
+To regenerate the packaged data and test values, extract the reference
+and run ``python tests/cec_based/_generate_cec2013_lsgo_data.py /path/to/cpp``
+with a C++14 compiler and NumPy installed.
+
+.. automodule:: opfunu.cec_based.cec2013_lsgo
+   :members:
+   :show-inheritance:
+
 opfunu.cec\_based.cec2014 module
 --------------------------------
 

@@ -18,6 +18,7 @@ from opfunu.benchmark import Benchmark
 
 
 CEC_CLASSES = get_all_cec_based_functions()
+UNKNOWN_OPTIMA = {cec_based.F72008, cec_based.F142013LSGO}
 TEST_DIMENSIONS = {
     "2005": (10, 10, 10, 10, 10, 11, 30, 30, 30, 30, 30, 30, 30, 30, 35,
              30, 30, 30, 30, 30, 50, 50, 50, 50, 50),
@@ -168,7 +169,7 @@ def test_cec_evaluation_and_metadata(benchmark, ndim):
     assert isinstance(problem.lb, np.ndarray)
     assert len(problem.lb) == ndim
     assert problem.bounds.shape[0] == ndim
-    if benchmark is cec_based.F72008:
+    if benchmark in UNKNOWN_OPTIMA:
         assert problem.x_global is None and problem.f_global is None
         assert not problem.is_succeed(candidate)
     else:
@@ -184,7 +185,7 @@ def test_cec_optimum_and_bounded_samples(benchmark):
     values = np.array([problem.evaluate(x) for x in samples])
     assert np.isfinite(values).all()
 
-    if benchmark is cec_based.F72008:
+    if benchmark in UNKNOWN_OPTIMA:
         return
 
     assert np.isfinite(problem.f_global)

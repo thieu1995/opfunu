@@ -8,6 +8,7 @@ from .cec2005 import *
 from .cec2008 import *
 from .cec2010 import *
 from .cec2013 import *
+from .cec2013_lsgo import *
 from .cec2014 import *
 from .cec2015 import *
 from .cec2017 import *

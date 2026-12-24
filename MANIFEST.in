@@ -3,6 +3,7 @@ include opfunu/cec_based/data_2005/*.txt
 include opfunu/cec_based/data_2008/*.txt
 include opfunu/cec_based/data_2010/*.txt
 include opfunu/cec_based/data_2013/*.txt
+include opfunu/cec_based/data_2013_lsgo/*.npz
 include opfunu/cec_based/data_2014/*.txt
 include opfunu/cec_based/data_2015/*.txt
 include opfunu/cec_based/data_2017/*.txt
@@ -17,3 +18,4 @@ include tests/data/cec2009_reference.json
 include tests/data/cec2018_maf_reference.json
 include tests/data/cec2024_maop_reference.json tests/data/cec2024_maop_front_reference.json
 include tests/data/hyl_reference.json tests/data/zcat_reference.json
+include tests/cec_based/cec2013_lsgo_reference.csv
