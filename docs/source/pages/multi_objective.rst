@@ -170,6 +170,39 @@ returns ``None`` for this suite.
 The `organizers' repository <https://github.com/SichenTao/CEC2024-Competition-MOP-Benchmark-Suite/tree/3f15cc728f52f5864577b75d19feb7e140eb6d48/MaOP>`_
 contains the MATLAB evaluators and the reference front tables.
 
+ZCAT
+----
+
+ZCAT1–ZCAT20 scale in both the number of objectives and decision variables.
+The defaults are three objectives and ten variables per objective.
+The four settings below follow the authors' evaluator.
+
+* ``complicated_ps`` enables the published nonlinear decision-variable linkage.
+  Setting it to ``False`` uses the constant distance-variable target ``0.221``
+  in normalized coordinates.
+* ``level`` selects a distance function from 1 to 6.
+* ``bias`` applies the paper's power transformation to the distance residuals.
+* ``imbalance`` selects alternating distance functions for odd and even
+  objectives and takes precedence over ``level``.
+
+``pareto_set()`` samples analytic optimal decisions, and the disconnected
+fronts use the interval endpoints in the authors' supplement. ZCAT13
+reflects those intervals around ``0.5`` to match its inverted objectives.
+
+.. code-block:: python
+
+   from opfunu.multi_objective.zcat import ZCAT11
+
+   problem = ZCAT11(ndim=50, n_obj=5, level=3)
+   decisions = problem.pareto_set(n_points=200)
+   F = problem.evaluate_batch(decisions)
+   figure = problem.plot_pareto_front(objectives=(0, 1, 4))
+
+Reference. S. Zapotecas-Martínez, C. A. Coello Coello, H. E. Aguirre, and K. Tanaka (2023),
+`Challenging test problems for multi- and many-objective optimization <https://doi.org/10.1016/j.swevo.2023.101350>`_,
+*Swarm and Evolutionary Computation*, 81, 101350.
+Numerical tests use the `authors' C evaluator <https://github.com/evo-mx/ZCAT/tree/108fc3687b3e5cb54643b50bb264133c541b4ed3/src>`_.
+
 API reference
 -------------
 
@@ -214,6 +247,9 @@ API reference
    :members:
 
 .. automodule:: opfunu.multi_objective.cec2024.paired
+   :members:
+
+.. automodule:: opfunu.multi_objective.zcat
    :members:
 
 The benchmarks are defined in the original

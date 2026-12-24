@@ -1,7 +1,7 @@
 """Multi-objective benchmarks and catalog queries."""
 
 from .benchmark import EvaluationResult, MultiObjectiveBenchmark, _integer
-from . import cec2009, cec2018, cec2024
+from . import cec2009, cec2018, cec2024, zcat
 from .constrained import BNH, OSY
 from .dtlz import DTLZ2
 from .visualize import plot_pareto_front, plot_pareto_set
@@ -10,12 +10,13 @@ from .zdt import ZDT1, ZDT2, ZDT3, ZDT4, ZDT6
 __all__ = [
     "MultiObjectiveBenchmark", "EvaluationResult", "ZDT1", "ZDT2", "ZDT3", "ZDT4", "ZDT6",
     "DTLZ2", "BNH", "OSY", "cec2009", "cec2018", "cec2024", "get_multi_objective_functions",
-    "plot_pareto_front", "plot_pareto_set",
+    "zcat", "plot_pareto_front", "plot_pareto_set",
 ]
 
 _BENCHMARKS = (
     (ZDT1, ZDT2, ZDT3, ZDT4, ZDT6, DTLZ2, BNH, OSY)
     + cec2009._BENCHMARKS + cec2018._BENCHMARKS + cec2024._BENCHMARKS
+    + zcat._BENCHMARKS
 )
 
 
