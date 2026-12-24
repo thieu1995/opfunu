@@ -15,7 +15,7 @@ def readme():
 
 setup(
     name="opfunu",
-    version="1.1.0",
+    version="1.2.0",
     author="Thieu",
     author_email="nguyenthieu2102@gmail.com",
     description="Opfunu: An Open-source Python Library for Optimization Benchmark Functions",
