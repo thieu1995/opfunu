@@ -1,16 +1,17 @@
 """Multi-objective benchmarks and catalog queries."""
 
 from .benchmark import EvaluationResult, MultiObjectiveBenchmark, _integer
+from . import cec2009
 from .constrained import BNH, OSY
 from .dtlz import DTLZ2
 from .zdt import ZDT1, ZDT2, ZDT3, ZDT4, ZDT6
 
 __all__ = [
     "MultiObjectiveBenchmark", "EvaluationResult", "ZDT1", "ZDT2", "ZDT3", "ZDT4", "ZDT6",
-    "DTLZ2", "BNH", "OSY", "get_multi_objective_functions",
+    "DTLZ2", "BNH", "OSY", "cec2009", "get_multi_objective_functions",
 ]
 
-_BENCHMARKS = (ZDT1, ZDT2, ZDT3, ZDT4, ZDT6, DTLZ2, BNH, OSY)
+_BENCHMARKS = (ZDT1, ZDT2, ZDT3, ZDT4, ZDT6, DTLZ2, BNH, OSY) + cec2009._BENCHMARKS
 
 
 def get_multi_objective_functions(ndim=None, n_obj=None):

@@ -11,3 +11,5 @@ include opfunu/cec_based/data_2020/*.txt
 include opfunu/cec_based/data_2021/*.txt
 include opfunu/cec_based/data_2022/*.txt
 include opfunu/cec_based/data_2026/*.npz
+include opfunu/multi_objective/cec2009/rotation.npz
+include tests/data/cec2009_reference.json

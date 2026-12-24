@@ -81,6 +81,38 @@ override ``_evaluate_with_constraints(X)`` to return ``(F, G, H)`` in one pass.
 The optimizer decides whether a candidate satisfies its search bounds and
 which tolerance to use for equalities.
 
+CEC 2009 competition
+--------------------
+
+The CEC 2009 suite consists of 10 unconstrained problems (UF1–UF10), 10
+constrained problems (CF1–CF10), and three five-objective problems.
+The UF problems default to 30 variables, the CF problems to 10, and
+the five-objective problems to 30. The rotated DTLZ variants support 10
+and 30 variables, matching the rotation data distributed with the suite.
+
+.. code-block:: python
+
+   from opfunu.multi_objective.cec2009 import CF6, WFG1_M5
+
+   problem = CF6()
+   decisions = problem.pareto_set(n_points=50)
+   F, G, H = problem.evaluate_batch_with_constraints(decisions)
+   five_objective_front = WFG1_M5().pareto_front(n_points=50)
+
+CF6 and CF7 have two inequalities. The other CF problems have one.
+The evaluator converts the competition's feasible convention into ``G <= 0``.
+Use a floating-point tolerance when classifying points on constraint boundaries.
+At the singularity ``f3 = 1`` in CF8–CF10, the Pareto pole ``(0, 0, 1)``
+has zero residual and other candidates have infinite residual.
+UF5 and CF1 have only 21 Pareto points and return up to that many.
+The rotated DTLZ samplers use the portion of the spherical front attainable
+within the published bounds. The WFG1_M5 sampler uses the analytic zero-distance
+condition, which avoids roundoff magnification in the polynomial transform.
+
+The formulas, bounds, and rotation data are defined in the competition's
+`technical report <https://github.com/P-N-Suganthan/CEC2009-MOEA/blob/c0ca91ff9b36ea80813e2f1237174d657f815c52/PDF-Tech-Report.pdf>`_
+and `reference archive <https://github.com/P-N-Suganthan/CEC2009-MOEA/blob/c0ca91ff9b36ea80813e2f1237174d657f815c52/CEC09-MOEA-Codes-of-Problems.rar>`_.
+
 API reference
 -------------
 
@@ -99,6 +131,15 @@ API reference
 
 .. automodule:: opfunu.multi_objective.constrained
    :members: BNH, OSY
+
+.. automodule:: opfunu.multi_objective.cec2009.unconstrained
+   :members:
+
+.. automodule:: opfunu.multi_objective.cec2009.constrained
+   :members:
+
+.. automodule:: opfunu.multi_objective.cec2009.many_objective
+   :members:
 
 The benchmarks are defined in the original
 `ZDT paper <https://doi.org/10.1162/106365600568202>`_,

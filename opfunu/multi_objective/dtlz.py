@@ -5,6 +5,27 @@ import numpy as np
 from .benchmark import MultiObjectiveBenchmark, _integer
 
 
+def _spherical_objectives(unit_positions):
+    angles = (np.pi / 2) * unit_positions
+    ones = np.ones(len(angles))
+    cosine_products = np.cumprod(np.column_stack((ones, np.cos(angles))), axis=1)
+    sine_factors = np.column_stack((ones, np.sin(angles)[:, ::-1]))
+    return cosine_products[:, ::-1] * sine_factors
+
+
+def _pareto_positions(n_points, n_obj):
+    axes = min(n_points, n_obj)
+    rng = np.random.RandomState(0)
+    directions = np.empty((n_points, n_obj))
+    directions[:axes] = 0
+    indices = np.arange(axes)
+    directions[indices, indices] = 1
+    directions[axes:] = np.abs(rng.standard_normal((n_points - axes, n_obj)))
+    prefix_norms = np.sqrt(np.cumsum(directions[:, :-1]**2, axis=1))
+    angles = np.arctan2(directions[:, 1:], prefix_norms)[:, ::-1]
+    return (2 / np.pi) * angles
+
+
 class DTLZ2(MultiObjectiveBenchmark):
     """Scalable DTLZ benchmark whose Pareto front is the nonnegative unit sphere.
 
@@ -26,24 +47,10 @@ class DTLZ2(MultiObjectiveBenchmark):
         return objectives >= 2 and (ndim is None or ndim >= objectives)
 
     def _evaluate(self, X):
-        angles = (np.pi / 2) * X[:, :self.n_obj - 1]
         distance = np.sum((X[:, self.n_obj - 1:] - 0.5)**2, axis=1)
-        ones = np.ones(len(X))
-        cosine_products = np.cumprod(np.column_stack((ones, np.cos(angles))), axis=1)
-        sine_factors = np.column_stack((ones, np.sin(angles)[:, ::-1]))
-        return (1 + distance[:, None]) * cosine_products[:, ::-1] * sine_factors
+        return (1 + distance[:, None]) * _spherical_objectives(X[:, :self.n_obj - 1])
 
     def _pareto_set(self, n_points):
-        axes = min(n_points, self.n_obj)
-        rng = np.random.RandomState(0)
-        directions = np.empty((n_points, self.n_obj))
-        directions[:axes] = 0
-        indices = np.arange(axes)
-        directions[indices, indices] = 1
-        directions[axes:] = np.abs(rng.standard_normal((n_points - axes, self.n_obj)))
-        prefix_norms = np.sqrt(np.cumsum(directions[:, :-1]**2, axis=1))
-        angles = np.arctan2(directions[:, 1:], prefix_norms)[:, ::-1]
-
         decisions = np.full((n_points, self.ndim), 0.5)
-        decisions[:, :self.n_obj - 1] = (2 / np.pi) * angles
+        decisions[:, :self.n_obj - 1] = _pareto_positions(n_points, self.n_obj)
         return decisions
