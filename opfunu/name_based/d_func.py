@@ -43,9 +43,8 @@ class Damavandi(Benchmark):
     def evaluate(self, x, *args):
         self.check_solution(x)
         self.n_fe += 1
-        num = np.sin(np.pi * (x[0] - 2.0)) * np.sin(np.pi * (x[1] - 2.0))
-        den = (np.pi ** 2) * (x[0] - 2.0) * (x[1] - 2.0) + self.epsilon
-        factor1 = 1.0 - (np.abs(num / den)) ** 5.0
+        # np.sinc(z) is sin(pi * z) / (pi * z), and 1 at z = 0
+        factor1 = 1.0 - np.abs(np.sinc(x[0] - 2.0) * np.sinc(x[1] - 2.0)) ** 5.0
         factor2 = 2 + (x[0] - 7.0) ** 2.0 + 2 * (x[1] - 7.0) ** 2.0
         return factor1 * factor2
 
@@ -77,9 +76,9 @@ class Deb01(Benchmark):
         super().__init__()
         self.dim_changeable = True
         self.dim_default = 2
-        self.check_ndim_and_bounds(ndim, bounds, np.array([[-1, -1.] for _ in range(self.dim_default)]))
+        self.check_ndim_and_bounds(ndim, bounds, np.array([[-1., 1.] for _ in range(self.dim_default)]))
         self.f_global = -1.0
-        self.x_global = np.zeros(self.ndim)
+        self.x_global = 0.1 * np.ones(self.ndim)
 
     def evaluate(self, x, *args):
         self.check_solution(x)
@@ -95,8 +94,8 @@ class Deb03(Benchmark):
     name = "Deb 3 Function"
     latex_formula = r'f(x) = - \frac{1}{N} \sum_{i=1}^n \sin^6 \left[ 5 \pi\left ( x_i^{3/4} - 0.05 \right) \right ]'
     latex_formula_dimension = r'd = 2'
-    latex_formula_bounds = r'x_i \in [-1, 1], \forall i \in \llbracket 1, d\rrbracket'
-    latex_formula_global_optimum = r'f(0.3, -0.3) = -1'
+    latex_formula_bounds = r'x_i \in [0, 1], \forall i \in \llbracket 1, d\rrbracket'
+    latex_formula_global_optimum = r'f(0.0797, 0.0797) = -1'
     continuous = True
     linear = False
     convex = True
@@ -114,9 +113,9 @@ class Deb03(Benchmark):
         super().__init__()
         self.dim_changeable = True
         self.dim_default = 2
-        self.check_ndim_and_bounds(ndim, bounds, np.array([[-1., 1.] for _ in range(self.dim_default)]))
+        self.check_ndim_and_bounds(ndim, bounds, np.array([[0., 1.] for _ in range(self.dim_default)]))
         self.f_global = -1.0
-        self.x_global = np.zeros(self.ndim)
+        self.x_global = 0.15 ** (4.0 / 3) * np.ones(self.ndim)
 
     def evaluate(self, x, *args):
         self.check_solution(x)

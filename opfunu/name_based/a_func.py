@@ -223,8 +223,11 @@ class Alpine02(Benchmark):
         self.dim_changeable = True
         self.dim_default = 2
         self.check_ndim_and_bounds(ndim, bounds, np.array([[0., 10.] for _ in range(self.dim_default)]))
-        self.f_global = -6.12950
-        self.x_global = np.array([7.91705268, 4.81584232] + list(np.random.uniform(0, 10, self.ndim-2)))
+        # sqrt(x) * sin(x) has its maximum at 7.917052684 and its minimum at 4.815842316.
+        # The product is lowest with exactly one coordinate at the minimum.
+        self.f_global = -2.182769784677722 * 2.8081311800070052 ** (self.ndim - 1)
+        self.x_global = 7.917052684 * np.ones(self.ndim)
+        self.x_global[1] = 4.815842316
 
     def evaluate(self, x, *args):
         self.check_solution(x)

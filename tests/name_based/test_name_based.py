@@ -99,3 +99,34 @@ def test_name_based_evaluation_and_metadata(benchmark, ndim):
     assert len(problem.lb) == ndim
     assert problem.bounds.shape[0] == ndim
     assert len(problem.x_global) == ndim
+
+
+@pytest.mark.parametrize("benchmark, ndim", [
+    (name_based.Alpine02, 2),
+    (name_based.Alpine02, 3),
+    (name_based.Alpine02, 6),
+    (name_based.Damavandi, 2),
+    (name_based.Deb01, 2),
+    (name_based.Deb01, 5),
+    (name_based.Deb03, 2),
+    (name_based.Deb03, 5),
+    (name_based.EggHolder, 2),
+    (name_based.LennardJones, 6),
+    (name_based.Michalewicz, 2),
+    (name_based.Mishra07, 2),
+    (name_based.Mishra07, 5),
+    (name_based.OddSquare, 2),
+    (name_based.OddSquare, 10),
+    (name_based.Parsopoulos, 2),
+])
+def test_name_based_optimum(benchmark, ndim):
+    problem = benchmark(ndim=ndim)
+    assert problem.x_global.shape == (ndim,)
+    assert np.all(problem.lb < problem.ub)
+    assert problem.evaluate(problem.x_global) == pytest.approx(problem.f_global, rel=1e-6, abs=1e-5)
+    assert problem.is_succeed(problem.x_global, tol=1e-4)
+
+
+def test_deb03_is_real_in_default_bounds():
+    problem = name_based.Deb03()
+    assert np.all(np.isfinite([problem.evaluate(x) for x in np.linspace(problem.lb, problem.ub, 11)]))

@@ -148,13 +148,13 @@ class Michalewicz(Benchmark):
         f(x) = - \sum_{i=1}^{2} \sin\left(x_i\right) \sin^{2 m}\left(\frac{i x_i^{2}}{\pi}\right)
 
     Here :math:`x_i \in [0, \pi]`.
-    *Global optimum*: :math:`f(x) = -1.8013`for :math:`x = [0, 0]`
+    *Global optimum*: :math:`f(x) = -1.8013`for :math:`x = [2.20290552, 1.57079633]`
     """
     name = "Michalewicz Function"
-    latex_formula = r'f(x) = - x_{1} + 2 x_{2} + \left(x_{1} - x_{2}\right)^{2} + \sin\left(x_{1} + x_{2}\right) + 1'
+    latex_formula = r'f(x) = - \sum_{i=1}^{2} \sin\left(x_i\right) \sin^{2 m}\left(\frac{i x_i^{2}}{\pi}\right)'
     latex_formula_dimension = r'd = 2'
     latex_formula_bounds = r'x_i \in [0, \pi]`'
-    latex_formula_global_optimum = r'f(0, 0) = -1.8013'
+    latex_formula_global_optimum = r'f(2.2029, 1.5708) = -1.8013'
     continuous = True
     linear = False
     convex = False
@@ -174,7 +174,7 @@ class Michalewicz(Benchmark):
         self.dim_default = 2
         self.check_ndim_and_bounds(ndim, bounds, np.array([[0., np.pi] for _ in range(self.dim_default)]))
         self.f_global = -1.8013
-        self.x_global = np.array([0, 0])
+        self.x_global = np.array([2.20290552, 1.57079633])
 
     def evaluate(self, x, *args):
         self.check_solution(x)
@@ -502,13 +502,13 @@ class Mishra07(Benchmark):
         f(x) = \left [\prod_{i=1}^{n} x_i - n! \right]^2
 
     Here :math:`x_i \in [-10, 10] for i \in [1, n]`.
-    *Global optimum*: :math:`f(\sqrt{n}) = 0, `
+    *Global optimum*: :math:`f(\sqrt[n]{n!}) = 0, `
     """
     name = "Mishra 7 Function"
     latex_formula = r'f(x) = \left [\prod_{i=1}^{n} x_i - n! \right]^2'
     latex_formula_dimension = r'd = n'
     latex_formula_bounds = r'x_i \in [-10, 10] \forall i \in [1, n]'
-    latex_formula_global_optimum = r'f(\sqrt{n}) = 0'
+    latex_formula_global_optimum = r'f(\sqrt[n]{n!}) = 0'
     continuous = True
     linear = False
     convex = True
@@ -528,7 +528,7 @@ class Mishra07(Benchmark):
         self.dim_default = 2
         self.check_ndim_and_bounds(ndim, bounds, np.array([[-10., 10.] for _ in range(self.dim_default)]))
         self.f_global = 0
-        self.x_global = np.sqrt(self.ndim) * np.ones(self.ndim)
+        self.x_global = factorial(self.ndim) ** (1.0 / self.ndim) * np.ones(self.ndim)
 
     def evaluate(self, x, *args):
         self.check_solution(x)

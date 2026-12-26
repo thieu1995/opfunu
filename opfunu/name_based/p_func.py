@@ -29,8 +29,8 @@ class Parsopoulos(Benchmark):
     name = "Parsopoulos Function"
     latex_formula = r'f_{\text{Parsopoulos}}(x) = \cos(x_1)^2 + \sin(x_2)^2'
     latex_formula_dimension = r'd = n'
-    latex_formula_bounds = r'x_i \in [-10, 10, ..., 10]'
-    latex_formula_global_optimum = r'f(0, 0, ...,0) = 1.0'
+    latex_formula_bounds = r'x_i \in [-5, 5]'
+    latex_formula_global_optimum = r'f(\pi/2, 0) = 0'
     continuous = True
     linear = False
     convex = True
@@ -51,6 +51,7 @@ class Parsopoulos(Benchmark):
         self.check_ndim_and_bounds(ndim, bounds, np.array([[-5., 5.] for _ in range(self.dim_default)]))
         self.f_global = 0.
         self.x_global = np.zeros(self.ndim)
+        self.x_global[0] = np.pi / 2
 
     def evaluate(self, x, *args):
         self.check_solution(x)

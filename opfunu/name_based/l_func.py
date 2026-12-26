@@ -126,6 +126,8 @@ class LennardJones(Benchmark):
                        -72.659782, -77.1777043]
         self.f_global = self.minima[int(self.ndim/3) - 2]
         self.x_global = np.zeros(self.ndim)
+        if self.ndim // 3 == 2:  # two atoms at distance 1
+            self.x_global[0] = 1.
 
     def evaluate(self, x, *args):
         if self.ndim not in self.dim_supported:
