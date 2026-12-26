@@ -35,7 +35,7 @@ class OddSquare(Benchmark):
     latex_formula = r'f_{\text{OddSquare}}(x) = -e^{-\frac{d}{2\pi}} \cos(\pi d) \left( 1 + \frac{0.02h}{d + 0.01} \right )'
     latex_formula_dimension = r'd = 20'
     latex_formula_bounds = r'x_i \in [-5 \pi, 5 \pi]'
-    latex_formula_global_optimum = r'f(b) = -1.00846728102'
+    latex_formula_global_optimum = r'f(x) = -1.00846728102'
     continuous = False
     linear = False
     convex = True
@@ -56,7 +56,8 @@ class OddSquare(Benchmark):
         self.check_ndim_and_bounds(ndim, bounds, np.array([[-5*np.pi, 5.*np.pi] for _ in range(self.dim_default)]))
         self.b = np.array([1, 1.3, 0.8, -0.4, -1.3, 1.6, -0.2, -0.6, 0.5, 1.4, 1, 1.3, 0.8, -0.4, -1.3, 1.6, -0.2, -0.6, 0.5, 1.4])
         self.f_global = -1.00846728102
-        self.x_global = self.b[:self.ndim]
+        # f only depends on d here, and its minimum is at d = 0.0152548979
+        self.x_global = self.b[:self.ndim] + np.sqrt(0.0152548979 / self.ndim)
 
     def evaluate(self, x, *args):
         self.check_solution(x)

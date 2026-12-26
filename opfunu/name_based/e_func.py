@@ -152,7 +152,7 @@ class EggHolder(Benchmark):
         self.dim_default = 2
         self.check_ndim_and_bounds(ndim, bounds, np.array([[-512., 512.] for _ in range(self.dim_default)]))
         self.f_global = -959.640662711
-        self.x_global = np.zeros(self.ndim)
+        self.x_global = np.array([512., 404.231805]) if self.ndim == 2 else np.zeros(self.ndim)
 
     def evaluate(self, x, *args):
         self.check_solution(x)
